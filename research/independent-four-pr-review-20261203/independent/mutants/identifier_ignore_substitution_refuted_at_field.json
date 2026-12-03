@@ -1,0 +1,18 @@
+{
+  "total": 616,
+  "mismatches": [
+    {
+      "kind": "identifier",
+      "input": {
+        "declared": true,
+        "exact_field": true,
+        "admitted_checker": true,
+        "same_context": true,
+        "baseline_compared_equal": true,
+        "substitution_refuted_at_field": false
+      },
+      "expected": "DECLARED_ONLY",
+      "actual": "PINNED"
+    }
+  ]
+}

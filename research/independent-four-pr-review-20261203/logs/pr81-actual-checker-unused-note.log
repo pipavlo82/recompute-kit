@@ -1,0 +1,11 @@
+Python adapter: 48/48 vectors
+TypeScript adapter: 48/48 vectors
+Cross-language agreement: 48/48 vectors
+NEGATIVE CONTROL RED codepoint_sort
+NEGATIVE CONTROL RED python_native_numbers
+NEGATIVE CONTROL RED permit_negative_zero
+NEGATIVE CONTROL RED permit_unsafe_integer
+NEGATIVE CONTROL RED missing_terminal_lf
+NEGATIVE CONTROL RED permit_lone_surrogate
+PASS encode-json-utf8-lf.v0: 29 success, 19 rejection
+PASS RFC 8785 Appendix B classified: 12 success, 14 rejection

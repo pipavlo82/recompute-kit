@@ -1,0 +1,114 @@
+[
+  {
+    "name": "remove_baseline_green",
+    "source_sha256": "0462ce706e1f460f40a4ca386b8f6d52bb6ff35eb79ca94032167a2ea1d0af65",
+    "status": "KILLED",
+    "mismatch_count": 2,
+    "crash": false
+  },
+  {
+    "name": "remove_applied_once",
+    "source_sha256": "d4ab18b0dea13ac1e39157e49b93ff82791df64ce239ae3d9139efd6c789bfb0",
+    "status": "KILLED",
+    "mismatch_count": 2,
+    "crash": false
+  },
+  {
+    "name": "remove_same_subject",
+    "source_sha256": "41c32e713d28c4cbc6f690c5566364f50e34f633160d3387fa8bd2633fcbceb5",
+    "status": "KILLED",
+    "mismatch_count": 2,
+    "crash": false
+  },
+  {
+    "name": "remove_observed_semantically",
+    "source_sha256": "7f8cf12ef180f8d6ed1917f1ba35115ff9bde171a5e80fc0dccbc03bea32979a",
+    "status": "KILLED",
+    "mismatch_count": 2,
+    "crash": false
+  },
+  {
+    "name": "remove_adapter_admitted",
+    "source_sha256": "1f2c884343c0d7d3822ad5554da8b41f750af934b73a4c2269b5d0070e892236",
+    "status": "KILLED",
+    "mismatch_count": 2,
+    "crash": false
+  },
+  {
+    "name": "remove_completed",
+    "source_sha256": "12436fd2fddd45deb67a80a732b1c096b52b836e9b7650ca8b8cd7420622b624",
+    "status": "KILLED",
+    "mismatch_count": 2,
+    "crash": false
+  },
+  {
+    "name": "ignore_unrelated",
+    "source_sha256": "955e3af01c82541dadc15ff23beeae3801a48f103ca1a9fb6ef9cf893149a827",
+    "status": "KILLED",
+    "mismatch_count": 2,
+    "crash": false
+  },
+  {
+    "name": "ignore_conflict",
+    "source_sha256": "c9b0abddb55564cbe184309559389ab8f8c8627b444ea83b55950369f102d6d6",
+    "status": "KILLED",
+    "mismatch_count": 1,
+    "crash": false
+  },
+  {
+    "name": "empty_aggregate_pass",
+    "source_sha256": "55f4ee28ce4b1073dec1a9e18eda6cd302498552ef3be778792dbef23e4392a3",
+    "status": "KILLED",
+    "mismatch_count": 1,
+    "crash": false
+  },
+  {
+    "name": "wrong_aggregate_precedence",
+    "source_sha256": "8306ffe473661c6ecd42c0a3f57c497d8b0f7abcd2c0f1227ccbab48ad9e001a",
+    "status": "KILLED",
+    "mismatch_count": 14,
+    "crash": false
+  },
+  {
+    "name": "equivalent_conflict_order",
+    "source_sha256": "8a7bfe25edd48e05a67dca65a6e857f61fe1af63df068913bc91cdb86e8bcf46",
+    "status": "SURVIVED",
+    "mismatch_count": 0,
+    "crash": false
+  },
+  {
+    "name": "identifier_ignore_exact_field",
+    "source_sha256": "1a835e4c144fa7f7294756f44c0ea8977ad782a4403e708d8e1abe0a10da02c0",
+    "status": "KILLED",
+    "mismatch_count": 1,
+    "crash": false
+  },
+  {
+    "name": "identifier_ignore_admitted_checker",
+    "source_sha256": "f585b686bae8430d941b47e69f52149c0cb46163bc542be85fede867cc5ee6a1",
+    "status": "KILLED",
+    "mismatch_count": 1,
+    "crash": false
+  },
+  {
+    "name": "identifier_ignore_same_context",
+    "source_sha256": "cbc8326e7abb0bd749812a541ed949e7b517f5a0d23253745cec1042317bf89a",
+    "status": "KILLED",
+    "mismatch_count": 1,
+    "crash": false
+  },
+  {
+    "name": "identifier_ignore_baseline_compared_equal",
+    "source_sha256": "f82996e2bb063e31b85067d85d4a161c51ce7a1d7c3053d26a5839dd44192cbe",
+    "status": "KILLED",
+    "mismatch_count": 1,
+    "crash": false
+  },
+  {
+    "name": "identifier_ignore_substitution_refuted_at_field",
+    "source_sha256": "152361193814560f249749f3da08825cdcb66bdad9a4f05b658ae96f0b036600",
+    "status": "KILLED",
+    "mismatch_count": 1,
+    "crash": false
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "dir": "/mnt/d/PAVLO HQ/Workspaces/recompute-chuggie-four-pr-review-20261203/independent/fixtures/pr17-normal-vendor-no-observation/fixture",
+  "mutations_sha256": "ae6ac96632ac25fa9bf9dbf8ac2e74fd86199d7cd941bd0c5293abf9823ab225",
+  "results": [
+    {
+      "class": "guard",
+      "label": "vendor-no-observation",
+      "must": "",
+      "verdict": "SURVIVED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "python3 check.py",
+  "verdict": "verified-bad"
+}

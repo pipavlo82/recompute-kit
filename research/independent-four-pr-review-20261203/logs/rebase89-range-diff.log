@@ -1,0 +1,24 @@
+1:  282cff2 = 1:  9a3d4c8 ci: pin GitHub Actions to commit SHAs
+2:  e785e66 = 2:  acd4d67 build: commit an integrity-pinned package-lock.json
+3:  d743629 ! 3:  b7c03d4 docker: run the MCP server as a non-root user
+    @@ Dockerfile: RUN apt-get update && apt-get install -y --no-install-recommends \
+     +ENV PATH="/opt/bun/bin:${PATH}"
+      
+      # MCP SDK + OpenTimestamps client (for the 8263/precedence recipe)
+    - RUN pip install --no-cache-dir mcp opentimestamps-client pycryptodome
+    + RUN pip install --no-cache-dir "mcp<2" opentimestamps-client pycryptodome
+     @@ Dockerfile: COPY mcp/ ./mcp/
+      COPY conformance/ ./conformance/
+      RUN chmod +x bin/*
+4:  fa0b066 = 4:  fdbd4e2 build: enforce the lockfile in CI (bun.lock + --frozen-lockfile)
+5:  3b37ad0 ! 5:  5c03425 docker: pin the Python dependencies (mcp<2, the break the smoke found)
+    @@ Dockerfile: ENV BUN_INSTALL=/opt/bun
+      ENV PATH="/opt/bun/bin:${PATH}"
+      
+     -# MCP SDK + OpenTimestamps client (for the 8263/precedence recipe)
+    --RUN pip install --no-cache-dir mcp opentimestamps-client pycryptodome
+    +-RUN pip install --no-cache-dir "mcp<2" opentimestamps-client pycryptodome
+     +# MCP SDK + OpenTimestamps client (for the 8263/precedence recipe). Pinned: unpinned mcp now
+     +# resolves to 2.x, whose FastMCP->MCPServer rename breaks mcp/server.py at import.
+     +RUN pip install --no-cache-dir mcp==1.30.0 opentimestamps-client==0.8.0 pycryptodome==4.5.0
+6:  20abb04 = 6:  d5ccd02 harden: pin bun (CI + container) to 1.4.4; re-ignore package-lock.json

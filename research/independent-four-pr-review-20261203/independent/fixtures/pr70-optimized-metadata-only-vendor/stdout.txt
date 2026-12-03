@@ -1,0 +1,8 @@
+mutation                                     class   verdict   guards
+------------------------------------------------------------------------------
+metadata-only-vendor                         guard   SURVIVED  
+------------------------------------------------------------------------------
+killed 0 / survived 1 / crashed 0 / applied 1
+VERDICT: verified-bad
+REF: none (not a git tree: nobody else can re-derive this run)
+SURVIVORS (coverage gaps — a fault the suite cannot see): metadata-only-vendor

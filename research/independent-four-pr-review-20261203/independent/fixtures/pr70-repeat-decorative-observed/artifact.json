@@ -1,0 +1,17 @@
+{
+  "dir": "/mnt/d/PAVLO HQ/Workspaces/recompute-chuggie-four-pr-review-20261203/independent/fixtures/pr70-repeat-decorative-observed/fixture",
+  "dirty": null,
+  "mutations_sha256": "22a2ae7c766086a27f668f6adcd79e9a6953fa1a4dcd4bbbd91e8311f155082c",
+  "ref": null,
+  "results": [
+    {
+      "class": "guard",
+      "label": "decorative-observed",
+      "must": "",
+      "verdict": "SURVIVED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "python3 check.py",
+  "verdict": "verified-bad"
+}

@@ -1,0 +1,51 @@
+{
+  "dir": "/tmp/tmp.UG2XKbSSkY",
+  "mutations_sha256": "174749c132368947362f4941bd33b7b5e2add1d9f24e3fec71f00378ce47bd07",
+  "results": [
+    {
+      "class": "guard",
+      "label": "per-run isolation removed (mutate in place, restore)",
+      "must": "execution freshness \u2014 the bytes written MUST be the bytes executed",
+      "verdict": "KILLED"
+    },
+    {
+      "class": "guard",
+      "label": "ZERO_MUTANTS guard disabled",
+      "must": "an empty mutation inventory MUST NOT be verified-good",
+      "verdict": "KILLED"
+    },
+    {
+      "class": "guard",
+      "label": "kill relation degraded to any non-zero exit",
+      "must": "a mutant that died unobserved is CRASHED, never a KILL",
+      "verdict": "KILLED"
+    },
+    {
+      "class": "guard",
+      "label": "SURVIVED/KILLED branches swapped",
+      "must": "a green suite under mutation means the mutant SURVIVED",
+      "verdict": "KILLED"
+    },
+    {
+      "class": "guard",
+      "label": "applied-exactly-once precondition disabled",
+      "must": "a mutation that did not apply exactly once MUST NOT be graded",
+      "verdict": "KILLED"
+    },
+    {
+      "class": "guard",
+      "label": "baseline-green precondition disabled",
+      "must": "a red baseline cannot distinguish a kill from a pre-existing failure",
+      "verdict": "KILLED"
+    },
+    {
+      "class": "probe",
+      "label": "baseline isolation removed",
+      "must": "KNOWN GAP: baseline staleness needs cross-invocation state, which no single-run vector can set up",
+      "verdict": "SURVIVED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "conformance/mutation-survival-v0/check",
+  "verdict": "verified-good"
+}

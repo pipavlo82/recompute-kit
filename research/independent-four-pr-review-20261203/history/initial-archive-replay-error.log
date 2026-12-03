@@ -1,0 +1,4 @@
+  File "/tmp/chuggie-four-pr-final-replay-20261203/evidence/independent.py", line 15
+    ('metadata-only-vendor','import os
+                            ^
+SyntaxError: unterminated string literal (detected at line 15)

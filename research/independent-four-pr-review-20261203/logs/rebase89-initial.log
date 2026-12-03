@@ -1,0 +1,8 @@
+Auto-merging Dockerfile
+CONFLICT (content): Merge conflict in Dockerfile
+Rebasing (1/6)Rebasing (2/6)Rebasing (3/6)Rebasing (4/6)Rebasing (5/6)error: could not apply 3b37ad0... docker: pin the Python dependencies (mcp<2, the break the smoke found)
+hint: Resolve all conflicts manually, mark them as resolved with
+hint: "git add/rm <conflicted_files>", then run "git rebase --continue".
+hint: You can instead skip this commit: run "git rebase --skip".
+hint: To abort and get back to the state before "git rebase", run "git rebase --abort".
+Could not apply 3b37ad0... docker: pin the Python dependencies (mcp<2, the break the smoke found)

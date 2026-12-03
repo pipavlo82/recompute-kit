@@ -1,0 +1,4 @@
+[detached HEAD 5c03425] docker: pin the Python dependencies (mcp<2, the break the smoke found)
+ Author: Echo-Merlini <echo.merlini.assistant@gmail.com>
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+Rebasing (6/6)[KSuccessfully rebased and updated detached HEAD.

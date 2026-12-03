@@ -1,0 +1,129 @@
+{
+  "attribution": "Joseph Angel Lerma (@chugarchugarr): original review, repros and candidate correction. Pavlo/Codex: independent execution and additional controls. AI-assisted, not independent unaided human audit.",
+  "pins": {
+    "review": {
+      "sha": "e95137a614d6529a4afbc62054e747aeb3b0412e",
+      "tree": "f98d9936ba0e980e3df6023bcd3579078df2ce96",
+      "archive_sha256": "4226200c56880acf5939b1121c82c7cbf84d4daa222e29f643b9f3f973ddfe5d",
+      "branch_now": "e95137a614d6529a4afbc62054e747aeb3b0412e"
+    },
+    "pr17": {
+      "sha": "fa68f66e45dc8be0888ca02f79bfb5ad17fd1a27",
+      "tree": "325689e47d1fd0250650896031b1629d140a2133",
+      "archive_sha256": "e9a036be7a86c78f7042073ef9697d9fed6cd60e82c4ff2bcf27b394e8717dc7"
+    },
+    "pr70": {
+      "sha": "33c00027aefe91975bac247e25e2ee754808d2b7",
+      "tree": "51adb0bee7f2a47fe754d7c9bb79dbaf96ff1f53",
+      "archive_sha256": "f53427a3b1cc2f3cc76227184f14c5b98da4d9a592219febd2f50d573ee388c5"
+    },
+    "pr81": {
+      "sha": "83afb9882458c073fd23b1aa0a674c8bd88b5063",
+      "tree": "ee43aa2c14e9885cbcc77ab710e1b47940d59b6a",
+      "archive_sha256": "c2a0932e4205416a97d2e6fc3daad22f191538d0ec394a35f0efbda01c07ac51"
+    },
+    "pr89": {
+      "sha": "20abb0457aaaefe98a0e70a6af3c0fac32d1ca98",
+      "tree": "3ad100f6ac630a7456c47a421c45017bde2f073e",
+      "archive_sha256": "b0a0a46b12cb51f349277d5f9ec6b70ad8c97cd477aea42244f9b82c6bdefc67"
+    },
+    "main": {
+      "sha": "26d95c722880e86f91473afdff6ad489ec8d5576",
+      "tree": "18c57eaabd3557aee01d8e9fe768e10bf681af98",
+      "archive_sha256": "49e09f04ac385a71f2a91d08254d9dc71fe66b1052588abcaef57cc7b9bf66d3"
+    }
+  },
+  "findings": [
+    {
+      "id": "F17",
+      "pr": 17,
+      "status": "CONFIRMED",
+      "category": "semantic-witness-attribution",
+      "disposition": "ITERATE",
+      "finding": "Unrelated RuntimeError plus declared witness is KILLED. Own stdout-token/unrelated-exit and different-assertion/same-text controls also yield KILLED. Text matching does not identify the intended assertion or bind its semantic refutation to the mutation/execution.",
+      "evidence": [
+        "logs/chuggie-pr17-normal.log",
+        "independent/NATIVE_CONTROLS.json"
+      ]
+    },
+    {
+      "id": "F70",
+      "pr": 70,
+      "status": "CONFIRMED_SCOPED",
+      "category": "execution-subject-binding",
+      "disposition": "ITERATE",
+      "finding": "A metadata-only length preflight goes red under destructive observation while a vendor-only semantic test remains green under the actual mutation. SURVIVED is emitted without demonstrating execution of the mutated source. This refutes semantic-execution attribution, not the narrower fact that file metadata affected the probe.",
+      "evidence": [
+        "logs/chuggie-pr70-normal.log",
+        "independent/NATIVE_CONTROLS.json"
+      ]
+    },
+    {
+      "id": "F81",
+      "pr": 81,
+      "status": "CONFIRMED",
+      "category": "corpus-membership-versus-enforcement",
+      "disposition": "ITERATE",
+      "finding": "Full original documented-identifier guard labels a synthetic newly documented hash PINNED when placed in an unused top-level field of a declared, running corpus. Changing that field leaves the real 48-vector Python/TypeScript gate passing; changing consumed expected SHA-256 refutes it after updating only the experimental vector pin. No claim that an existing documented hash was already unenforced.",
+      "evidence": [
+        "logs/pr81-full-guard-unused-note.log",
+        "logs/pr81-actual-checker-unused-note.log",
+        "logs/pr81-actual-checker-changed-unused-note.log",
+        "logs/pr81-actual-checker-consumed-field.log"
+      ]
+    },
+    {
+      "id": "F89",
+      "pr": 89,
+      "status": "CONFIRMED_LOCAL_COMPATIBILITY",
+      "category": "integration",
+      "disposition": "PASS_SCOPED_LOCAL_REBASE",
+      "finding": "Six-commit rebase needed one Dockerfile Python-dependency conflict resolution. Retained exact PR89 pins compatible with main mcp<2. Server, repo runner and allowlist tests remain byte-identical to main. Both native conformance runs 46/54 pass,6 NOT_RUN,2 SKIPPED. Docker builds, UID/tool smoke and actual SDK startup pass; three MCP guard mutants detected. No candidate hosted CI, deployment or isolation certification.",
+      "evidence": [
+        "REBASE89.json",
+        "logs/rebase89-range-diff.log",
+        "MCP_MUTATIONS.json",
+        "logs/conformance-main.log",
+        "logs/conformance-rebase89.log"
+      ]
+    },
+    {
+      "id": "CANDIDATE",
+      "status": "PARTIALLY_CONFIRMED",
+      "category": "model-versus-integration",
+      "finding": "Chuggie decision model matches independent oracle on all 512 mutation evidence states,64 identifier states,40 aggregates. It assumes admitted booleans; it neither produces nor authenticates source/run/assertion identities. Thus the decision correction is supported, real execution binding is NOT_ESTABLISHED.",
+      "evidence": [
+        "model-repeat.json",
+        "model-optimized.json",
+        "chuggie-original/candidate.py"
+      ]
+    },
+    {
+      "id": "SURVIVORS",
+      "status": "EXPLICITLY_RETAINED",
+      "category": "mutation-coverage",
+      "finding": "15/16 own decision-model mutants killed,1 equivalent conflict operand reorder survived. Native PR17 self-campaign6 KILLED/1 SURVIVED and PR70 9 KILLED/1 SURVIVED: both retain baseline-isolation-removed probe as known coverage gap, not equivalent or fixed. MCP3/3 killed. Zero crash kills.",
+      "evidence": [
+        "independent/PHYSICAL_MUTATIONS.json",
+        "native-self-pr17.json",
+        "native-self-pr70.json",
+        "MCP_MUTATIONS.json"
+      ]
+    },
+    {
+      "id": "F89-INHERITED-ACTION",
+      "pr": 89,
+      "status": "CONFIRMED",
+      "category": "post-rebase-hardening-completeness",
+      "disposition": "ITERATE",
+      "finding": "Original PR89 has seven actual Action uses, all SHA-pinned, confirming Chuggie. Rebased tree has an eighth use inherited from current main: foundry-rs/foundry-toolchain@v1. Functional compatibility is not all-actions-pinned closure. Initial scanner comment false positive preserved separately; final anchored statement scanner excludes comments. Frozen-lockfile drift rejects; removing that guard admits the changed dependency.",
+      "evidence": [
+        "LOCK_CONTROLS.json",
+        "logs/lock-frozen-drift.log",
+        "logs/lock-removed-frozen-guard.log",
+        "logs/rebase89-diff.log"
+      ]
+    }
+  ],
+  "production": "HOLD"
+}

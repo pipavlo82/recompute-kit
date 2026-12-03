@@ -1,0 +1,15 @@
+{
+  "dir": "/mnt/d/PAVLO HQ/Workspaces/recompute-chuggie-four-pr-review-20261203/independent/fixtures/pr17-optimized-different-assertion-same-text/fixture",
+  "mutations_sha256": "b948f1161c0abcb89df7d42335e58591d872e0190e86264a9db09cef4a9b956d",
+  "results": [
+    {
+      "class": "guard",
+      "label": "different-assertion-same-text",
+      "must": "",
+      "verdict": "KILLED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "python3 -O check.py",
+  "verdict": "verified-good"
+}

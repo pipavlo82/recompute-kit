@@ -1,0 +1,15 @@
+{
+  "dir": "/mnt/d/PAVLO HQ/Workspaces/recompute-chuggie-four-pr-review-20261203/independent/fixtures/pr17-optimized-intended/fixture",
+  "mutations_sha256": "47cbd26001da461d0c55c301648d6f071cd1398fa2840c38f6da356d5abde129",
+  "results": [
+    {
+      "class": "guard",
+      "label": "intended",
+      "must": "",
+      "verdict": "KILLED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "python3 -O check.py",
+  "verdict": "verified-good"
+}

@@ -1,0 +1,35 @@
+{
+  "utc": "2026-12-03T21:47:47.822401+00:00",
+  "zip_sha256": "ae7ada2cf29c87349c277d6ab7cd0d1cf4033a05874fa53ef53b4b9f6a821b34",
+  "payloads_verified": 444,
+  "full_archive_replay": {
+    "status": "MATCH",
+    "full": true,
+    "manifest_members": 444,
+    "native_controls": 42,
+    "model_cases": 616,
+    "model_mutants": 16,
+    "survivor": "equivalent_conflict_order"
+  },
+  "upstream": {
+    "17": {
+      "headRefOid": "fa68f66e45dc8be0888ca02f79bfb5ad17fd1a27",
+      "state": "OPEN"
+    },
+    "70": {
+      "headRefOid": "33c00027aefe91975bac247e25e2ee754808d2b7",
+      "state": "OPEN"
+    },
+    "81": {
+      "headRefOid": "83afb9882458c073fd23b1aa0a674c8bd88b5063",
+      "state": "OPEN"
+    },
+    "89": {
+      "headRefOid": "20abb0457aaaefe98a0e70a6af3c0fac32d1ca98",
+      "state": "OPEN"
+    }
+  },
+  "production": "HOLD",
+  "publication": "NOT_PERFORMED",
+  "scope": "External sidecar; not inside the self-hashed archive."
+}

@@ -1,0 +1,57 @@
+{
+  "head": "d5ccd02ae8ff024950a35404354b46cdf5606146",
+  "main": "26d95c722880e86f91473afdff6ad489ec8d5576",
+  "resolution": "Only Dockerfile pip dependency conflict: retained PR89 exact pins (mcp1.30 remains <2); no server/command-boundary edits.",
+  "preserved": {
+    "mcp/server.py": {
+      "sha256": "488ceaf4be46c5e0ba02d395cc036e2a29ec51e76bee8b4f909ee45d4c8f6474",
+      "same_as_main": true
+    },
+    "bin/recompute-repo": {
+      "sha256": "17efd476da588fc53fca81f3762f5efc61f4bcd84b88933af1824ae483fed541",
+      "same_as_main": true
+    },
+    "tools/test_recompute_repo_allowlist.py": {
+      "sha256": "ba91461268bc998cfeac8a5250c84426195524773eacfc4ded29086d51ee6efe",
+      "same_as_main": true
+    }
+  },
+  "runs": [
+    {
+      "label": "rebase89-stage",
+      "exit": 0
+    },
+    {
+      "label": "rebase89-continue",
+      "exit": 0
+    },
+    {
+      "label": "rebase89-range-diff",
+      "exit": 0
+    },
+    {
+      "label": "rebase89-diff",
+      "exit": 0
+    },
+    {
+      "label": "docker89-build",
+      "exit": 0
+    },
+    {
+      "label": "docker89-tools",
+      "exit": 0
+    },
+    {
+      "label": "docker89-server-start",
+      "exit": 0
+    },
+    {
+      "label": "docker89-inspect",
+      "exit": 0
+    },
+    {
+      "label": "docker89-cleanup",
+      "exit": 0
+    }
+  ]
+}

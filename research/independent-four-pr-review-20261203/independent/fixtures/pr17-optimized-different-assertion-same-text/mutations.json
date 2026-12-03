@@ -1,0 +1,10 @@
+[
+  {
+    "file": "target.py",
+    "find": "x = 1",
+    "replace": "x = 2",
+    "class": "guard",
+    "label": "different-assertion-same-text",
+    "kill_witness": "SEMANTIC_RULE_A"
+  }
+]

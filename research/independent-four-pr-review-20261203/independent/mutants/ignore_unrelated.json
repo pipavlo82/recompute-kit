@@ -1,0 +1,37 @@
+{
+  "total": 616,
+  "mismatches": [
+    {
+      "kind": "mutation",
+      "input": {
+        "baseline_green": true,
+        "applied_once": true,
+        "same_subject": true,
+        "observed_semantically": true,
+        "adapter_admitted": true,
+        "completed": true,
+        "unrelated_failure": true,
+        "intended_assertion_failed": false,
+        "suite_green": true
+      },
+      "actual": "SURVIVED",
+      "expected": "UNVERIFIABLE"
+    },
+    {
+      "kind": "mutation",
+      "input": {
+        "baseline_green": true,
+        "applied_once": true,
+        "same_subject": true,
+        "observed_semantically": true,
+        "adapter_admitted": true,
+        "completed": true,
+        "unrelated_failure": true,
+        "intended_assertion_failed": true,
+        "suite_green": false
+      },
+      "actual": "KILLED",
+      "expected": "UNVERIFIABLE"
+    }
+  ]
+}

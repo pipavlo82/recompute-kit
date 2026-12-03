@@ -1,0 +1,17 @@
+{
+  "total": 616,
+  "mismatches": [
+    {
+      "kind": "aggregate",
+      "input": [],
+      "actual": [
+        0,
+        "verified-good"
+      ],
+      "expected": [
+        2,
+        "UNVERIFIABLE"
+      ]
+    }
+  ]
+}

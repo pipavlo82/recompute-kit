@@ -1,0 +1,16 @@
+{
+  "dir": "/mnt/d/PAVLO HQ/Workspaces/recompute-chuggie-four-pr-review-20261203/independent/fixtures/pr17-optimized-no-witness-crash/fixture",
+  "mutations_sha256": "83cda220a7177146618e3802d6ebd5fa94795c1ef1d45597167111d93abeda51",
+  "results": [
+    {
+      "class": "guard",
+      "label": "no-witness-crash",
+      "must": "",
+      "reason": "exit 1 without the declared kill_witness 'SEMANTIC_RULE_A' \u2014 the mutant died unobserved, which is not a kill",
+      "verdict": "CRASHED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "python3 -O check.py",
+  "verdict": "UNVERIFIABLE"
+}

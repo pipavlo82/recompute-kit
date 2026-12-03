@@ -1,0 +1,227 @@
+{
+  "total": 616,
+  "mismatches": [
+    {
+      "kind": "aggregate",
+      "input": [
+        "SURVIVED",
+        "UNVERIFIABLE"
+      ],
+      "actual": [
+        2,
+        "UNVERIFIABLE"
+      ],
+      "expected": [
+        1,
+        "verified-bad"
+      ]
+    },
+    {
+      "kind": "aggregate",
+      "input": [
+        "UNVERIFIABLE",
+        "SURVIVED"
+      ],
+      "actual": [
+        2,
+        "UNVERIFIABLE"
+      ],
+      "expected": [
+        1,
+        "verified-bad"
+      ]
+    },
+    {
+      "kind": "aggregate",
+      "input": [
+        "KILLED",
+        "SURVIVED",
+        "UNVERIFIABLE"
+      ],
+      "actual": [
+        2,
+        "UNVERIFIABLE"
+      ],
+      "expected": [
+        1,
+        "verified-bad"
+      ]
+    },
+    {
+      "kind": "aggregate",
+      "input": [
+        "KILLED",
+        "UNVERIFIABLE",
+        "SURVIVED"
+      ],
+      "actual": [
+        2,
+        "UNVERIFIABLE"
+      ],
+      "expected": [
+        1,
+        "verified-bad"
+      ]
+    },
+    {
+      "kind": "aggregate",
+      "input": [
+        "SURVIVED",
+        "KILLED",
+        "UNVERIFIABLE"
+      ],
+      "actual": [
+        2,
+        "UNVERIFIABLE"
+      ],
+      "expected": [
+        1,
+        "verified-bad"
+      ]
+    },
+    {
+      "kind": "aggregate",
+      "input": [
+        "SURVIVED",
+        "SURVIVED",
+        "UNVERIFIABLE"
+      ],
+      "actual": [
+        2,
+        "UNVERIFIABLE"
+      ],
+      "expected": [
+        1,
+        "verified-bad"
+      ]
+    },
+    {
+      "kind": "aggregate",
+      "input": [
+        "SURVIVED",
+        "UNVERIFIABLE",
+        "KILLED"
+      ],
+      "actual": [
+        2,
+        "UNVERIFIABLE"
+      ],
+      "expected": [
+        1,
+        "verified-bad"
+      ]
+    },
+    {
+      "kind": "aggregate",
+      "input": [
+        "SURVIVED",
+        "UNVERIFIABLE",
+        "SURVIVED"
+      ],
+      "actual": [
+        2,
+        "UNVERIFIABLE"
+      ],
+      "expected": [
+        1,
+        "verified-bad"
+      ]
+    },
+    {
+      "kind": "aggregate",
+      "input": [
+        "SURVIVED",
+        "UNVERIFIABLE",
+        "UNVERIFIABLE"
+      ],
+      "actual": [
+        2,
+        "UNVERIFIABLE"
+      ],
+      "expected": [
+        1,
+        "verified-bad"
+      ]
+    },
+    {
+      "kind": "aggregate",
+      "input": [
+        "UNVERIFIABLE",
+        "KILLED",
+        "SURVIVED"
+      ],
+      "actual": [
+        2,
+        "UNVERIFIABLE"
+      ],
+      "expected": [
+        1,
+        "verified-bad"
+      ]
+    },
+    {
+      "kind": "aggregate",
+      "input": [
+        "UNVERIFIABLE",
+        "SURVIVED",
+        "KILLED"
+      ],
+      "actual": [
+        2,
+        "UNVERIFIABLE"
+      ],
+      "expected": [
+        1,
+        "verified-bad"
+      ]
+    },
+    {
+      "kind": "aggregate",
+      "input": [
+        "UNVERIFIABLE",
+        "SURVIVED",
+        "SURVIVED"
+      ],
+      "actual": [
+        2,
+        "UNVERIFIABLE"
+      ],
+      "expected": [
+        1,
+        "verified-bad"
+      ]
+    },
+    {
+      "kind": "aggregate",
+      "input": [
+        "UNVERIFIABLE",
+        "SURVIVED",
+        "UNVERIFIABLE"
+      ],
+      "actual": [
+        2,
+        "UNVERIFIABLE"
+      ],
+      "expected": [
+        1,
+        "verified-bad"
+      ]
+    },
+    {
+      "kind": "aggregate",
+      "input": [
+        "UNVERIFIABLE",
+        "UNVERIFIABLE",
+        "SURVIVED"
+      ],
+      "actual": [
+        2,
+        "UNVERIFIABLE"
+      ],
+      "expected": [
+        1,
+        "verified-bad"
+      ]
+    }
+  ]
+}

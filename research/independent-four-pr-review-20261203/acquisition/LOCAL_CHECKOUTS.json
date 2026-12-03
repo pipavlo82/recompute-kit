@@ -1,0 +1,127 @@
+[
+  {
+    "path": "D:\\PAVLO HQ\\Workspaces\\recompute-lens-browser-recipes-v0\\ci-crlf-control-10a9ae4\\false",
+    "head": "10a9ae48bb2877225eaf1be8f6653734e737bbb5",
+    "status": ""
+  },
+  {
+    "path": "D:\\PAVLO HQ\\Workspaces\\recompute-lens-browser-recipes-v0\\ci-crlf-control-10a9ae4\\true",
+    "head": "10a9ae48bb2877225eaf1be8f6653734e737bbb5",
+    "status": ""
+  },
+  {
+    "path": "D:\\PAVLO HQ\\Workspaces\\recompute-lens-browser-recipes-v0\\echo-after-removal",
+    "head": "84cf444537f9fdc028c355a830790fa80597f4aa",
+    "status": " M research/agent-action-anchor-browser-v0/LIMITATIONS.md\n M research/agent-action-anchor-browser-v0/README.md\n M tests/agent-anchor/browser.spec.mjs\n M tests/agent-anchor/conformance.mjs\n M tests/agent-anchor/mutations.mjs\n M tests/agent-anchor/production.mjs\n M tests/agent-anchor/validate.py\n?? research/agent-action-anchor-browser-v0/UPSTREAM_CLARIFICATIONS_PROPOSED.md\n?? tests/agent-anchor/fixtures/review-regressions-v0.json\n?? tests/agent-anchor/generate-review-regressions.mjs\n?? tests/agent-anchor/mutations-review.json\n?? tests/agent-anchor/review-authentication.mjs\n"
+  },
+  {
+    "path": "D:\\PAVLO HQ\\Workspaces\\recompute-lens-browser-recipes-v0\\echo-before",
+    "head": "84cf444537f9fdc028c355a830790fa80597f4aa",
+    "status": ""
+  },
+  {
+    "path": "D:\\PAVLO HQ\\Workspaces\\recompute-lens-browser-recipes-v0\\fresh-echo-d4d93de",
+    "head": "d4d93debddcdbbbba453507b238603ada037343d",
+    "status": ""
+  },
+  {
+    "path": "D:\\PAVLO HQ\\Workspaces\\recompute-lens-browser-recipes-v0\\fresh-windows-84cf444",
+    "head": "84cf444537f9fdc028c355a830790fa80597f4aa",
+    "status": ""
+  },
+  {
+    "path": "D:\\PAVLO HQ\\Workspaces\\recompute-lens-browser-recipes-v0\\fresh-windows-d1e6225",
+    "head": "d1e62255d2d434aee206eaddf7ca0764d63a15a6",
+    "status": ""
+  },
+  {
+    "path": "D:\\PAVLO HQ\\Workspaces\\recompute-lens-browser-recipes-v0\\fresh-windows-de695f0",
+    "head": "de695f06a55684843baa7e80549786eedf7d7d7a",
+    "status": ""
+  },
+  {
+    "path": "D:\\PAVLO HQ\\Workspaces\\recompute-lens-browser-recipes-v0\\sources\\invinoveritas",
+    "head": "ce8c504f2ae4d9b389b53823fe16afec7fcf3bb3",
+    "status": ""
+  },
+  {
+    "path": "D:\\PAVLO HQ\\Workspaces\\recompute-lens-browser-recipes-v0\\sources\\receiptos-verify",
+    "head": "f39ac3b289be6baef1140c53976d525d8eb45c8c",
+    "status": ""
+  },
+  {
+    "path": "D:\\PAVLO HQ\\Workspaces\\recompute-lens-browser-recipes-v0\\sources\\recompute-kit",
+    "head": "b4537d73bda4e4df73c4b105ee516a43c351ba02",
+    "status": ""
+  },
+  {
+    "path": "D:\\PAVLO HQ\\Workspaces\\recompute-lens-browser-recipes-v0\\sources\\rvr",
+    "head": "9dd36e882dd372f264b77b179130948aa5adcbde",
+    "status": ""
+  },
+  {
+    "path": "D:\\PAVLO HQ\\Workspaces\\recompute-pr88-security-audit-20261108\\private-handoff-tiago-20261108\\final-bundle-checkout",
+    "head": "0e380d64369490f6d8862d64db1ec23fef020a49",
+    "status": ""
+  },
+  {
+    "path": "D:\\PAVLO HQ\\Workspaces\\recompute-pr88-security-audit-20261108\\repo",
+    "head": "0e380d64369490f6d8862d64db1ec23fef020a49",
+    "status": ""
+  },
+  {
+    "path": "D:\\PAVLO HQ\\Workspaces\\recompute-pr90-pr92-final-20261129\\aux-repos\\invino",
+    "head": "ce8c504f2ae4d9b389b53823fe16afec7fcf3bb3",
+    "status": ""
+  },
+  {
+    "path": "D:\\PAVLO HQ\\Workspaces\\recompute-pr90-pr92-final-20261129\\aux-repos\\receiptos",
+    "head": "ac82f93b81559b4da61ae766824bb5fcf54388f4",
+    "status": ""
+  },
+  {
+    "path": "D:\\PAVLO HQ\\Workspaces\\recompute-pr90-pr92-final-20261129\\aux-repos\\rvr",
+    "head": "9dd36e882dd372f264b77b179130948aa5adcbde",
+    "status": ""
+  },
+  {
+    "path": "D:\\PAVLO HQ\\Workspaces\\recompute-pr90-pr92-final-20261129\\base",
+    "head": "8af958a874fbdb66d1e513eba12ee02f19507b49",
+    "status": ""
+  },
+  {
+    "path": "D:\\PAVLO HQ\\Workspaces\\recompute-pr90-pr92-final-20261129\\merge-simulation",
+    "head": "1549848844830c699dd84ddae838abb41d50358a",
+    "status": ""
+  },
+  {
+    "path": "D:\\PAVLO HQ\\Workspaces\\recompute-pr90-pr92-final-20261129\\pr90",
+    "head": "6c1acce0a583af31f690f25c89d769139baf1df6",
+    "status": ""
+  },
+  {
+    "path": "D:\\PAVLO HQ\\Workspaces\\recompute-pr90-pr92-final-20261129\\pr92",
+    "head": "ad81065227b7a1d6b0e8fbdab4b40328537c6c28",
+    "status": ""
+  },
+  {
+    "path": "D:\\PAVLO HQ\\Workspaces\\recompute-pr93-review-20261129\\checkout",
+    "head": "8d86e2a2e635033fbe5834fdb26a3cca4d3b9603",
+    "status": ""
+  },
+  {
+    "path": "D:\\PAVLO HQ\\Workspaces\\recompute-pr93-review-20261129\\flash-source",
+    "head": "b16f96026cd176b9a057d9807532faddcc8ba23b",
+    "status": ""
+  },
+  {
+    "path": "D:\\PAVLO HQ\\Workspaces\\recompute-pr93-review-20261129\\verifier-source",
+    "head": "2ac5ecbbe473421a963d67e55f182e9a36576f7c",
+    "status": ""
+  },
+  {
+    "path": "D:\\PAVLO HQ\\Workspaces\\recompute-sidecar-design-20261201\\source",
+    "head": "26d95c722880e86f91473afdff6ad489ec8d5576",
+    "status": ""
+  }
+]

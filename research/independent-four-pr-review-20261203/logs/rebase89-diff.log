@@ -1,0 +1,170 @@
+diff --git a/.github/workflows/chain-neutral-research.yml b/.github/workflows/chain-neutral-research.yml
+index 9fde2d3..fe439c2 100644
+--- a/.github/workflows/chain-neutral-research.yml
++++ b/.github/workflows/chain-neutral-research.yml
+@@ -15,11 +15,11 @@ jobs:
+   finite-research:
+     runs-on: ubuntu-latest
+     steps:
+-      - uses: actions/checkout@v4
+-      - uses: actions/setup-python@v5
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
++      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+         with:
+           python-version: '3.12'
+-      - uses: actions/setup-node@v4
++      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+         with:
+           node-version: '22'
+       - name: Independent canonical comparison dependency
+@@ -33,7 +33,7 @@ jobs:
+           python3 -B "$P/bootstrap.py" "$CHAIN_PROOF_SOURCES"
+           python3 -B "$P/validate.py" --out "$RUNNER_TEMP/chain-proof-evidence"
+           git diff --exit-code
+-      - uses: actions/upload-artifact@v4
++      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+         if: always()
+         with:
+           name: exact-research-replay
+diff --git a/.github/workflows/conformance.yml b/.github/workflows/conformance.yml
+index 7dba266..b9a97dc 100644
+--- a/.github/workflows/conformance.yml
++++ b/.github/workflows/conformance.yml
+@@ -21,24 +21,25 @@ jobs:
+   conformance:
+     runs-on: ubuntu-latest
+     steps:
+-      - uses: actions/checkout@v4
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+ 
+-      - uses: actions/setup-python@v5
++      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+         with:
+           python-version: "3.12"
+ 
+-      - uses: oven-sh/setup-bun@v2
++      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+         with:
+-          bun-version: latest
++          bun-version: 1.4.4 # pinned (not `latest`) to the version the container image is smoke-tested against
+ 
+       # ethers is a real dependency of several gates. Without this the TS suites fail to
+       # resolve it, which CI would otherwise report as refuted vectors — a green-about-the-
+       # wrong-question in reverse, and exactly what the first run of this workflow did.
+-      # --no-save: bun would otherwise write a lockfile the repo does not track, leaving the
+-      # tree dirty and tripping the cleanliness assertion at the end of this job.
++      # --frozen-lockfile: install exactly what bun.lock pins (drift from package.json fails here,
++      # not silently) and never rewrite the lockfile, so the tree stays clean for the cleanliness
++      # assertion at the end of this job.
+       - name: Install dependencies
+         run: |
+-          bun install --no-save
++          bun install --frozen-lockfile
+           # erc-8309-envelope-v0 is the first suite with a real Python dependency; without this
+           # its gate import-errors and the infra negative control (below) takes the red for it.
+           python3 -m pip install --quiet rfc8785 jsonschema
+@@ -239,7 +240,7 @@ jobs:
+             exit 1
+           fi
+           # Attributed by the declared-runtime precondition, before execution, not by matching stderr wording: bun's
+-          # message for a missing package floats with bun-version: latest, and a wording list cannot keep up (#68).
++          # missing-package message can change between versions, so we assert our own precondition line, not it (#68).
+           for s in tee-inference-v0 tee-inference-enclave-v0; do
+             if ! grep -q -- "- $s: precondition: runtime dependency missing" /tmp/infra.out; then
+               echo "::error::$s reached the adapter with node_modules hidden — its runtime dependency was not checked as a precondition"
+diff --git a/.gitignore b/.gitignore
+index 9164c6b..6ae11ea 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -4,4 +4,5 @@ __pycache__/
+ 
+ # seam4/envelope-align recipe dep
+ node_modules/
++# bun.lock is the committed lockfile; keep a stray npm lockfile out so the tree holds one source of truth
+ package-lock.json
+diff --git a/Dockerfile b/Dockerfile
+index c3d6cec..b6acbef 100644
+--- a/Dockerfile
++++ b/Dockerfile
+@@ -15,17 +15,23 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
+     && apt-get update && apt-get install -y --no-install-recommends gh \
+     && rm -rf /var/lib/apt/lists/*
+ 
+-# Foundry (forge) — the recompute_repo verb's default test runner
++# Foundry (forge) — the recompute_repo verb's default test runner.
++# Installed under /opt (world-readable) so the non-root runtime user can reach it.
++ENV FOUNDRY_DIR=/opt/foundry
+ RUN curl -L https://foundry.paradigm.xyz | bash \
+-    && /root/.foundry/bin/foundryup
+-ENV PATH="/root/.foundry/bin:${PATH}"
++    && /opt/foundry/bin/foundryup
++ENV PATH="/opt/foundry/bin:${PATH}"
+ 
+-# Bun — runtime for stdio conformance adapters (e.g. the chronicle continuity gate)
+-RUN curl -fsSL https://bun.sh/install | bash
+-ENV PATH="/root/.bun/bin:${PATH}"
++# Bun — runtime for stdio conformance adapters (e.g. the chronicle continuity gate).
++# Installed under /opt for the same reason. Pinned (not the installer's default latest) so a rebuild
++# can't silently pull a newer bun — same rebuild-bomb class as the unpinned pip deps below; matches CI.
++ENV BUN_INSTALL=/opt/bun
++RUN curl -fsSL https://bun.sh/install | bash -s "bun-v1.4.4"
++ENV PATH="/opt/bun/bin:${PATH}"
+ 
+-# MCP SDK + OpenTimestamps client (for the 8263/precedence recipe)
+-RUN pip install --no-cache-dir "mcp<2" opentimestamps-client pycryptodome
++# MCP SDK + OpenTimestamps client (for the 8263/precedence recipe). Pinned: unpinned mcp now
++# resolves to 2.x, whose FastMCP->MCPServer rename breaks mcp/server.py at import.
++RUN pip install --no-cache-dir mcp==1.30.0 opentimestamps-client==0.8.0 pycryptodome==4.5.0
+ 
+ WORKDIR /app
+ COPY bin/ ./bin/
+@@ -33,6 +39,12 @@ COPY mcp/ ./mcp/
+ COPY conformance/ ./conformance/
+ RUN chmod +x bin/*
+ 
++# Drop root: run the server as an unprivileged user (blast-radius hardening).
++# The toolchains live under /opt (world-readable); /app is owned by this user.
++RUN useradd --create-home --uid 10001 app \
++    && chown -R app:app /app
++USER app
++
+ EXPOSE 7079
+ # server.py binds 0.0.0.0:7079 (streamable-HTTP) and pins PATH to find forge/gh/pdftotext
+ CMD ["python", "mcp/server.py"]
+diff --git a/bun.lock b/bun.lock
+new file mode 100644
+index 0000000..5586326
+--- /dev/null
++++ b/bun.lock
+@@ -0,0 +1,31 @@
++{
++  "lockfileVersion": 1,
++  "configVersion": 1,
++  "workspaces": {
++    "": {
++      "name": "recompute-kit-node-recipes",
++      "dependencies": {
++        "ethers": "^6.13.0",
++      },
++    },
++  },
++  "packages": {
++    "@adraffy/ens-normalize": ["@adraffy/ens-normalize@1.11.1", "", {}, "sha512-nhCBV3quEgesuf7c7KYfperqSS14T8bYuvJ8PcLJp6znkZpFc0AuW4qBtr8eKVyPPe/8RSr7sglCWPU5eaxwKQ=="],
++
++    "@noble/curves": ["@noble/curves@1.2.0", "", { "dependencies": { "@noble/hashes": "1.3.2" } }, "sha512-oYclrNgRaM9SsBUBVbb8M6DTV7ZHRTKugureoYEncY5c65HOmRzvSiTE3y5CYaPYJA/GVkrhXEoF0M3Ya9PMnw=="],
++
++    "@noble/hashes": ["@noble/hashes@1.3.2", "", {}, "sha512-MVC8EAQp7MvEcm30KWENFjgR+Mkmf+D189XJTkFIlwohU5hcBbn1ZkKq7KVTi2Hme3PMGF390DaL52beVrIihQ=="],
++
++    "@types/node": ["@types/node@22.7.5", "", { "dependencies": { "undici-types": "~6.19.2" } }, "sha512-jML7s2NAzMWc//QSJ1a3prpk78cOPchGvXJsC3C6R6PSMoooztvRVQEz89gmBTBY1SPMaqo5teB4uNHPdetShQ=="],
++
++    "aes-js": ["aes-js@4.0.0-beta.5", "", {}, "sha512-G965FqalsNyrPqgEGON7nIx1e/OVENSgiEIzyC63haUMuvNnwIgIjMs52hlTCKhkBny7A2ORNlfY9Zu+jmGk1Q=="],
++
++    "ethers": ["ethers@6.17.0", "", { "dependencies": { "@adraffy/ens-normalize": "1.11.1", "@noble/curves": "1.2.0", "@noble/hashes": "1.3.2", "@types/node": "22.7.5", "aes-js": "4.0.0-beta.5", "tslib": "2.7.0", "ws": "8.21.0" } }, "sha512-BpyrpIPJ3ydEVow8zGaz1DuPS7YU8DcWxuBnY9a0UA/lvAPwrMr+EPXsfrul628SRaekPNeIM4UFh/91GWZang=="],
++
++    "tslib": ["tslib@2.7.0", "", {}, "sha512-gLXCKdN1/j47AiHiOkJN69hJmcbGTHI0ImLmbYLHykhgeN0jVGola9yVjFgzCUklsZQMW55o+dW7IXv3RCXDzA=="],
++
++    "undici-types": ["undici-types@6.19.8", "", {}, "sha512-ve2KP6f/JnbPBFyobGHuerC9g1FYGn/F8n1LWTwNxCEzd6IfqTwUQcNXgEtmmQ6DlRrC1hrSrBnCZPokRrDHjw=="],
++
++    "ws": ["ws@8.21.0", "", { "peerDependencies": { "bufferutil": "^4.0.1", "utf-8-validate": ">=5.0.2" }, "optionalPeers": ["bufferutil", "utf-8-validate"] }, "sha512-Vsp28b7DRcimFQvrqu2Wek3z1iYxDCWqHYB8Qsnk/S4RfaCQzPGPyBNuVjJV3cd6UiKtUtp6sNM77gWvzcCH+g=="],
++  }
++}

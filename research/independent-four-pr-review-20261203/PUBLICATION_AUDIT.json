@@ -1,0 +1,38 @@
+{
+  "status": "PATTERN_SCAN_PASS",
+  "scanned_members": 5620,
+  "hits": [],
+  "licenses": {
+    "sources/main.tar!LICENSE": {
+      "sha256": "405d0af6743b62b00a440d519b85fd9c3f159ff85b3bcfcd8c683e6372b4a7aa",
+      "text": "CC0 1.0 Universal\n\nTo the extent possible under law, the authors have dedicated all copyright and\nrelated and neighboring rights to this software to the public domain worldwide.\nThis software is distributed without any warranty.\n\nYou should have received a copy of the CC0 Public Domain Dedication along with this\nsoftware. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.\n\nSPDX-License-Identifier: CC0-1.0\n"
+    },
+    "sources/pr17.tar!LICENSE": {
+      "sha256": "405d0af6743b62b00a440d519b85fd9c3f159ff85b3bcfcd8c683e6372b4a7aa",
+      "text": "CC0 1.0 Universal\n\nTo the extent possible under law, the authors have dedicated all copyright and\nrelated and neighboring rights to this software to the public domain worldwide.\nThis software is distributed without any warranty.\n\nYou should have received a copy of the CC0 Public Domain Dedication along with this\nsoftware. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.\n\nSPDX-License-Identifier: CC0-1.0\n"
+    },
+    "sources/pr70.tar!LICENSE": {
+      "sha256": "405d0af6743b62b00a440d519b85fd9c3f159ff85b3bcfcd8c683e6372b4a7aa",
+      "text": "CC0 1.0 Universal\n\nTo the extent possible under law, the authors have dedicated all copyright and\nrelated and neighboring rights to this software to the public domain worldwide.\nThis software is distributed without any warranty.\n\nYou should have received a copy of the CC0 Public Domain Dedication along with this\nsoftware. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.\n\nSPDX-License-Identifier: CC0-1.0\n"
+    },
+    "sources/pr81.tar!LICENSE": {
+      "sha256": "405d0af6743b62b00a440d519b85fd9c3f159ff85b3bcfcd8c683e6372b4a7aa",
+      "text": "CC0 1.0 Universal\n\nTo the extent possible under law, the authors have dedicated all copyright and\nrelated and neighboring rights to this software to the public domain worldwide.\nThis software is distributed without any warranty.\n\nYou should have received a copy of the CC0 Public Domain Dedication along with this\nsoftware. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.\n\nSPDX-License-Identifier: CC0-1.0\n"
+    },
+    "sources/pr89.tar!LICENSE": {
+      "sha256": "405d0af6743b62b00a440d519b85fd9c3f159ff85b3bcfcd8c683e6372b4a7aa",
+      "text": "CC0 1.0 Universal\n\nTo the extent possible under law, the authors have dedicated all copyright and\nrelated and neighboring rights to this software to the public domain worldwide.\nThis software is distributed without any warranty.\n\nYou should have received a copy of the CC0 Public Domain Dedication along with this\nsoftware. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.\n\nSPDX-License-Identifier: CC0-1.0\n"
+    },
+    "sources/rebased89.tar!LICENSE": {
+      "sha256": "405d0af6743b62b00a440d519b85fd9c3f159ff85b3bcfcd8c683e6372b4a7aa",
+      "text": "CC0 1.0 Universal\n\nTo the extent possible under law, the authors have dedicated all copyright and\nrelated and neighboring rights to this software to the public domain worldwide.\nThis software is distributed without any warranty.\n\nYou should have received a copy of the CC0 Public Domain Dedication along with this\nsoftware. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.\n\nSPDX-License-Identifier: CC0-1.0\n"
+    },
+    "sources/review.tar!LICENSE": {
+      "sha256": "405d0af6743b62b00a440d519b85fd9c3f159ff85b3bcfcd8c683e6372b4a7aa",
+      "text": "CC0 1.0 Universal\n\nTo the extent possible under law, the authors have dedicated all copyright and\nrelated and neighboring rights to this software to the public domain worldwide.\nThis software is distributed without any warranty.\n\nYou should have received a copy of the CC0 Public Domain Dedication along with this\nsoftware. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.\n\nSPDX-License-Identifier: CC0-1.0\n"
+    }
+  },
+  "original_manifest_members": 444,
+  "bundle_blobs_scanned": 1319,
+  "bundle_secret_pattern_hits": []
+}

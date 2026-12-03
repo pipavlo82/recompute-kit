@@ -1,0 +1,11 @@
+Python adapter: 47/48 vectors
+TypeScript adapter: 47/48 vectors
+Cross-language agreement: 48/48 vectors
+NEGATIVE CONTROL RED codepoint_sort
+NEGATIVE CONTROL RED python_native_numbers
+NEGATIVE CONTROL RED permit_negative_zero
+NEGATIVE CONTROL RED permit_unsafe_integer
+NEGATIVE CONTROL RED missing_terminal_lf
+NEGATIVE CONTROL RED permit_lone_surrogate
+FAIL encode-json-utf8-lf.v0: core-insertion-ba: Python result differs from normative expectation
+core-insertion-ba: TypeScript result differs from normative expectation

@@ -1,0 +1,3 @@
+{"field": "expected_hash", "pinned": ["declared.json"], "baseline_passes": true, "changed_passes": false, "verdict_unchanged": false}
+{"field": "unused_note", "pinned": ["declared.json"], "baseline_passes": true, "changed_passes": true, "verdict_unchanged": true}
+positive enforcement control: changing expected_hash fails; changing unused_note does not

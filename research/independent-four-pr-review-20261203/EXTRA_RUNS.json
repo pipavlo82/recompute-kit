@@ -1,0 +1,106 @@
+[
+  {
+    "label": "runtime-versions",
+    "exit": 0
+  },
+  {
+    "label": "native-pr17-normal",
+    "exit": 0
+  },
+  {
+    "label": "native-pr17-repeat",
+    "exit": 0
+  },
+  {
+    "label": "native-pr17-optimized",
+    "exit": 0
+  },
+  {
+    "label": "native-self-pr17",
+    "exit": 0
+  },
+  {
+    "label": "native-pr70-normal",
+    "exit": 0
+  },
+  {
+    "label": "native-pr70-repeat",
+    "exit": 0
+  },
+  {
+    "label": "native-pr70-optimized",
+    "exit": 0
+  },
+  {
+    "label": "native-self-pr70",
+    "exit": 0
+  },
+  {
+    "label": "pr81-guard-baseline",
+    "exit": 0
+  },
+  {
+    "label": "pr81-doc-only-missing-corpus",
+    "exit": 1
+  },
+  {
+    "label": "pr81-full-guard-unused-note",
+    "exit": 0
+  },
+  {
+    "label": "pr81-actual-checker-unused-note",
+    "exit": 0
+  },
+  {
+    "label": "pr81-full-guard-changed-unused-note",
+    "exit": 1
+  },
+  {
+    "label": "pr81-actual-checker-changed-unused-note",
+    "exit": 0
+  },
+  {
+    "label": "pr81-actual-checker-consumed-field",
+    "exit": 1
+  },
+  {
+    "label": "allowlist-main-normal",
+    "exit": 0
+  },
+  {
+    "label": "allowlist-main-repeat",
+    "exit": 0
+  },
+  {
+    "label": "allowlist-main-optimized",
+    "exit": 0
+  },
+  {
+    "label": "install-main",
+    "exit": 0
+  },
+  {
+    "label": "conformance-main",
+    "exit": 0
+  },
+  {
+    "label": "allowlist-rebase89-normal",
+    "exit": 0
+  },
+  {
+    "label": "allowlist-rebase89-repeat",
+    "exit": 0
+  },
+  {
+    "label": "allowlist-rebase89-optimized",
+    "exit": 0
+  },
+  {
+    "label": "install-rebase89",
+    "exit": 0
+  },
+  {
+    "label": "conformance-rebase89",
+    "exit": 0
+  }
+]

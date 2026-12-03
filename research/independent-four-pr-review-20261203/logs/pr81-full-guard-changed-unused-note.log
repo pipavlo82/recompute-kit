@@ -1,0 +1,2 @@
+FAIL — documented identifiers (1)
+  - 0xa7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7 (hash) is quoted in README.md and is in NO account: it is not derivable from mcp/conventions.py, not pinned in a tracked corpus (hashes only), and not declared in ONCHAIN. Either pin it, derive it, or declare it with the chain and block someone can check it against. An ADDRESS can only be declared: nothing offline can establish that an address is the right one.

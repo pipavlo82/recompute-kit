@@ -1,0 +1,15 @@
+{
+  "dir": "/mnt/d/PAVLO HQ/Workspaces/recompute-chuggie-four-pr-review-20261203/independent/fixtures/pr17-optimized-witness-in-stdout-unrelated-exit/fixture",
+  "mutations_sha256": "397dae4155b1f7ee6f47e877dbb030bb000006a6996773973f7c4bbd98be8575",
+  "results": [
+    {
+      "class": "guard",
+      "label": "witness-in-stdout-unrelated-exit",
+      "must": "",
+      "verdict": "KILLED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "python3 -O check.py",
+  "verdict": "verified-good"
+}

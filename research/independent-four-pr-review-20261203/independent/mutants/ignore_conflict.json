@@ -1,0 +1,21 @@
+{
+  "total": 616,
+  "mismatches": [
+    {
+      "kind": "mutation",
+      "input": {
+        "baseline_green": true,
+        "applied_once": true,
+        "same_subject": true,
+        "observed_semantically": true,
+        "adapter_admitted": true,
+        "completed": true,
+        "unrelated_failure": false,
+        "intended_assertion_failed": true,
+        "suite_green": true
+      },
+      "actual": "KILLED",
+      "expected": "UNVERIFIABLE"
+    }
+  ]
+}

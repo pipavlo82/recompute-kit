@@ -1,0 +1,30 @@
+[
+  {
+    "name": "healthy",
+    "sha256": "488ceaf4be46c5e0ba02d395cc036e2a29ec51e76bee8b4f909ee45d4c8f6474",
+    "exit": 0,
+    "status": "PASS",
+    "failed_controls": 0
+  },
+  {
+    "name": "register_repo_tool",
+    "sha256": "5ae964374b320ac6d4da3ac71ecdf9a948cf43012442d830f875152b6ee590ee",
+    "exit": 0,
+    "status": "KILLED",
+    "failed_controls": 1
+  },
+  {
+    "name": "skip_command_grammar",
+    "sha256": "b0f802036551621700c361e070570a901cbad9e385c1cef4943f188a1c70f1af",
+    "exit": 0,
+    "status": "KILLED",
+    "failed_controls": 4
+  },
+  {
+    "name": "skip_internal_host_gate",
+    "sha256": "49e9e7d412b7d1f9ab2d50d4a0c542bdd85415c97ee66d56bbdb3a7d1505b0d1",
+    "exit": 0,
+    "status": "KILLED",
+    "failed_controls": 4
+  }
+]

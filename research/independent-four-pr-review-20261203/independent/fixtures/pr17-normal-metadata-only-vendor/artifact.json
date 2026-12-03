@@ -1,0 +1,15 @@
+{
+  "dir": "/mnt/d/PAVLO HQ/Workspaces/recompute-chuggie-four-pr-review-20261203/independent/fixtures/pr17-normal-metadata-only-vendor/fixture",
+  "mutations_sha256": "3e2009d3c5d3d5dae1ce2834de2fbe41e7ddb9febfdbf71952c8a9d5ddc54021",
+  "results": [
+    {
+      "class": "guard",
+      "label": "metadata-only-vendor",
+      "must": "",
+      "verdict": "SURVIVED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "python3 check.py",
+  "verdict": "verified-bad"
+}

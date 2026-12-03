@@ -1,0 +1,8 @@
+OK — 6 documented identifiers, all accounted for (2 derived, 0 pinned, 1 declared outside CI, 3 declared on-chain)
+  pinned means: in one of 38 vectors files a running suite declares; controls passed (real control: 0xa4901e8856b7..., only in unenforced files)
+  DERIVED  0x0501b75db8e9ef4e…  win_rate.bps.v0
+  DERIVED  0xf08010c434aa6aff…  win_rate.float-4dp.v0
+  OUTSIDE_CI 0xe4cccdfecd0a29a1…  conformance/agent-flow.vectors.json · agent-flow rounding_convention.hash; enforced by bin/conformance (its structural gate: 'does your convention hash match'), which needs foundry cast, so CI does not run it · check by hand: bin/conformance
+  ONCHAIN  0x1e2a118a2bf1c240…  Ethereum mainnet · TruthAnchor (OCP record(bytes32)) · cast code <address>
+  ONCHAIN  0x469655a08accf030…  Ethereum mainnet · anchor tx · block 25646404 · cast tx <hash>
+  ONCHAIN  0xa46ea4fc5889ad35…  0G mainnet · 0G Compute response signer (EOA, off-chain signer) · pinned by conformance/tee-inference-enclave-v0 vectors

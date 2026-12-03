@@ -1,0 +1,13 @@
+test_aggregate (__main__.Decisions.test_aggregate) ... ok
+test_conflict (__main__.Decisions.test_conflict) ... ok
+test_identifier (__main__.Decisions.test_identifier) ... ok
+test_kill (__main__.Decisions.test_kill) ... ok
+test_missing_evidence (__main__.Decisions.test_missing_evidence) ... ok
+test_no_result (__main__.Decisions.test_no_result) ... ok
+test_survivor (__main__.Decisions.test_survivor) ... ok
+test_unrelated (__main__.Decisions.test_unrelated) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK

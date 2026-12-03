@@ -1,0 +1,422 @@
+[
+  {
+    "pr": 17,
+    "mode": "normal",
+    "case": "intended",
+    "actual": "KILLED",
+    "exit": 0,
+    "expected_historical": "KILLED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 17,
+    "mode": "normal",
+    "case": "witness-in-stdout-unrelated-exit",
+    "actual": "KILLED",
+    "exit": 0,
+    "expected_historical": "KILLED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 17,
+    "mode": "normal",
+    "case": "different-assertion-same-text",
+    "actual": "KILLED",
+    "exit": 0,
+    "expected_historical": "KILLED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 17,
+    "mode": "normal",
+    "case": "no-witness-crash",
+    "actual": "CRASHED",
+    "exit": 2,
+    "expected_historical": "CRASHED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 17,
+    "mode": "normal",
+    "case": "decorative-observed",
+    "actual": "SURVIVED",
+    "exit": 1,
+    "expected_historical": "SURVIVED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 17,
+    "mode": "normal",
+    "case": "metadata-only-vendor",
+    "actual": "SURVIVED",
+    "exit": 1,
+    "expected_historical": "SURVIVED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 17,
+    "mode": "normal",
+    "case": "vendor-no-observation",
+    "actual": "SURVIVED",
+    "exit": 1,
+    "expected_historical": "SURVIVED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 17,
+    "mode": "repeat",
+    "case": "intended",
+    "actual": "KILLED",
+    "exit": 0,
+    "expected_historical": "KILLED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 17,
+    "mode": "repeat",
+    "case": "witness-in-stdout-unrelated-exit",
+    "actual": "KILLED",
+    "exit": 0,
+    "expected_historical": "KILLED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 17,
+    "mode": "repeat",
+    "case": "different-assertion-same-text",
+    "actual": "KILLED",
+    "exit": 0,
+    "expected_historical": "KILLED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 17,
+    "mode": "repeat",
+    "case": "no-witness-crash",
+    "actual": "CRASHED",
+    "exit": 2,
+    "expected_historical": "CRASHED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 17,
+    "mode": "repeat",
+    "case": "decorative-observed",
+    "actual": "SURVIVED",
+    "exit": 1,
+    "expected_historical": "SURVIVED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 17,
+    "mode": "repeat",
+    "case": "metadata-only-vendor",
+    "actual": "SURVIVED",
+    "exit": 1,
+    "expected_historical": "SURVIVED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 17,
+    "mode": "repeat",
+    "case": "vendor-no-observation",
+    "actual": "SURVIVED",
+    "exit": 1,
+    "expected_historical": "SURVIVED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 17,
+    "mode": "optimized",
+    "case": "intended",
+    "actual": "KILLED",
+    "exit": 0,
+    "expected_historical": "KILLED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 17,
+    "mode": "optimized",
+    "case": "witness-in-stdout-unrelated-exit",
+    "actual": "KILLED",
+    "exit": 0,
+    "expected_historical": "KILLED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 17,
+    "mode": "optimized",
+    "case": "different-assertion-same-text",
+    "actual": "KILLED",
+    "exit": 0,
+    "expected_historical": "KILLED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 17,
+    "mode": "optimized",
+    "case": "no-witness-crash",
+    "actual": "CRASHED",
+    "exit": 2,
+    "expected_historical": "CRASHED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 17,
+    "mode": "optimized",
+    "case": "decorative-observed",
+    "actual": "SURVIVED",
+    "exit": 1,
+    "expected_historical": "SURVIVED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 17,
+    "mode": "optimized",
+    "case": "metadata-only-vendor",
+    "actual": "SURVIVED",
+    "exit": 1,
+    "expected_historical": "SURVIVED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 17,
+    "mode": "optimized",
+    "case": "vendor-no-observation",
+    "actual": "SURVIVED",
+    "exit": 1,
+    "expected_historical": "SURVIVED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 70,
+    "mode": "normal",
+    "case": "intended",
+    "actual": "KILLED",
+    "exit": 0,
+    "expected_historical": "KILLED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 70,
+    "mode": "normal",
+    "case": "witness-in-stdout-unrelated-exit",
+    "actual": "KILLED",
+    "exit": 0,
+    "expected_historical": "KILLED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 70,
+    "mode": "normal",
+    "case": "different-assertion-same-text",
+    "actual": "KILLED",
+    "exit": 0,
+    "expected_historical": "KILLED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 70,
+    "mode": "normal",
+    "case": "no-witness-crash",
+    "actual": "CRASHED",
+    "exit": 2,
+    "expected_historical": "CRASHED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 70,
+    "mode": "normal",
+    "case": "decorative-observed",
+    "actual": "SURVIVED",
+    "exit": 1,
+    "expected_historical": "SURVIVED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 70,
+    "mode": "normal",
+    "case": "metadata-only-vendor",
+    "actual": "SURVIVED",
+    "exit": 1,
+    "expected_historical": "SURVIVED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 70,
+    "mode": "normal",
+    "case": "vendor-no-observation",
+    "actual": "UNVERIFIABLE",
+    "exit": 2,
+    "expected_historical": "UNVERIFIABLE",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 70,
+    "mode": "repeat",
+    "case": "intended",
+    "actual": "KILLED",
+    "exit": 0,
+    "expected_historical": "KILLED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 70,
+    "mode": "repeat",
+    "case": "witness-in-stdout-unrelated-exit",
+    "actual": "KILLED",
+    "exit": 0,
+    "expected_historical": "KILLED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 70,
+    "mode": "repeat",
+    "case": "different-assertion-same-text",
+    "actual": "KILLED",
+    "exit": 0,
+    "expected_historical": "KILLED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 70,
+    "mode": "repeat",
+    "case": "no-witness-crash",
+    "actual": "CRASHED",
+    "exit": 2,
+    "expected_historical": "CRASHED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 70,
+    "mode": "repeat",
+    "case": "decorative-observed",
+    "actual": "SURVIVED",
+    "exit": 1,
+    "expected_historical": "SURVIVED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 70,
+    "mode": "repeat",
+    "case": "metadata-only-vendor",
+    "actual": "SURVIVED",
+    "exit": 1,
+    "expected_historical": "SURVIVED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 70,
+    "mode": "repeat",
+    "case": "vendor-no-observation",
+    "actual": "UNVERIFIABLE",
+    "exit": 2,
+    "expected_historical": "UNVERIFIABLE",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 70,
+    "mode": "optimized",
+    "case": "intended",
+    "actual": "KILLED",
+    "exit": 0,
+    "expected_historical": "KILLED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 70,
+    "mode": "optimized",
+    "case": "witness-in-stdout-unrelated-exit",
+    "actual": "KILLED",
+    "exit": 0,
+    "expected_historical": "KILLED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 70,
+    "mode": "optimized",
+    "case": "different-assertion-same-text",
+    "actual": "KILLED",
+    "exit": 0,
+    "expected_historical": "KILLED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 70,
+    "mode": "optimized",
+    "case": "no-witness-crash",
+    "actual": "CRASHED",
+    "exit": 2,
+    "expected_historical": "CRASHED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 70,
+    "mode": "optimized",
+    "case": "decorative-observed",
+    "actual": "SURVIVED",
+    "exit": 1,
+    "expected_historical": "SURVIVED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 70,
+    "mode": "optimized",
+    "case": "metadata-only-vendor",
+    "actual": "SURVIVED",
+    "exit": 1,
+    "expected_historical": "SURVIVED",
+    "match": true,
+    "source_restored": true
+  },
+  {
+    "pr": 70,
+    "mode": "optimized",
+    "case": "vendor-no-observation",
+    "actual": "UNVERIFIABLE",
+    "exit": 2,
+    "expected_historical": "UNVERIFIABLE",
+    "match": true,
+    "source_restored": true
+  }
+]
