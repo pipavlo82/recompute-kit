@@ -1,0 +1,17 @@
+{
+  "dir": "/tmp/pr99-controls-20261203/controls/70-optimized-stdout-current-token-crash/fixture",
+  "dirty": null,
+  "mutations_sha256": "097ae0e86ca9694be057f5242357e5181ef2ad5aa6234ab92f62ad3b5ffb0b22",
+  "ref": null,
+  "results": [
+    {
+      "class": "guard",
+      "label": "stdout-current-token-crash",
+      "must": "",
+      "verdict": "KILLED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "/usr/bin/python3 -B  -O check.py",
+  "verdict": "verified-good"
+}

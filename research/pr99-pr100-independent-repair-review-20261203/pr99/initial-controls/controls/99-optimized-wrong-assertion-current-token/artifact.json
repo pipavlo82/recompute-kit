@@ -1,0 +1,18 @@
+{
+  "dir": "/tmp/pr99-controls-20261203/controls/99-optimized-wrong-assertion-current-token/fixture",
+  "dirty": null,
+  "mutations_sha256": "d19ac7bbb6696c49367268c9b382002cf58d93e2b243e12c1f2d0bde732c0724",
+  "ref": null,
+  "results": [
+    {
+      "class": "guard",
+      "label": "wrong-assertion-current-token",
+      "must": "",
+      "mutation_sha256": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+      "verdict": "KILLED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "/usr/bin/python3 -B  -O check.py",
+  "verdict": "verified-good"
+}

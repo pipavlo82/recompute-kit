@@ -1,0 +1,15 @@
+{
+  "dir": "/tmp/pr99-controls-final-20261203/controls/17-optimized-read-without-execution/fixture",
+  "mutations_sha256": "5630fe5889bd9f866be404cb66d6ccaf8aa2e26bafb039355b494240a05ad376",
+  "results": [
+    {
+      "class": "guard",
+      "label": "read-without-execution",
+      "must": "",
+      "verdict": "SURVIVED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "/usr/bin/python3 -B  -O check.py",
+  "verdict": "verified-bad"
+}

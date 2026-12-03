@@ -1,0 +1,102 @@
+{
+  "dir": "/tmp/tmp.QBdg74tIEY",
+  "dirty": null,
+  "mutations_sha256": "e253979bd39e5a15b94bbc3d6bd7490eedbaaecc84d2641a1e587ce405401a45",
+  "ref": null,
+  "results": [
+    {
+      "class": "guard",
+      "label": "per-run isolation removed (mutate in place, restore)",
+      "must": "execution freshness \u2014 the bytes written MUST be the bytes executed",
+      "mutation_sha256": "468eaf905d8cecd8f6b6492ffa1761ec4683feb7f1d0d8343eee08da918dbec4",
+      "verdict": "KILLED"
+    },
+    {
+      "class": "guard",
+      "label": "ZERO_MUTANTS guard disabled",
+      "must": "an inventory with no guard mutation MUST NOT be verified-good",
+      "mutation_sha256": "89e7ffd18fbaed87aab51e4f39470148827dc61dc301ea6e2e6137213e6a61e6",
+      "verdict": "KILLED"
+    },
+    {
+      "class": "guard",
+      "label": "kill relation degraded to any non-zero exit",
+      "must": "a mutant that died unobserved is CRASHED, never a KILL",
+      "mutation_sha256": "cff22202d49920a7752e9273ab982d384004630c47c17af486926cf4b6761570",
+      "verdict": "KILLED"
+    },
+    {
+      "class": "guard",
+      "label": "SURVIVED/KILLED branches swapped",
+      "must": "a green suite under mutation means the mutant SURVIVED",
+      "mutation_sha256": "fa3a47d3a97f00a7a50d0d4bfb4353c2eecf4577445ab4e1c7df47a262a59d24",
+      "verdict": "KILLED"
+    },
+    {
+      "class": "guard",
+      "label": "applied-exactly-once precondition disabled",
+      "must": "a mutation that did not apply exactly once MUST NOT be graded",
+      "mutation_sha256": "ba362a05c6303e29002b90cc140b1c09f3d45e8ceeabd0fcbc1615fd87061777",
+      "verdict": "KILLED"
+    },
+    {
+      "class": "guard",
+      "label": "baseline-green precondition disabled",
+      "must": "a red baseline cannot distinguish a kill from a pre-existing failure",
+      "mutation_sha256": "75524c40f30c8c441d969608f9bcec1d1fd0e326cb3e20dc8aae1e36423f7071",
+      "verdict": "KILLED"
+    },
+    {
+      "class": "probe",
+      "label": "baseline isolation removed",
+      "must": "KNOWN GAP: baseline staleness needs cross-invocation state, which no single-run vector can set up",
+      "mutation_sha256": "e9847df5a53fe8ffc946521da4a665578b6461b5bb07c6736457b3486d4db75d",
+      "verdict": "SURVIVED"
+    },
+    {
+      "class": "guard",
+      "label": "guard-counting inverted (probes counted as guards)",
+      "must": "only a `guard` gates the verdict; counting probes restores the all-probe false pass",
+      "mutation_sha256": "d8478eb19fdd63ec2c08673df3eff00e0ebb66404ba606507dc31dc148e823b4",
+      "verdict": "KILLED"
+    },
+    {
+      "class": "guard",
+      "label": "observation control disabled (everything assumed observed)",
+      "must": "a mutation result means nothing unless the suite reads the file",
+      "mutation_sha256": "2d0984bce440a3a9993ed67aeb4c9a0eda18e5025b42d6257feaf5647cafc166",
+      "verdict": "KILLED"
+    },
+    {
+      "class": "guard",
+      "label": "verdict precedence reverted (absence outranks evidence)",
+      "must": "a proven refutation outranks an UNVERIFIABLE elsewhere",
+      "mutation_sha256": "d643922eeb1f50f4bc2b84af9ed89c8b9a4ddf3177b7f87274beb20ac7aca107",
+      "verdict": "KILLED"
+    },
+    {
+      "class": "guard",
+      "label": "kill attribution removed (witness text alone kills)",
+      "must": "a KILL MUST be attributed to the intended assertion in this mutant run, not to matching text",
+      "mutation_sha256": "23198fc73a34fa8bf2a1ade635a1adf0137db8a66664fb7402f2c37a560ead7d",
+      "verdict": "KILLED"
+    },
+    {
+      "class": "guard",
+      "label": "observation payload changes the file size",
+      "must": "the observation control MUST NOT be satisfiable by a metadata-only read",
+      "mutation_sha256": "e088cff59cd279ecf31ab172f2120b0d467d5f2acbb83035a89bf5e706ec5465",
+      "verdict": "KILLED"
+    },
+    {
+      "class": "probe",
+      "label": "observation control keeps mtime",
+      "must": "no vector stats mtime; declared probe so the gap is a named survivor, not counted as covered",
+      "mutation_sha256": "eca6e230fc41ff3e41c0853a319a6d12fe7b00007a01e1daaada42faf716bfb5",
+      "verdict": "SURVIVED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "python3 conformance/mutation-survival-v0/check.py",
+  "verdict": "verified-good"
+}

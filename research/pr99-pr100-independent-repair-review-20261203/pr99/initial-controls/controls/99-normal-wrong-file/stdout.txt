@@ -1,0 +1,8 @@
+NOT OBSERVED: target.py — the suite stays green with this file destroyed, so it never reads it and no mutation on it can be graded
+mutation                                     class   verdict   guards
+------------------------------------------------------------------------------
+wrong-file                                   guard   UNVERIFIABLE 
+------------------------------------------------------------------------------
+killed 0 / survived 0 / crashed 0 / applied 1
+VERDICT: UNVERIFIABLE
+REF: none (not a git tree: nobody else can re-derive this run)

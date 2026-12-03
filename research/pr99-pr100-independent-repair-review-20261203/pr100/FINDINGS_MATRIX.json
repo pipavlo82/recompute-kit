@@ -1,0 +1,64 @@
+{
+  "reviewed_head": "cb532bfd76ea8963dea78ab6b97db3d96f27600c",
+  "stacked_base": "83afb9882458c073fd23b1aa0a674c8bd88b5063",
+  "verdict": "ITERATE",
+  "scope": "Original unused-note repair confirmed; clarify PINNED evidence meaning before treating it as exact-field enforcement.",
+  "findings": [
+    {
+      "id": "100-01",
+      "status": "CONFIRMED_REPAIR",
+      "subject": "Unused note membership",
+      "finding": "Full historical #81 accepts repinned unused note; #100 rejects, both healthy baselines pass.",
+      "evidence": "historical-controls/RESULTS.json"
+    },
+    {
+      "id": "100-02",
+      "status": "CONFIRMED",
+      "subject": "Repin and baseline gates",
+      "finding": "Healthy compared field pins; baseline-red and DRIFT do not.5/5 own physical regressions detected.",
+      "evidence": "initial-controls/CONTROLS.json"
+    },
+    {
+      "id": "100-03",
+      "status": "CONFIRMED_DOCUMENTED_LIMIT",
+      "subject": "Whole-file digest",
+      "finding": "Whole-vector checksum can pin without checking identifier semantics.",
+      "evidence": "initial-controls/CONTROLS.json"
+    },
+    {
+      "id": "100-04",
+      "status": "RESIDUAL_EVIDENCE_LIMIT",
+      "subject": "Membership and other-field assertions",
+      "finding": "Membership-only and other field with same identifier still pin; all occurrences are substituted together. Not an introduced historical regression.",
+      "evidence": "initial-controls/CONTROLS.json"
+    },
+    {
+      "id": "100-05",
+      "status": "RESIDUAL_EVIDENCE_LIMIT",
+      "subject": "Unrelated error can pin",
+      "finding": "Unrelated AssertionError or RuntimeError after substitution becomes runner SUITE and yields PINNED. Not a semantic mutation kill in this review.",
+      "evidence": "initial-controls/CONTROLS.json"
+    },
+    {
+      "id": "100-06",
+      "status": "PARTIALLY_CONFIRMED",
+      "subject": "Five real hashes claim",
+      "finding": "Five suite-level positive substitution outcomes reproduced; exact author input identifiers not supplied; two independent inputs are calldata prefixes, not standalone hashes.",
+      "evidence": "real-results/RESULTS.json"
+    },
+    {
+      "id": "100-07",
+      "status": "CONFIRMED",
+      "subject": "Aggregate budget",
+      "finding": "Selected 0x000...001 remains green after substitution and is not pinned.",
+      "evidence": "real-results/RESULTS.json"
+    },
+    {
+      "id": "100-08",
+      "status": "CONFIRMED",
+      "subject": "Historical accounts and tri-state",
+      "finding": "2 DERIVED,0 PINNED,1 OUTSIDE_CI,3 ONCHAIN unchanged; only identifier checker changed vs #81, runner unchanged.",
+      "evidence": "historical-controls/100-healthy.log"
+    }
+  ]
+}

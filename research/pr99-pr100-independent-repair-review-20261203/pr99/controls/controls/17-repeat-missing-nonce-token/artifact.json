@@ -1,0 +1,15 @@
+{
+  "dir": "/tmp/pr99-controls-final-20261203/controls/17-repeat-missing-nonce-token/fixture",
+  "mutations_sha256": "0fc7370bfe2556b72e868f230cf8d90fe59019cd0c2afac51204cbadd799d757",
+  "results": [
+    {
+      "class": "guard",
+      "label": "missing-nonce-token",
+      "must": "",
+      "verdict": "KILLED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "/usr/bin/python3 -B check.py",
+  "verdict": "verified-good"
+}

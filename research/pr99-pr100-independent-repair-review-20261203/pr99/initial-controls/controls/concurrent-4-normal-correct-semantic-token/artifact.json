@@ -1,0 +1,18 @@
+{
+  "dir": "/tmp/pr99-controls-20261203/controls/concurrent-4-normal-correct-semantic-token/fixture",
+  "dirty": null,
+  "mutations_sha256": "1bec272223be1bfd368b0724d72246849031230981926efcfe3c0857cfa40845",
+  "ref": null,
+  "results": [
+    {
+      "class": "guard",
+      "label": "correct-semantic-token",
+      "must": "",
+      "mutation_sha256": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+      "verdict": "KILLED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "/usr/bin/python3 -B check.py",
+  "verdict": "verified-good"
+}

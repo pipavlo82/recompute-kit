@@ -1,0 +1,206 @@
+[
+  {
+    "name": "witness_only",
+    "status": "KILLED",
+    "runtime_error": false,
+    "observation": {
+      "pr": 99,
+      "case": "plain-unrelated",
+      "mode": "normal",
+      "verdict": "KILLED",
+      "exit": 0,
+      "expected": "CRASHED",
+      "match": false,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "8d02aa8c01fa024a583e0badcb0d1604",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "d60030b3e966664e57879aa24604650c",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "3015ed590cb61eaec6c171323f12babd",
+          "size": 6,
+          "mtime": 1796340099193862352
+        }
+      ],
+      "source_unchanged": true
+    }
+  },
+  {
+    "name": "any_nonzero_kills",
+    "status": "KILLED",
+    "runtime_error": false,
+    "observation": {
+      "pr": 99,
+      "case": "crash-no-witness",
+      "mode": "normal",
+      "verdict": "KILLED",
+      "exit": 0,
+      "expected": "CRASHED",
+      "match": false,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "2a7800acabe305b5517dafcb7de5885f",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "21f8deb69c4f24a50aa8b91ee6d5cead",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "c6426edb97b720ba374c4994b195c0eb",
+          "size": 6,
+          "mtime": 1796340099463845562
+        }
+      ],
+      "source_unchanged": true
+    }
+  },
+  {
+    "name": "observation_size_changed",
+    "status": "KILLED",
+    "runtime_error": false,
+    "observation": {
+      "pr": 99,
+      "case": "metadata-size",
+      "mode": "normal",
+      "verdict": "SURVIVED",
+      "exit": 1,
+      "expected": "UNVERIFIABLE",
+      "match": false,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "c8ec0f5ec048bf97d487424046300c06",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "cfec846d886a4f853795e9c5cd05f296",
+          "size": 7,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "9eb92a33b69377e6320feca1251cc436",
+          "size": 6,
+          "mtime": 1796340099733833488
+        }
+      ],
+      "source_unchanged": true
+    }
+  },
+  {
+    "name": "observation_mtime_not_restored",
+    "status": "KILLED",
+    "runtime_error": false,
+    "observation": {
+      "pr": 99,
+      "case": "metadata-mtime",
+      "mode": "normal",
+      "verdict": "CRASHED",
+      "exit": 2,
+      "expected": "UNVERIFIABLE",
+      "match": false,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "6fc062bb7ea86c725bf2d04306a9649f",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "160f6705615b11854807223cf87fc9bf",
+          "size": 6,
+          "mtime": 1796340099833831645
+        },
+        {
+          "nonce": "a4b7bdc184418c0759b429d5d6b1b0d6",
+          "size": 6,
+          "mtime": 1796340099943829618
+        }
+      ],
+      "source_unchanged": true
+    }
+  },
+  {
+    "name": "nonce_static",
+    "status": "KILLED",
+    "runtime_error": false,
+    "observation": {
+      "pr": 99,
+      "case": "correct-semantic-token",
+      "mode": "normal",
+      "verdict": "KILLED",
+      "exit": 0,
+      "expected": "KILLED",
+      "match": true,
+      "nonce_unique": false,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "constant-nonce",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "constant-nonce",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "constant-nonce",
+          "size": 6,
+          "mtime": 1796340100233824081
+        }
+      ],
+      "source_unchanged": true
+    }
+  },
+  {
+    "name": "nonce_caller_forwarded",
+    "status": "KILLED",
+    "runtime_error": false,
+    "observation": {
+      "pr": 99,
+      "case": "correct-semantic-token",
+      "mode": "normal",
+      "verdict": "CRASHED",
+      "exit": 2,
+      "expected": "KILLED",
+      "match": false,
+      "nonce_unique": false,
+      "caller_not_inherited": false,
+      "observations": [
+        {
+          "nonce": "caller-must-not-propagate",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "caller-must-not-propagate",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "caller-must-not-propagate",
+          "size": 6,
+          "mtime": 1796340100523818492
+        }
+      ],
+      "source_unchanged": true
+    }
+  }
+]

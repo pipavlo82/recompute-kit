@@ -1,0 +1,519 @@
+{
+  "runs": [
+    {
+      "pr": 99,
+      "case": "correct-semantic-token",
+      "mode": "normal",
+      "verdict": "KILLED",
+      "exit": 0,
+      "expected": "KILLED",
+      "match": true,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "e85e91d7832fe10ed7eeb9adc6dc8198",
+          "size": 6,
+          "mtime": 1600000000123456789,
+          "hex": "78203d20310a"
+        },
+        {
+          "nonce": "37fe9b7152f0350473e0eefaa1bca47e",
+          "size": 6,
+          "mtime": 1600000000123456789,
+          "hex": "000000000000"
+        },
+        {
+          "nonce": "e06c9af99aab3378136f9a7cd9b3f7dc",
+          "size": 6,
+          "mtime": 1796339958789722567,
+          "hex": "78203d20320a"
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "pr": 99,
+      "case": "correct-semantic-token",
+      "mode": "normal",
+      "verdict": "KILLED",
+      "exit": 0,
+      "expected": "KILLED",
+      "match": true,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "a720f3848b6a9bda2052bf70f992c885",
+          "size": 6,
+          "mtime": 1600000000123456789,
+          "hex": "78203d20310a"
+        },
+        {
+          "nonce": "8d07c592d9144f888ce7eba1a3f48770",
+          "size": 6,
+          "mtime": 1600000000123456789,
+          "hex": "000000000000"
+        },
+        {
+          "nonce": "17433bc6bd28643e9ce6f264fd29e724",
+          "size": 6,
+          "mtime": 1796339958769721808,
+          "hex": "78203d20320a"
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "pr": 99,
+      "case": "correct-semantic-token",
+      "mode": "normal",
+      "verdict": "KILLED",
+      "exit": 0,
+      "expected": "KILLED",
+      "match": true,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "7ccf92782099fa4c281514045bc18028",
+          "size": 6,
+          "mtime": 1600000000123456789,
+          "hex": "78203d20310a"
+        },
+        {
+          "nonce": "b6b67063365cb8a0dee43269f9bc5805",
+          "size": 6,
+          "mtime": 1600000000123456789,
+          "hex": "000000000000"
+        },
+        {
+          "nonce": "ccfa0e4365ff6a094f56c082b8f1a951",
+          "size": 6,
+          "mtime": 1796339958779722188,
+          "hex": "78203d20320a"
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "pr": 99,
+      "case": "correct-semantic-token",
+      "mode": "normal",
+      "verdict": "KILLED",
+      "exit": 0,
+      "expected": "KILLED",
+      "match": true,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "1333f6aa623e790a3a4b6885f0fcaee9",
+          "size": 6,
+          "mtime": 1600000000123456789,
+          "hex": "78203d20310a"
+        },
+        {
+          "nonce": "06a11cdbf80378d5d26d73d51f2f89ae",
+          "size": 6,
+          "mtime": 1600000000123456789,
+          "hex": "000000000000"
+        },
+        {
+          "nonce": "63874460684063fc253b3e9d35b3ecf5",
+          "size": 6,
+          "mtime": 1796339958739720670,
+          "hex": "78203d20320a"
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "pr": 99,
+      "case": "correct-semantic-token",
+      "mode": "normal",
+      "verdict": "KILLED",
+      "exit": 0,
+      "expected": "KILLED",
+      "match": true,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "96c58eaf4a7b7c0cfabf8913085d3044",
+          "size": 6,
+          "mtime": 1600000000123456789,
+          "hex": "78203d20310a"
+        },
+        {
+          "nonce": "6f67a784921f9a093b7d1789388c55e6",
+          "size": 6,
+          "mtime": 1600000000123456789,
+          "hex": "000000000000"
+        },
+        {
+          "nonce": "6a27abed3936433568189b19917fda2a",
+          "size": 6,
+          "mtime": 1796339958789722567,
+          "hex": "78203d20320a"
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "pr": 99,
+      "case": "correct-semantic-token",
+      "mode": "normal",
+      "verdict": "KILLED",
+      "exit": 0,
+      "expected": "KILLED",
+      "match": true,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "807f53cae9d39c3eeb2d3c63d65bd0a6",
+          "size": 6,
+          "mtime": 1600000000123456789,
+          "hex": "78203d20310a"
+        },
+        {
+          "nonce": "bb327fb42e450a6f88f1ca224512dcf0",
+          "size": 6,
+          "mtime": 1600000000123456789,
+          "hex": "000000000000"
+        },
+        {
+          "nonce": "d707d546678389795dd59dbc5c00ecc6",
+          "size": 6,
+          "mtime": 1796339958789722567,
+          "hex": "78203d20320a"
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "pr": 99,
+      "case": "correct-semantic-token",
+      "mode": "normal",
+      "verdict": "KILLED",
+      "exit": 0,
+      "expected": "KILLED",
+      "match": true,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "b282500384bcc825a5773bab3c1e3588",
+          "size": 6,
+          "mtime": 1600000000123456789,
+          "hex": "78203d20310a"
+        },
+        {
+          "nonce": "b22d211e4a93faccc49dd8877bb2afac",
+          "size": 6,
+          "mtime": 1600000000123456789,
+          "hex": "000000000000"
+        },
+        {
+          "nonce": "ed387ff50b8c6aa5200ff8dbca48098a",
+          "size": 6,
+          "mtime": 1796339958769721808,
+          "hex": "78203d20320a"
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "pr": 99,
+      "case": "correct-semantic-token",
+      "mode": "normal",
+      "verdict": "KILLED",
+      "exit": 0,
+      "expected": "KILLED",
+      "match": true,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "81d848b0334287bbbf2c481092da89ce",
+          "size": 6,
+          "mtime": 1600000000123456789,
+          "hex": "78203d20310a"
+        },
+        {
+          "nonce": "27d2fb1ba9429c34c38f460ee0543e07",
+          "size": 6,
+          "mtime": 1600000000123456789,
+          "hex": "000000000000"
+        },
+        {
+          "nonce": "d1bd674378dd81c62d64d8a4573bd4e2",
+          "size": 6,
+          "mtime": 1796339958749721049,
+          "hex": "78203d20320a"
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "pr": 99,
+      "case": "correct-semantic-token",
+      "mode": "normal",
+      "verdict": "KILLED",
+      "exit": 0,
+      "expected": "KILLED",
+      "match": true,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "6a4e900b59ad4cc04cd8598c6e570777",
+          "size": 6,
+          "mtime": 1600000000123456789,
+          "hex": "78203d20310a"
+        },
+        {
+          "nonce": "f83939381585cb7e9c7b7a6ac2f16e65",
+          "size": 6,
+          "mtime": 1600000000123456789,
+          "hex": "000000000000"
+        },
+        {
+          "nonce": "ce5897b5ce30b5b0b46d2a0ca2c50172",
+          "size": 6,
+          "mtime": 1796339959149734676,
+          "hex": "78203d20320a"
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "pr": 99,
+      "case": "correct-semantic-token",
+      "mode": "normal",
+      "verdict": "KILLED",
+      "exit": 0,
+      "expected": "KILLED",
+      "match": true,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "4fa713a8009e847b33889cfc36fe5de5",
+          "size": 6,
+          "mtime": 1600000000123456789,
+          "hex": "78203d20310a"
+        },
+        {
+          "nonce": "0d4c92f57c55dfbd0d2eaa2c4ad02f0e",
+          "size": 6,
+          "mtime": 1600000000123456789,
+          "hex": "000000000000"
+        },
+        {
+          "nonce": "21ce1e0fca175bf32a37e1cc0c185c72",
+          "size": 6,
+          "mtime": 1796339959159734938,
+          "hex": "78203d20320a"
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "pr": 99,
+      "case": "correct-semantic-token",
+      "mode": "normal",
+      "verdict": "KILLED",
+      "exit": 0,
+      "expected": "KILLED",
+      "match": true,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "ba5e365b50c3d9be2f8b20f16d4335e2",
+          "size": 6,
+          "mtime": 1600000000123456789,
+          "hex": "78203d20310a"
+        },
+        {
+          "nonce": "06908dc6e237e6ad7d73812b75e27b34",
+          "size": 6,
+          "mtime": 1600000000123456789,
+          "hex": "000000000000"
+        },
+        {
+          "nonce": "c90c02e93556ebb9bf97be8b0241d8da",
+          "size": 6,
+          "mtime": 1796339959189735723,
+          "hex": "78203d20320a"
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "pr": 99,
+      "case": "correct-semantic-token",
+      "mode": "normal",
+      "verdict": "KILLED",
+      "exit": 0,
+      "expected": "KILLED",
+      "match": true,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "1be2d801ec90564012939cc8bd81eb5a",
+          "size": 6,
+          "mtime": 1600000000123456789,
+          "hex": "78203d20310a"
+        },
+        {
+          "nonce": "71fb9cbc28700c18b870c1e590ea5d0f",
+          "size": 6,
+          "mtime": 1600000000123456789,
+          "hex": "000000000000"
+        },
+        {
+          "nonce": "5aa76c89926b3ae0bbbce5a9794d9b99",
+          "size": 6,
+          "mtime": 1796339959199735985,
+          "hex": "78203d20320a"
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "pr": 99,
+      "case": "correct-semantic-token",
+      "mode": "normal",
+      "verdict": "KILLED",
+      "exit": 0,
+      "expected": "KILLED",
+      "match": true,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "e528652f311e5e0a52ab730cb1a9a3ce",
+          "size": 6,
+          "mtime": 1600000000123456789,
+          "hex": "78203d20310a"
+        },
+        {
+          "nonce": "24cea91cdc7b66b287b72e315c71d95a",
+          "size": 6,
+          "mtime": 1600000000123456789,
+          "hex": "000000000000"
+        },
+        {
+          "nonce": "9a2dcee37e337f379b422b7e520deeb1",
+          "size": 6,
+          "mtime": 1796339959219736509,
+          "hex": "78203d20320a"
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "pr": 99,
+      "case": "correct-semantic-token",
+      "mode": "normal",
+      "verdict": "KILLED",
+      "exit": 0,
+      "expected": "KILLED",
+      "match": true,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "91f204be3ff68278224646260df3d3e0",
+          "size": 6,
+          "mtime": 1600000000123456789,
+          "hex": "78203d20310a"
+        },
+        {
+          "nonce": "570f0439dd7011ed834b7d870328fcec",
+          "size": 6,
+          "mtime": 1600000000123456789,
+          "hex": "000000000000"
+        },
+        {
+          "nonce": "b23bf8bacf51f971ced3c40dca6d07a4",
+          "size": 6,
+          "mtime": 1796339959209736247,
+          "hex": "78203d20320a"
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "pr": 99,
+      "case": "correct-semantic-token",
+      "mode": "normal",
+      "verdict": "KILLED",
+      "exit": 0,
+      "expected": "KILLED",
+      "match": true,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "38d6d8ae43403c43a129b334b5ed2394",
+          "size": 6,
+          "mtime": 1600000000123456789,
+          "hex": "78203d20310a"
+        },
+        {
+          "nonce": "33f03b4457378a0554b70be060dddaef",
+          "size": 6,
+          "mtime": 1600000000123456789,
+          "hex": "000000000000"
+        },
+        {
+          "nonce": "0abd87a586756106bfd48cd0566fbe08",
+          "size": 6,
+          "mtime": 1796339959219736509,
+          "hex": "78203d20320a"
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "pr": 99,
+      "case": "correct-semantic-token",
+      "mode": "normal",
+      "verdict": "KILLED",
+      "exit": 0,
+      "expected": "KILLED",
+      "match": true,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "628c5c1b828545838539cba73f5ca4c5",
+          "size": 6,
+          "mtime": 1600000000123456789,
+          "hex": "78203d20310a"
+        },
+        {
+          "nonce": "49a8d6c85b93badf3914065e6cc6a862",
+          "size": 6,
+          "mtime": 1600000000123456789,
+          "hex": "000000000000"
+        },
+        {
+          "nonce": "810b34448d65ea2e12702e48f2648909",
+          "size": 6,
+          "mtime": 1796339959219736509,
+          "hex": "78203d20320a"
+        }
+      ],
+      "source_unchanged": true
+    }
+  ],
+  "all_match": true,
+  "nonce_count": 48,
+  "all_nonces_unique": true
+}

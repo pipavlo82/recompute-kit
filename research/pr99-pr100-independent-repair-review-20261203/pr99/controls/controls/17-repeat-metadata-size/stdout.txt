@@ -1,0 +1,7 @@
+mutation                                     class   verdict   guards
+------------------------------------------------------------------------------
+metadata-size                                guard   SURVIVED  
+------------------------------------------------------------------------------
+killed 0 / survived 1 / crashed 0 / applied 1
+VERDICT: verified-bad
+SURVIVORS (coverage gaps — a fault the suite cannot see): metadata-size

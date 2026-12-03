@@ -1,0 +1,15 @@
+{
+  "dir": "/tmp/pr99-controls-20261203/controls/17-normal-different-assertion-plain/fixture",
+  "mutations_sha256": "5dbdd4754d4b30207d93a6244e0ba4e3911a234d053ae5313651b0032663d717",
+  "results": [
+    {
+      "class": "guard",
+      "label": "different-assertion-plain",
+      "must": "",
+      "verdict": "KILLED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "/usr/bin/python3 -B check.py",
+  "verdict": "verified-good"
+}

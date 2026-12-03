@@ -1,0 +1,15 @@
+{
+  "dir": "/tmp/pr99-controls-20261203/controls/17-normal-plain-intended/fixture",
+  "mutations_sha256": "4de3fb5fac7eada779575662e82f0d1b2fc2116bf19adc152d2082d23c93ac8b",
+  "results": [
+    {
+      "class": "guard",
+      "label": "plain-intended",
+      "must": "",
+      "verdict": "KILLED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "/usr/bin/python3 -B check.py",
+  "verdict": "verified-good"
+}

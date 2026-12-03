@@ -1,0 +1,15 @@
+{
+  "dir": "/tmp/pr99-controls-20261203/controls/17-optimized-different-version-executed/fixture",
+  "mutations_sha256": "4d347ecadfbc23f020d7bd56edf526422b09f0b7a3bc749fadd1d04381342196",
+  "results": [
+    {
+      "class": "guard",
+      "label": "different-version-executed",
+      "must": "",
+      "verdict": "KILLED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "/usr/bin/python3 -B  -O check.py",
+  "verdict": "verified-good"
+}

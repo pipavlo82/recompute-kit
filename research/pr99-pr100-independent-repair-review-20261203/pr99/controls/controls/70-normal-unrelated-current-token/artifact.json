@@ -1,0 +1,17 @@
+{
+  "dir": "/tmp/pr99-controls-final-20261203/controls/70-normal-unrelated-current-token/fixture",
+  "dirty": null,
+  "mutations_sha256": "1f7255a5f4ea1e1055781e6073cf2b5c4df0137c87549dfae921b7f690da10c5",
+  "ref": null,
+  "results": [
+    {
+      "class": "guard",
+      "label": "unrelated-current-token",
+      "must": "",
+      "verdict": "KILLED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "/usr/bin/python3 -B check.py",
+  "verdict": "verified-good"
+}

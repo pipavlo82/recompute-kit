@@ -1,0 +1,15 @@
+{
+  "dir": "/tmp/pr99-controls-20261203/controls/17-repeat-wrong-nonce-token/fixture",
+  "mutations_sha256": "c738752a7343469e11ebfa9b46b82a409f8061d44ad0bc0632f2bbbb2f782faf",
+  "results": [
+    {
+      "class": "guard",
+      "label": "wrong-nonce-token",
+      "must": "",
+      "verdict": "KILLED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "/usr/bin/python3 -B check.py",
+  "verdict": "verified-good"
+}

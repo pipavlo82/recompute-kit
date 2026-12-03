@@ -1,0 +1,471 @@
+{
+  "runs": [
+    {
+      "pr": 99,
+      "case": "correct-semantic-token",
+      "mode": "normal",
+      "verdict": "KILLED",
+      "exit": 0,
+      "expected": "KILLED",
+      "match": true,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "18b7918749a5b3479ec65599888a3c97",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "ce25075f2d9f3c6b523efdeb7972f421",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "998f9c90edfeb36d48e10d060c4c0434",
+          "size": 6,
+          "mtime": 1796340097983936583
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "pr": 99,
+      "case": "correct-semantic-token",
+      "mode": "normal",
+      "verdict": "KILLED",
+      "exit": 0,
+      "expected": "KILLED",
+      "match": true,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "a49cb406fe6de7f6ebb464a80d754849",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "629e601ea98e361697b337f3a708036f",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "76f3a29e7d18e89e7f8ebaaec8d33dd1",
+          "size": 6,
+          "mtime": 1796340097983936583
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "pr": 99,
+      "case": "correct-semantic-token",
+      "mode": "normal",
+      "verdict": "KILLED",
+      "exit": 0,
+      "expected": "KILLED",
+      "match": true,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "1aedb028c90eae51cc5da6f78784e866",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "f96291e293f98676f248abfdaaa0d88e",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "8d548eff7411cbd6d4c1feb35b758b53",
+          "size": 6,
+          "mtime": 1796340097993935982
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "pr": 99,
+      "case": "correct-semantic-token",
+      "mode": "normal",
+      "verdict": "KILLED",
+      "exit": 0,
+      "expected": "KILLED",
+      "match": true,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "fd9636493f00b14c01a8340936d6e75e",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "aaed614bc54977576d3f3570389e4740",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "d21e4eb8ecd323ed3153c7e1dbf1d4bc",
+          "size": 6,
+          "mtime": 1796340097953938387
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "pr": 99,
+      "case": "correct-semantic-token",
+      "mode": "normal",
+      "verdict": "KILLED",
+      "exit": 0,
+      "expected": "KILLED",
+      "match": true,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "82ae40962ee0762d9ac2b951122bb35b",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "364e933be8bdd102c6a7077e64a1a1db",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "de78cfb70abe2f56e1aebf447fae040a",
+          "size": 6,
+          "mtime": 1796340097943938988
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "pr": 99,
+      "case": "correct-semantic-token",
+      "mode": "normal",
+      "verdict": "KILLED",
+      "exit": 0,
+      "expected": "KILLED",
+      "match": true,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "8e673201a220d0bd22ddd0b1ade5a471",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "05210ad0c0d5cda9c3d284cc2e56912d",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "f976be1cf23ca81ef93c3bb190661490",
+          "size": 6,
+          "mtime": 1796340097953938387
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "pr": 99,
+      "case": "correct-semantic-token",
+      "mode": "normal",
+      "verdict": "KILLED",
+      "exit": 0,
+      "expected": "KILLED",
+      "match": true,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "e182d8b948ab49407030812c51bce00d",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "926b5f4ec7a0f8c15bcfb0ce453c0569",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "da63e2bc6af523b2f589cfbbcce39c5e",
+          "size": 6,
+          "mtime": 1796340097963937785
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "pr": 99,
+      "case": "correct-semantic-token",
+      "mode": "normal",
+      "verdict": "KILLED",
+      "exit": 0,
+      "expected": "KILLED",
+      "match": true,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "cbde9652f89f5035b1434c1a581c5dd9",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "6a4ec14e6b1ec1f26b5f7e7fce049a43",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "6528e03afb30a0194022689370718d86",
+          "size": 6,
+          "mtime": 1796340097983936583
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "pr": 99,
+      "case": "correct-semantic-token",
+      "mode": "normal",
+      "verdict": "KILLED",
+      "exit": 0,
+      "expected": "KILLED",
+      "match": true,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "eb42c1bc26edde5b4b4ec80d76887894",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "e3e344ead76c301fb0feece87717c723",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "78bc98bec4489a990a99a2ede0c10724",
+          "size": 6,
+          "mtime": 1796340098413910284
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "pr": 99,
+      "case": "correct-semantic-token",
+      "mode": "normal",
+      "verdict": "KILLED",
+      "exit": 0,
+      "expected": "KILLED",
+      "match": true,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "102b39d91bdae84b14e1781cc7827cc0",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "f73cd409329b9931cb24b3503e4fdcb6",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "406dfc37ac16fe31193cb72b78c5b122",
+          "size": 6,
+          "mtime": 1796340098413910284
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "pr": 99,
+      "case": "correct-semantic-token",
+      "mode": "normal",
+      "verdict": "KILLED",
+      "exit": 0,
+      "expected": "KILLED",
+      "match": true,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "264ac364ec8cd6dc0b079ddaebbc74ba",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "99852c36cf4694a0b1cc6efb11aeeefd",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "d7d376967a9b6a55912474be5bb37639",
+          "size": 6,
+          "mtime": 1796340098413910284
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "pr": 99,
+      "case": "correct-semantic-token",
+      "mode": "normal",
+      "verdict": "KILLED",
+      "exit": 0,
+      "expected": "KILLED",
+      "match": true,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "badd86cc7b2f0dd2afafc1acac98b16a",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "5a5f0dadc5b5d0e35d5dfcacea1f1689",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "ab644e70e309425e5eb57f56f9b6908d",
+          "size": 6,
+          "mtime": 1796340098453907835
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "pr": 99,
+      "case": "correct-semantic-token",
+      "mode": "normal",
+      "verdict": "KILLED",
+      "exit": 0,
+      "expected": "KILLED",
+      "match": true,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "c9a79f213fa124df3e86a4ea49ed06ec",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "83e2656b4f6d85814385ccac04e13775",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "55c77ef61b4083a691b4d28e3999086e",
+          "size": 6,
+          "mtime": 1796340098453907835
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "pr": 99,
+      "case": "correct-semantic-token",
+      "mode": "normal",
+      "verdict": "KILLED",
+      "exit": 0,
+      "expected": "KILLED",
+      "match": true,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "3d25c29fe6585cfb49a23ef76227e856",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "06f8ec063a330856f8b3c7ed04600f5a",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "d49bd1192cd4963c86c16fe50bef25b8",
+          "size": 6,
+          "mtime": 1796340098463907223
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "pr": 99,
+      "case": "correct-semantic-token",
+      "mode": "normal",
+      "verdict": "KILLED",
+      "exit": 0,
+      "expected": "KILLED",
+      "match": true,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "61fa66ee3dd8ec0e19783f0c7ea703e2",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "50db8531f94f70817a49869d9bab2cd8",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "c3196fc0c7ee90d353a7ff1822bb610f",
+          "size": 6,
+          "mtime": 1796340098483905998
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "pr": 99,
+      "case": "correct-semantic-token",
+      "mode": "normal",
+      "verdict": "KILLED",
+      "exit": 0,
+      "expected": "KILLED",
+      "match": true,
+      "nonce_unique": true,
+      "caller_not_inherited": true,
+      "observations": [
+        {
+          "nonce": "30bad4061a73a5055d001f49801ae367",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "0e65b0883bc6e8d9331abb272d9a6c16",
+          "size": 6,
+          "mtime": 1600000000123456789
+        },
+        {
+          "nonce": "5a47317bd73b85cd897f5dd6d79ab383",
+          "size": 6,
+          "mtime": 1796340098473906611
+        }
+      ],
+      "source_unchanged": true
+    }
+  ],
+  "all_match": true,
+  "nonce_count": 48,
+  "all_nonces_unique": true
+}

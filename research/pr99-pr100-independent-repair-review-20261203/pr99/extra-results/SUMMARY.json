@@ -1,0 +1,60 @@
+{
+  "runs": [
+    {
+      "name": "native-normal",
+      "exit": 0
+    },
+    {
+      "name": "native-repeat",
+      "exit": 0
+    },
+    {
+      "name": "native-optimized",
+      "exit": 0
+    },
+    {
+      "name": "self-check",
+      "exit": 0
+    },
+    {
+      "name": "test_mutation_survival_self_check",
+      "exit": 0
+    },
+    {
+      "name": "test_mutation_survival_cache_precondition",
+      "exit": 0
+    },
+    {
+      "name": "test_mutation_inventory_nonempty",
+      "exit": 0
+    },
+    {
+      "name": "mcp-pr99",
+      "exit": 0
+    },
+    {
+      "name": "mcp-main",
+      "exit": 0
+    }
+  ],
+  "mcp_pins": {
+    "mcp/server.py": {
+      "33c00027aefe91975bac247e25e2ee754808d2b7": "4d6ea97ceb271913ff20ff59ee191db5c818f1f0c3bc4852c454797f37a2acac",
+      "658c6b18a0edb56da4f3aaf593979db189630023": "4d6ea97ceb271913ff20ff59ee191db5c818f1f0c3bc4852c454797f37a2acac",
+      "26d95c722880e86f91473afdff6ad489ec8d5576": "488ceaf4be46c5e0ba02d395cc036e2a29ec51e76bee8b4f909ee45d4c8f6474"
+    },
+    "bin/recompute-repo": {
+      "33c00027aefe91975bac247e25e2ee754808d2b7": "0c9364fe076110e63dbf282b004ce9d2fd959d0c545a32cd99bd802e1bf992fe",
+      "658c6b18a0edb56da4f3aaf593979db189630023": "0c9364fe076110e63dbf282b004ce9d2fd959d0c545a32cd99bd802e1bf992fe",
+      "26d95c722880e86f91473afdff6ad489ec8d5576": "17efd476da588fc53fca81f3762f5efc61f4bcd84b88933af1824ae483fed541"
+    },
+    "tools/test_recompute_repo_allowlist.py": {
+      "33c00027aefe91975bac247e25e2ee754808d2b7": null,
+      "658c6b18a0edb56da4f3aaf593979db189630023": null,
+      "26d95c722880e86f91473afdff6ad489ec8d5576": "ba91461268bc998cfeac8a5250c84426195524773eacfc4ded29086d51ee6efe"
+    }
+  },
+  "mutation_digest_checks": 42,
+  "mutation_digests_match": true,
+  "docker_image": "sha256:0a9f3dc82a91b5c7aa80ac53bda0908e01eb18bf5b4da4d931e773a8b82dd2b0"
+}

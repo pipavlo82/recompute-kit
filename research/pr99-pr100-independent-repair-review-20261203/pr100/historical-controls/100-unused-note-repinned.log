@@ -1,0 +1,2 @@
+FAIL — documented identifiers (1)
+  - 0xa7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7 is quoted in README.md and sits in a declared, run vectors file (conformance/encode-json-utf8-lf-v0/encode-json-utf8-lf-v0.vectors.json), but the substitution control does not show any check comparing it (conformance/encode-json-utf8-lf-v0/encode-json-utf8-lf-v0.vectors.json: after substitution: encode-json-utf8-lf-v0: pass — no comparison is shown to read this hash). Membership is not enforcement: bind it to a field a check compares, derive it, or declare it.

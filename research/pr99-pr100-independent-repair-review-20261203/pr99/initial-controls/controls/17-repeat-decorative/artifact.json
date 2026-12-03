@@ -1,0 +1,15 @@
+{
+  "dir": "/tmp/pr99-controls-20261203/controls/17-repeat-decorative/fixture",
+  "mutations_sha256": "c64c02ca72606607739c022b093d7aadba825f814eb1f7ea60da4e621569bfb1",
+  "results": [
+    {
+      "class": "guard",
+      "label": "decorative",
+      "must": "",
+      "verdict": "SURVIVED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "/usr/bin/python3 -B check.py",
+  "verdict": "verified-bad"
+}

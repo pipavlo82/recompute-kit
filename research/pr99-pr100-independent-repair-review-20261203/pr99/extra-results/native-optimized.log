@@ -1,0 +1,13 @@
+OK   load-bearing       exit 0, verified-good, is_even always-true=KILLED
+OK   decorative         exit 1, verified-bad, is_even always-true=SURVIVED
+OK   crashing           exit 2, UNVERIFIABLE, is_even replaced by an undefined name=CRASHED
+OK   stale-bytecode     exit 1, verified-bad, is_even always-true=KILLED, unreached arithmetic=SURVIVED
+OK   zero-mutants       exit 2, UNVERIFIABLE, no mutants
+OK   not-applied        exit 2, UNVERIFIABLE, anchor that is not in the file=UNVERIFIABLE
+OK   red-baseline       exit 2, UNVERIFIABLE, no mutants
+OK   all-probe          exit 2, UNVERIFIABLE, no mutants
+OK   stale-copy         exit 2, UNVERIFIABLE, is_even always-true=UNVERIFIABLE
+OK   refutation-outranks exit 1, verified-bad, is_even always-true=SURVIVED, stale anchor=UNVERIFIABLE
+OK   unrelated-exception exit 2, UNVERIFIABLE, is_even always-true=CRASHED
+OK   metadata-only      exit 2, UNVERIFIABLE, is_even always-true=UNVERIFIABLE
+mutation-survival-v0: CONFORMANT

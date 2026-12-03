@@ -1,0 +1,20 @@
+mutation                                     class   verdict   guards
+------------------------------------------------------------------------------
+per-run isolation removed (mutate in place,  guard   KILLED    execution freshness — the bytes written MUST be the bytes executed
+ZERO_MUTANTS guard disabled                  guard   KILLED    an inventory with no guard mutation MUST NOT be verified-good
+kill relation degraded to any non-zero exit  guard   KILLED    a mutant that died unobserved is CRASHED, never a KILL
+SURVIVED/KILLED branches swapped             guard   KILLED    a green suite under mutation means the mutant SURVIVED
+applied-exactly-once precondition disabled   guard   KILLED    a mutation that did not apply exactly once MUST NOT be graded
+baseline-green precondition disabled         guard   KILLED    a red baseline cannot distinguish a kill from a pre-existing failure
+baseline isolation removed                   probe   SURVIVED  KNOWN GAP: baseline staleness needs cross-invocation state, which no single-run vector can set up
+guard-counting inverted (probes counted as g guard   KILLED    only a `guard` gates the verdict; counting probes restores the all-probe false pass
+observation control disabled (everything ass guard   KILLED    a mutation result means nothing unless the suite reads the file
+verdict precedence reverted (absence outrank guard   KILLED    a proven refutation outranks an UNVERIFIABLE elsewhere
+kill attribution removed (witness text alone guard   KILLED    a KILL MUST be attributed to the intended assertion in this mutant run, not to matching text
+observation payload changes the file size    guard   KILLED    the observation control MUST NOT be satisfiable by a metadata-only read
+observation control keeps mtime              probe   SURVIVED  no vector stats mtime; declared probe so the gap is a named survivor, not counted as covered
+------------------------------------------------------------------------------
+killed 11 / survived 2 / crashed 0 / applied 13
+VERDICT: verified-good
+REF: none (not a git tree: nobody else can re-derive this run)
+SURVIVORS (coverage gaps — a fault the suite cannot see): baseline isolation removed, observation control keeps mtime

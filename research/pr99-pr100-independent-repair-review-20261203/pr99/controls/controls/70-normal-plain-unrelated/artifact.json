@@ -1,0 +1,17 @@
+{
+  "dir": "/tmp/pr99-controls-final-20261203/controls/70-normal-plain-unrelated/fixture",
+  "dirty": null,
+  "mutations_sha256": "347891992ca65c822e8c2da9fd54ee7ed337c75f6fec37d529032792e0cb7ad1",
+  "ref": null,
+  "results": [
+    {
+      "class": "guard",
+      "label": "plain-unrelated",
+      "must": "",
+      "verdict": "KILLED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "/usr/bin/python3 -B check.py",
+  "verdict": "verified-good"
+}

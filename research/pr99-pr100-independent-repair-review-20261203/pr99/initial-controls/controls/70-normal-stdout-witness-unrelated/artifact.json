@@ -1,0 +1,17 @@
+{
+  "dir": "/tmp/pr99-controls-20261203/controls/70-normal-stdout-witness-unrelated/fixture",
+  "dirty": null,
+  "mutations_sha256": "db9c8d7d66a971d67ffbd2a8dbdd83dc57e51be79862bf55a516fca1de0860b4",
+  "ref": null,
+  "results": [
+    {
+      "class": "guard",
+      "label": "stdout-witness-unrelated",
+      "must": "",
+      "verdict": "KILLED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "/usr/bin/python3 -B check.py",
+  "verdict": "verified-good"
+}

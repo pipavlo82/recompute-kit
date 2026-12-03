@@ -1,0 +1,19 @@
+{
+  "dir": "/tmp/pr99-controls-final-20261203/controls/99-repeat-crash-no-witness/fixture",
+  "dirty": null,
+  "mutations_sha256": "a317ac03f4073c381e64b5355e6528a830cbb1de52d8d2074c1e5f17ff43261f",
+  "ref": null,
+  "results": [
+    {
+      "class": "guard",
+      "label": "crash-no-witness",
+      "must": "",
+      "mutation_sha256": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+      "reason": "exit 1 without the declared kill_witness 'SEMANTIC_RULE_A' \u2014 the mutant died unobserved, which is not a kill",
+      "verdict": "CRASHED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "/usr/bin/python3 -B check.py",
+  "verdict": "UNVERIFIABLE"
+}

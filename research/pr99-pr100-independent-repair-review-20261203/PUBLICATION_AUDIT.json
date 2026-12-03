@@ -1,0 +1,22 @@
+{
+  "archives": {
+    "99": {
+      "sha256": "b2ad780f1e12efcc70a8a01f56190fe1068491f719588a83212ede9651216a1f",
+      "payloads": 2882
+    },
+    "100": {
+      "sha256": "e8592e37fe8dfa90c738052246ff75d2d1db88bf83d88283ea2a0b1d975fe529",
+      "payloads": 105
+    }
+  },
+  "licenses": {
+    "pr99/sources/main.tar": "CC0 1.0 Universal\n\nTo the extent possible under law, the authors have dedicated all copyright and\nrelated and neighboring rights to this software to the public domain worldwide.\nThis software is distributed without any warranty.\n\nYou should have received a copy of the CC0 Public Domain Dedication along with this\nsoftware. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.\n\nSPDX-License-Identifier: CC0-1.0\n",
+    "pr99/sources/pr17.tar": "CC0 1.0 Universal\n\nTo the extent possible under law, the authors have dedicated all copyright and\nrelated and neighboring rights to this software to the public domain worldwide.\nThis software is distributed without any warranty.\n\nYou should have received a copy of the CC0 Public Domain Dedication along with this\nsoftware. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.\n\nSPDX-License-Identifier: CC0-1.0\n",
+    "pr99/sources/pr70.tar": "CC0 1.0 Universal\n\nTo the extent possible under law, the authors have dedicated all copyright and\nrelated and neighboring rights to this software to the public domain worldwide.\nThis software is distributed without any warranty.\n\nYou should have received a copy of the CC0 Public Domain Dedication along with this\nsoftware. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.\n\nSPDX-License-Identifier: CC0-1.0\n",
+    "pr99/sources/pr99.tar": "CC0 1.0 Universal\n\nTo the extent possible under law, the authors have dedicated all copyright and\nrelated and neighboring rights to this software to the public domain worldwide.\nThis software is distributed without any warranty.\n\nYou should have received a copy of the CC0 Public Domain Dedication along with this\nsoftware. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.\n\nSPDX-License-Identifier: CC0-1.0\n",
+    "pr100/sources/pr100.tar": "CC0 1.0 Universal\n\nTo the extent possible under law, the authors have dedicated all copyright and\nrelated and neighboring rights to this software to the public domain worldwide.\nThis software is distributed without any warranty.\n\nYou should have received a copy of the CC0 Public Domain Dedication along with this\nsoftware. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.\n\nSPDX-License-Identifier: CC0-1.0\n",
+    "pr100/sources/pr81.tar": "CC0 1.0 Universal\n\nTo the extent possible under law, the authors have dedicated all copyright and\nrelated and neighboring rights to this software to the public domain worldwide.\nThis software is distributed without any warranty.\n\nYou should have received a copy of the CC0 Public Domain Dedication along with this\nsoftware. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.\n\nSPDX-License-Identifier: CC0-1.0\n"
+  },
+  "secret_pattern_hits": [],
+  "scanned_members": 6570
+}

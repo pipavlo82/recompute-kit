@@ -1,0 +1,82 @@
+{
+  "controls": 153,
+  "matches": 147,
+  "mismatches": [
+    {
+      "pr": 17,
+      "case": "metadata-mtime",
+      "mode": "normal",
+      "actual": "CRASHED",
+      "expected": "SURVIVED"
+    },
+    {
+      "pr": 17,
+      "case": "metadata-mtime",
+      "mode": "repeat",
+      "actual": "CRASHED",
+      "expected": "SURVIVED"
+    },
+    {
+      "pr": 17,
+      "case": "metadata-mtime",
+      "mode": "optimized",
+      "actual": "CRASHED",
+      "expected": "SURVIVED"
+    },
+    {
+      "pr": 70,
+      "case": "metadata-mtime",
+      "mode": "normal",
+      "actual": "CRASHED",
+      "expected": "SURVIVED"
+    },
+    {
+      "pr": 70,
+      "case": "metadata-mtime",
+      "mode": "repeat",
+      "actual": "CRASHED",
+      "expected": "SURVIVED"
+    },
+    {
+      "pr": 70,
+      "case": "metadata-mtime",
+      "mode": "optimized",
+      "actual": "CRASHED",
+      "expected": "SURVIVED"
+    }
+  ],
+  "concurrent_match": true,
+  "concurrent_nonce_unique": true,
+  "physical_mutations": [
+    {
+      "name": "witness_only",
+      "status": "KILLED",
+      "runtime_error": false
+    },
+    {
+      "name": "any_nonzero_kills",
+      "status": "KILLED",
+      "runtime_error": false
+    },
+    {
+      "name": "observation_size_changed",
+      "status": "KILLED",
+      "runtime_error": false
+    },
+    {
+      "name": "observation_mtime_not_restored",
+      "status": "KILLED",
+      "runtime_error": false
+    },
+    {
+      "name": "nonce_static",
+      "status": "KILLED",
+      "runtime_error": false
+    },
+    {
+      "name": "nonce_caller_forwarded",
+      "status": "KILLED",
+      "runtime_error": false
+    }
+  ]
+}

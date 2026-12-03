@@ -1,0 +1,78 @@
+{
+  "reviewed_head": "658c6b18a0edb56da4f3aaf593979db189630023",
+  "stacked_base": "33c00027aefe91975bac247e25e2ee754808d2b7",
+  "verdict": "APPROVE_SCOPED",
+  "scope": "Accidental witness matching and size/mtime observation repair only. Not merge, deployment, semantic attribution or main integration approval.",
+  "findings": [
+    {
+      "id": "99-01",
+      "status": "CONFIRMED_REPAIR",
+      "subject": "Plain witness false kills",
+      "finding": "Old17/70 KILLED; PR99 CRASHED/UNVERIFIABLE exit2.",
+      "evidence": "controls/CONTROLS.json"
+    },
+    {
+      "id": "99-02",
+      "status": "CONFIRMED_REPAIR",
+      "subject": "Size/mtime-only observation",
+      "finding": "PR99 not_observed; size/mtime preserved in control.",
+      "evidence": "controls/CONTROLS.json"
+    },
+    {
+      "id": "99-03",
+      "status": "CONFIRMED_DOCUMENTED_LIMIT",
+      "subject": "Nonce binds output to run, not assertion",
+      "finding": "Correct current token from RuntimeError, wrong assertion or stdout still KILLED. Not a newly introduced regression.",
+      "evidence": "controls/CONTROLS.json"
+    },
+    {
+      "id": "99-04",
+      "status": "CONFIRMED_DOCUMENTED_LIMIT",
+      "subject": "Read is not execution",
+      "finding": "Read-only and vendor execution accepted as observed.",
+      "evidence": "controls/CONTROLS.json"
+    },
+    {
+      "id": "99-05",
+      "status": "CONFIRMED",
+      "subject": "Freshness and replay",
+      "finding": "Distinct sequential/concurrent nonces; prior mutant token rejected. Finite observations, not a cryptographic uniqueness proof.",
+      "evidence": "controls/CONCURRENCY.json"
+    },
+    {
+      "id": "99-06",
+      "status": "CONFIRMED",
+      "subject": "Native guard campaign",
+      "finding": "11/11 guards killed; two original probes survive. Own 6/6 physical regressions detected without harness runtime-error kills.",
+      "evidence": "extra-results/self-check.json"
+    },
+    {
+      "id": "99-07",
+      "status": "CONFIRMED_BREAKING_CHANGE",
+      "subject": "Plain-witness suite compatibility",
+      "finding": "Healthy semantic plain witness now CRASHED; token-updated positive KILLED.",
+      "evidence": "controls/CONTROLS.json"
+    },
+    {
+      "id": "99-08",
+      "status": "INHERITED_INTEGRATION_LIMIT",
+      "subject": "MCP restrictions",
+      "finding": "Byte-identical to #70; older stack lacks recorded main MCP restrictions.10 negative controls fail here, none on main.",
+      "evidence": "extra-results/SUMMARY.json"
+    },
+    {
+      "id": "99-09",
+      "status": "NOT_EXECUTED",
+      "subject": "Global conformance claim",
+      "finding": "Author 43/55 comparison not independently rerun; no full upstream CI certification.",
+      "evidence": "PR99.json"
+    },
+    {
+      "id": "99-10",
+      "status": "WORDING_LIMIT",
+      "subject": "Intended assertion claim",
+      "finding": "Source says only intended assertion can emit nonce; tested false. Interpret KILLED only under trusted-suite assertion-declaration premise.",
+      "evidence": "sources/pr99.tar"
+    }
+  ]
+}

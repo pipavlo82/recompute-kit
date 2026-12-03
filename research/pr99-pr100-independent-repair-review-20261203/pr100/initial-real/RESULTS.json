@@ -1,0 +1,44 @@
+[
+  {
+    "suite": "communication-chain-v0",
+    "identifier": "0x9548b253d5c2c63905c3b5df0257bf3f343582d80f4a993423664a9e09d1e980",
+    "identifier_kind": "standalone_32_byte_hex",
+    "pinned": false,
+    "detail": "conformance/communication-chain-v0/communication-chain-v0.vectors.json: the declaring check does not pass unmodified (communication-chain-v0: RUNNER), so a red after substitution would prove nothing"
+  },
+  {
+    "suite": "companion-envelope-v0",
+    "identifier": "0x1111111111111111111111111111111111111111111111111111111111111111",
+    "identifier_kind": "standalone_32_byte_hex",
+    "pinned": true,
+    "detail": "conformance/companion-envelope-v0/companion-envelope-v0.vectors.json \u00b7 companion-envelope-v0/envelope, companion-envelope-v0/envelope-reference-ts refutes with 0x11111111\u2026 replaced by 0x22222222\u2026"
+  },
+  {
+    "suite": "dex-calldata-v0",
+    "identifier": "0x04e45aaf000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead908",
+    "identifier_kind": "64_hex_prefix_of_longer_calldata_NOT_standalone_hash",
+    "pinned": true,
+    "detail": "conformance/dex-calldata-v0/dex-calldata-v0.vectors.json \u00b7 dex-calldata-v0 refutes with 0x04e45aaf\u2026 replaced by 0x15f56bb0\u2026"
+  },
+  {
+    "suite": "ens-write-v0",
+    "identifier": "0xd5fa2b009548b253d5c2c63905c3b5df0257bf3f343582d80f4a993423664a9e",
+    "identifier_kind": "64_hex_prefix_of_longer_calldata_NOT_standalone_hash",
+    "pinned": true,
+    "detail": "conformance/ens-write-v0/ens-write-v0.vectors.json \u00b7 ens-write-v0 refutes with 0xd5fa2b00\u2026 replaced by 0xe60b3c11\u2026"
+  },
+  {
+    "suite": "erc8275-win-rate-bps-v0",
+    "identifier": "0x0501b75db8e9ef4ef67c74efcfbe2a200b0a7e5aea5ca62f778c91c119e68daf",
+    "identifier_kind": "standalone_32_byte_hex",
+    "pinned": true,
+    "detail": "conformance/erc8275-win-rate-bps-v0/erc8275-win-rate-bps-v0.vectors.json \u00b7 erc8275-win-rate-bps-v0/conformance, erc8275-win-rate-bps-v0/mutation-coverage refutes with 0x0501b75d\u2026 replaced by 0x1612c86e\u2026"
+  },
+  {
+    "suite": "aggregate-budget-v0",
+    "identifier": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "identifier_kind": "standalone_32_byte_hex",
+    "pinned": false,
+    "detail": "conformance/aggregate-budget-v0/aggregate-budget-v0.vectors.json: after substitution: aggregate-budget-v0: pass \u2014 no comparison is shown to read this hash"
+  }
+]

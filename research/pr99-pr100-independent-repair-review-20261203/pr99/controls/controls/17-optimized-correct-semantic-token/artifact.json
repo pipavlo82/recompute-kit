@@ -1,0 +1,15 @@
+{
+  "dir": "/tmp/pr99-controls-final-20261203/controls/17-optimized-correct-semantic-token/fixture",
+  "mutations_sha256": "1bec272223be1bfd368b0724d72246849031230981926efcfe3c0857cfa40845",
+  "results": [
+    {
+      "class": "guard",
+      "label": "correct-semantic-token",
+      "must": "",
+      "verdict": "KILLED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "/usr/bin/python3 -B  -O check.py",
+  "verdict": "verified-good"
+}

@@ -1,0 +1,174 @@
+{
+  "rows": [
+    {
+      "case": "repo-not-registered",
+      "pass": false,
+      "registered": [
+        "recompute_repo",
+        "verify_claim",
+        "recheck_ci",
+        "recompute_onchain",
+        "recompute_storage_proof",
+        "recompute_receipt_proof",
+        "recompute_commitment",
+        "recompute_step",
+        "conformance_run"
+      ]
+    },
+    {
+      "case": "pytest -p injected",
+      "pass": false,
+      "result": {
+        "pass": true,
+        "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "git_url": "https://github.com/example/repo",
+        "ref": "main",
+        "command": "pytest -p injected",
+        "evidence": "@ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "calls": [
+        [
+          "recompute-repo",
+          "https://github.com/example/repo",
+          "main",
+          "pytest -p injected"
+        ]
+      ]
+    },
+    {
+      "case": "make test --eval=x",
+      "pass": false,
+      "result": {
+        "pass": true,
+        "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "git_url": "https://github.com/example/repo",
+        "ref": "main",
+        "command": "make test --eval=x",
+        "evidence": "@ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "calls": [
+        [
+          "recompute-repo",
+          "https://github.com/example/repo",
+          "main",
+          "make test --eval=x"
+        ]
+      ]
+    },
+    {
+      "case": "node --test --import=x",
+      "pass": false,
+      "result": {
+        "pass": true,
+        "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "git_url": "https://github.com/example/repo",
+        "ref": "main",
+        "command": "node --test --import=x",
+        "evidence": "@ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "calls": [
+        [
+          "recompute-repo",
+          "https://github.com/example/repo",
+          "main",
+          "node --test --import=x"
+        ]
+      ]
+    },
+    {
+      "case": "forge test; echo marker",
+      "pass": false,
+      "result": {
+        "pass": true,
+        "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "git_url": "https://github.com/example/repo",
+        "ref": "main",
+        "command": "forge test; echo marker",
+        "evidence": "@ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "calls": [
+        [
+          "recompute-repo",
+          "https://github.com/example/repo",
+          "main",
+          "forge test; echo marker"
+        ]
+      ]
+    },
+    {
+      "case": "go test -exec=x",
+      "pass": false,
+      "result": {
+        "pass": true,
+        "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "git_url": "https://github.com/example/repo",
+        "ref": "main",
+        "command": "go test -exec=x",
+        "evidence": "@ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "calls": [
+        [
+          "recompute-repo",
+          "https://github.com/example/repo",
+          "main",
+          "go test -exec=x"
+        ]
+      ]
+    },
+    {
+      "case": "internal-127.0.0.1",
+      "pass": false,
+      "calls": [
+        [
+          "recompute-repo",
+          "https://github.com/example/repo",
+          "main",
+          "forge test"
+        ]
+      ]
+    },
+    {
+      "case": "internal-169.254.169.254",
+      "pass": false,
+      "calls": [
+        [
+          "recompute-repo",
+          "https://github.com/example/repo",
+          "main",
+          "forge test"
+        ]
+      ]
+    },
+    {
+      "case": "internal-::1",
+      "pass": false,
+      "calls": [
+        [
+          "recompute-repo",
+          "https://github.com/example/repo",
+          "main",
+          "forge test"
+        ]
+      ]
+    },
+    {
+      "case": "internal-10.0.0.1",
+      "pass": false,
+      "calls": [
+        [
+          "recompute-repo",
+          "https://github.com/example/repo",
+          "main",
+          "forge test"
+        ]
+      ]
+    },
+    {
+      "case": "direct-function-positive-mocked",
+      "pass": true,
+      "scope": "Simulated runner, NOT execution permission or successful real execution"
+    }
+  ],
+  "failed": 10,
+  "actual_sdk": true
+}

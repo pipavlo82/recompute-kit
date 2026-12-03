@@ -1,0 +1,17 @@
+{
+  "profile": "unused_note",
+  "vectors": {
+    "path": "vectors.json",
+    "sha256": "99ad2d54d80ec9ac6c0670896d09194f8d5574358ebbc10118bfd2a7f94c059b"
+  },
+  "adapter": {
+    "kind": "stdio",
+    "cmd": "python3 check.py",
+    "contract": "self_grading"
+  },
+  "runtime": {
+    "commands": [
+      "python3"
+    ]
+  }
+}

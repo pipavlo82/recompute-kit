@@ -1,0 +1,7 @@
+mutation                                     class   verdict   guards
+------------------------------------------------------------------------------
+wrong-file                                   guard   SURVIVED  
+------------------------------------------------------------------------------
+killed 0 / survived 1 / crashed 0 / applied 1
+VERDICT: verified-bad
+SURVIVORS (coverage gaps — a fault the suite cannot see): wrong-file
