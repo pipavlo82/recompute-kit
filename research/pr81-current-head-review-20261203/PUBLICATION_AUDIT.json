@@ -1,0 +1,23 @@
+{
+  "scanned_members": 3796,
+  "secret_pattern_hits": [],
+  "source_licenses": [
+    {
+      "archive": "pr100-current.tar",
+      "text": "CC0 1.0 Universal\n\nTo the extent possible under law, the authors have dedicated all copyright and\nrelated and neighboring rights to this software to the public domain worldwide.\nThis software is distributed without any warranty.\n\nYou should have received a copy of the CC0 Public Domain Dedication along with this\nsoftware. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.\n\nSPDX-License-Identifier: CC0-1.0\n"
+    },
+    {
+      "archive": "pr100-old.tar",
+      "text": "CC0 1.0 Universal\n\nTo the extent possible under law, the authors have dedicated all copyright and\nrelated and neighboring rights to this software to the public domain worldwide.\nThis software is distributed without any warranty.\n\nYou should have received a copy of the CC0 Public Domain Dedication along with this\nsoftware. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.\n\nSPDX-License-Identifier: CC0-1.0\n"
+    },
+    {
+      "archive": "pr100.tar",
+      "text": "CC0 1.0 Universal\n\nTo the extent possible under law, the authors have dedicated all copyright and\nrelated and neighboring rights to this software to the public domain worldwide.\nThis software is distributed without any warranty.\n\nYou should have received a copy of the CC0 Public Domain Dedication along with this\nsoftware. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.\n\nSPDX-License-Identifier: CC0-1.0\n"
+    },
+    {
+      "archive": "pr81.tar",
+      "text": "CC0 1.0 Universal\n\nTo the extent possible under law, the authors have dedicated all copyright and\nrelated and neighboring rights to this software to the public domain worldwide.\nThis software is distributed without any warranty.\n\nYou should have received a copy of the CC0 Public Domain Dedication along with this\nsoftware. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.\n\nSPDX-License-Identifier: CC0-1.0\n"
+    }
+  ],
+  "zip_sha256": "52fbc5bffcd73328681cd25809ad4f4644d6f06d5a3e167c644f64a8aaaa09ac"
+}

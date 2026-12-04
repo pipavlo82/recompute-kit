@@ -1,0 +1,110 @@
+[
+  {
+    "case": "compares-target",
+    "expected_observed_pin": true,
+    "pinned": true,
+    "match": true,
+    "baseline_ok": true,
+    "baseline_kind": "SUITE",
+    "detail": "conformance/compares-target/vectors.json \u00b7 compares-target refutes with 0x12121212\u2026 replaced by 0x23232323\u2026",
+    "without_repin": false,
+    "without_repin_detail": "after substitution: compares-target: DRIFT \u2014 no comparison is shown to read this hash",
+    "old_membership_pins": true
+  },
+  {
+    "case": "unused-note",
+    "expected_observed_pin": false,
+    "pinned": false,
+    "match": true,
+    "baseline_ok": true,
+    "baseline_kind": "SUITE",
+    "detail": "conformance/unused-note/vectors.json: after substitution: unused-note: pass \u2014 no comparison is shown to read this hash",
+    "without_repin": false,
+    "without_repin_detail": "after substitution: unused-note: DRIFT \u2014 no comparison is shown to read this hash",
+    "old_membership_pins": true
+  },
+  {
+    "case": "membership-only",
+    "expected_observed_pin": true,
+    "pinned": true,
+    "match": true,
+    "baseline_ok": true,
+    "baseline_kind": "SUITE",
+    "detail": "conformance/membership-only/vectors.json \u00b7 membership-only refutes with 0x12121212\u2026 replaced by 0x23232323\u2026",
+    "without_repin": false,
+    "without_repin_detail": "after substitution: membership-only: DRIFT \u2014 no comparison is shown to read this hash",
+    "old_membership_pins": true
+  },
+  {
+    "case": "whole-file-digest",
+    "expected_observed_pin": true,
+    "pinned": true,
+    "match": true,
+    "baseline_ok": true,
+    "baseline_kind": "SUITE",
+    "detail": "conformance/whole-file-digest/vectors.json \u00b7 whole-file-digest refutes with 0x12121212\u2026 replaced by 0x23232323\u2026",
+    "without_repin": false,
+    "without_repin_detail": "after substitution: whole-file-digest: DRIFT \u2014 no comparison is shown to read this hash",
+    "old_membership_pins": true
+  },
+  {
+    "case": "unrelated-assertion",
+    "expected_observed_pin": true,
+    "pinned": true,
+    "match": true,
+    "baseline_ok": true,
+    "baseline_kind": "SUITE",
+    "detail": "conformance/unrelated-assertion/vectors.json \u00b7 unrelated-assertion refutes with 0x12121212\u2026 replaced by 0x23232323\u2026",
+    "without_repin": false,
+    "without_repin_detail": "after substitution: unrelated-assertion: DRIFT \u2014 no comparison is shown to read this hash",
+    "old_membership_pins": true
+  },
+  {
+    "case": "other-field-same-identifier",
+    "expected_observed_pin": true,
+    "pinned": true,
+    "match": true,
+    "baseline_ok": true,
+    "baseline_kind": "SUITE",
+    "detail": "conformance/other-field-same-identifier/vectors.json \u00b7 other-field-same-identifier refutes with 0x12121212\u2026 replaced by 0x23232323\u2026",
+    "without_repin": false,
+    "without_repin_detail": "after substitution: other-field-same-identifier: DRIFT \u2014 no comparison is shown to read this hash",
+    "old_membership_pins": true
+  },
+  {
+    "case": "other-identifier",
+    "expected_observed_pin": false,
+    "pinned": false,
+    "match": true,
+    "baseline_ok": true,
+    "baseline_kind": "SUITE",
+    "detail": "conformance/other-identifier/vectors.json: after substitution: other-identifier: pass \u2014 no comparison is shown to read this hash",
+    "without_repin": false,
+    "without_repin_detail": "after substitution: other-identifier: DRIFT \u2014 no comparison is shown to read this hash",
+    "old_membership_pins": true
+  },
+  {
+    "case": "baseline-red",
+    "expected_observed_pin": false,
+    "pinned": false,
+    "match": true,
+    "baseline_ok": false,
+    "baseline_kind": "SUITE",
+    "detail": "conformance/baseline-red/vectors.json: the declaring check does not pass unmodified (baseline-red: SUITE), so a red after substitution would prove nothing",
+    "without_repin": false,
+    "without_repin_detail": "the declaring check does not pass unmodified (baseline-red: SUITE), so a red after substitution would prove nothing",
+    "old_membership_pins": true
+  },
+  {
+    "case": "runtime-error-after-substitution",
+    "expected_observed_pin": true,
+    "pinned": true,
+    "match": true,
+    "baseline_ok": true,
+    "baseline_kind": "SUITE",
+    "detail": "conformance/runtime-error-after-substitution/vectors.json \u00b7 runtime-error-after-substitution refutes with 0x12121212\u2026 replaced by 0x23232323\u2026",
+    "without_repin": false,
+    "without_repin_detail": "after substitution: runtime-error-after-substitution: DRIFT \u2014 no comparison is shown to read this hash",
+    "old_membership_pins": true
+  }
+]

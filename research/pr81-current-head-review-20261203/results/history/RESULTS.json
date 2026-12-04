@@ -1,0 +1,22 @@
+[
+  {
+    "pr": 81,
+    "case": "healthy",
+    "exit": 0
+  },
+  {
+    "pr": 81,
+    "case": "unused-note-repinned",
+    "exit": 0
+  },
+  {
+    "pr": 100,
+    "case": "healthy",
+    "exit": 0
+  },
+  {
+    "pr": 100,
+    "case": "unused-note-repinned",
+    "exit": 1
+  }
+]

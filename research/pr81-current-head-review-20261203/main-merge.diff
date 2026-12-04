@@ -1,0 +1,2778 @@
+diff --git a/.github/workflows/conformance.yml b/.github/workflows/conformance.yml
+index f018613..a0130a5 100644
+--- a/.github/workflows/conformance.yml
++++ b/.github/workflows/conformance.yml
+@@ -102,15 +102,30 @@ jobs:
+           python3 tools/test_scan_subject_binding_ungradable.py
+           python3 tools/test_ungradable_expectations.py
+ 
++      # A digest the .ots proof does not commit to was reported as UNVERIFIABLE (exit 2), i.e.
++      # "couldn't check", when the client had checked and said no. Its own step rather than a line
++      # in the block above, which three PRs have already collided on. Offline: a stand-in ots.
++      - name: recompute-step 8263/precedence — digest mismatch is verified-bad, pending stays unverifiable
++        run: python3 tools/test_recompute_step_8263_digest_mismatch.py
++
+       # bin/conformance-suite tracebacked on 15 of 30 manifests and an uncaught exception exits 1 —
+       # this repo's code for "a vector was refuted". mcp/server.py maps that code through _verdict(),
+       # where 1 becomes verified-bad / gate "deny", so the MCP conformance tool was returning an
+       # affirmative "non-conformant" for every multi-check suite on no evidence at all. The tool now
+       # refuses what it cannot read with exit 2 and a sentence. This is the sweep that keeps it so,
+       # over every manifest in the repo rather than the shapes we happened to know about.
++      - name: recompute_repo test_cmd — per-runner argument schema, tool unregistered
++        run: python3 tools/test_recompute_repo_allowlist.py
++
+       - name: conformance-suite — refuse an unreadable manifest, never call it a refutation
+         run: python3 tools/test_conformance_suite_shapes.py
+ 
++      # 8263/precedence and eas/precedence parsed int(outcome) only after anchor/RPC checks, so a
++      # non-numeric outcome_timestamp raised ValueError and exited 1 (verified-bad). Both must
++      # validate outcome_timestamp before any tool or network work and exit 64 (usage) (#95).
++      - name: recompute-step precedence — malformed outcome_timestamp exits 64 before network work
++        run: python3 tools/test_recompute_step_precedence_outcome_usage.py
++
+       # pq_key_binding.v1 keeps a reason vocabulary in which no_in_force_binding is reachable ONLY
+       # via revocation. That is the whole reason a separate authority_revoked field would be
+       # decorative rather than load-bearing (no sibling case could assert its absence). The claim
+@@ -129,6 +144,29 @@ jobs:
+       - name: pq-key-binding-v1 — grade() must assert presence, not just value
+         run: python3 tools/test_pq_v1_cutoff_grade_presence.py
+ 
++      # recompute-sp1-proof runs Succinct's own SP1 verifier contracts (Groth16 and Plonk, v6.1.0,
++      # hash-pinned) under forge, so Foundry is a real dependency of this test, not a convenience.
++      # Without forge every case would be UNVERIFIABLE, and the test refuses to pass instead of
++      # skipping. The version is the one the vectors were checked with locally.
++      - uses: foundry-rs/foundry-toolchain@v1
++        with:
++          version: v1.5.1
++      - name: recompute-sp1-proof — real Groth16 and Plonk proofs, both modes, the negatives
++        run: |
++          forge --version
++          python3 tools/test_recompute_sp1_proof.py
++      # recompute-sp1-proof's classification without forge: a stand-in forge reports each outcome, and only a
++      # genuine verifier rejection may read as VERIFIED-BAD; a failed setup, a starved or unknown revert and
++      # unreadable output are UNVERIFIABLE (pipavlo82, PR #93). Also the FPV1 decoder and the selftest tampers.
++      - name: recompute-sp1-proof — classification, FPV1 decoder, selftest tampers (no forge needed)
++        run: python3 tools/test_recompute_sp1_proof_decode.py
++
++      # 8263/precedence: a digest the .ots proof does not commit to is VERIFIED-BAD (exit 1), not
++      # UNVERIFIABLE. Uses a fake OTS client, so no network; the pending case is the control that the
++      # fix did not turn every unanchored proof into a refutation.
++      - name: 8263/precedence — a mismatched digest is refuted, not unverifiable
++        run: python3 tools/test_8263_precedence_classes.py
++
+       # Proves the job can actually go red, on every run, rather than trusting that it
+       # would. A deliberately refuted vector must produce a non-zero exit AND be reported
+       # as a suite failure — not as drift and not as a runner error. Without this a
+diff --git a/Dockerfile b/Dockerfile
+index 56c09b9..c3d6cec 100644
+--- a/Dockerfile
++++ b/Dockerfile
+@@ -25,7 +25,7 @@ RUN curl -fsSL https://bun.sh/install | bash
+ ENV PATH="/root/.bun/bin:${PATH}"
+ 
+ # MCP SDK + OpenTimestamps client (for the 8263/precedence recipe)
+-RUN pip install --no-cache-dir mcp opentimestamps-client pycryptodome
++RUN pip install --no-cache-dir "mcp<2" opentimestamps-client pycryptodome
+ 
+ WORKDIR /app
+ COPY bin/ ./bin/
+diff --git a/README.md b/README.md
+index bbdfd00..f995677 100644
+--- a/README.md
++++ b/README.md
+@@ -72,6 +72,7 @@ off-chain value can never manufacture a pass.
+ | `recompute-commitment` | a digest — `keccak` / `keccak256(abi.encode(…))` | the committed value |
+ | `recompute-storage-proof` | a storage value — `eth_getProof` MPT inclusion | the block's `stateRoot` |
+ | `recompute-receipt-proof` | a log/event — the rebuilt receipt trie | the block's `receiptsRoot` |
++| `recompute-sp1-proof` | an SP1 Groth16 or Plonk proof (and a FlashProve FPV1 block) — Succinct's official v6.1.0 verifiers, hash-pinned, run locally | the program's vkey |
+ 
+ ```bash
+ # clone @ an exact ref and run its tests yourself — the atomic recomputation
+@@ -88,6 +89,7 @@ bin/recompute-storage-proof <rpc> <block> <address> <slot> [expected]
+ 
+ # an event the trustless way — rebuild the receipt trie vs receiptsRoot, confirm the log
+ bin/recompute-receipt-proof <rpc> <block> <txhash|index> [<log_address> <topic0>]
++bin/recompute-sp1-proof <vkey> <public_values> <proof> [--plonk] [--expect-verdict NAME] [--expect-id 0x..] [--expect-input-digest 0x..] [--selftest]
+ ```
+ 
+ The storage/receipt proofs are the **indexer-uncheatable** layer: a lying or mis-structured RPC
+@@ -177,11 +179,12 @@ because "no gate" and "green gate" must never read the same.
+ 
+ ## MCP server
+ 
+-`mcp/server.py` (FastMCP, streamable-HTTP on `:7079`) exposes all 9 tools — `recompute_repo`,
+-`verify_claim`, `recheck_ci`, `recompute_onchain`, `recompute_commitment`,
++`mcp/server.py` (FastMCP, streamable-HTTP on `:7079`) exposes 8 tools — `verify_claim`, `recheck_ci`, `recompute_onchain`, `recompute_commitment`,
+ `recompute_storage_proof`, `recompute_receipt_proof`, `recompute_step`, and `conformance_run`
+ (grade a candidate against a hash-pinned suite) — each returning compact
+-`{verdict, pass, gate, evidence}`. So an agent recomputes-don't-trusts automatically, and the
++`{verdict, pass, gate, evidence}`. `recompute_repo` is not registered: a test command runs whatever
++code the cloned repository ships, so it stays off until per-job isolation (a `--network none` worker)
++is enforced. The CLI `bin/recompute-repo` is unchanged. So an agent recomputes-don't-trusts automatically, and the
+ mesh runs the kit **node-side** (not self-attested) as the always-on audit runtime.
+ 
+ ```bash
+diff --git a/bin/recompute-repo b/bin/recompute-repo
+index 406a291..e82a812 100755
+--- a/bin/recompute-repo
++++ b/bin/recompute-repo
+@@ -29,7 +29,8 @@ echo "────────────────────────
+ set +e
+ # run through a shell so both `forge test --match X` (separate args) and
+ # `"npm ci && npm test"` (one string with shell operators) work
+-( cd "$dir" && bash -c "${cmd[*]}" ); rc=$?
++# PR #88: cap CPU, memory, processes and file size so a hostile repo cannot exhaust the host.
++( cd "$dir" && bash -c "ulimit -t 900 -v 4000000 -u 512 -f 2000000 2>/dev/null; ${cmd[*]}" ); rc=$?
+ set -e
+ echo "─────────────────────────────────────────────"
+ if [ "$rc" -eq 0 ]; then
+diff --git a/bin/recompute-sp1-proof b/bin/recompute-sp1-proof
+new file mode 100755
+index 0000000..b318744
+--- /dev/null
++++ b/bin/recompute-sp1-proof
+@@ -0,0 +1,237 @@
++#!/usr/bin/env python3
++# recompute-sp1-proof <vkey> <public_values> <proof> [--plonk] [--expect-verdict NAME] [--expect-id 0x..] [--expect-input-digest 0x..] [--selftest]
++#
++# Verify an SP1 Groth16 or Plonk proof with Succinct's OFFICIAL verifier contract, not a
++# reimplementation, and decode what it binds. Two modes, each pinned to one verifier version:
++#   sp1-groth16.v0 (default)  SP1VerifierGroth16 v6.1.0
++#   sp1-plonk.v0   (--plonk)  SP1VerifierPlonk   v6.1.0
++# Both from succinctlabs/sp1-contracts at tag commit 2ac5ecb, sources fetched at that commit and
++# checked against pinned SHA-256s, compiled with solc 0.8.20 and run locally under forge (no chain,
++# no RPC). Cheap: about a second once compiled.
++#
++#   recompute-sp1-proof 0x00077170…8f00 release/public_values.bin release/proof.bytes --expect-verdict YES
++#
++# <public_values> and <proof> are file paths or 0x-hex. The proof is the SP1 v6 layout:
++# selector(4) | exitCode(32) | vkRoot(32) | nonce(32) | the proof system's own proof
++# (Groth16: 8 x 32-byte words, 356 bytes in all; Plonk: 864 bytes, 964 in all). If the
++# public values start with a FlashProve FPV1 block (magic "FPV1"), its fields are decoded and the
++# optional --expect-* checks run against them.
++#
++# Scope (agreed in the WG, 29 Nov): this is PROOF VERIFICATION only. It is not re-execution of the guest
++# and not a judgment of whether the claim is eligible for anything. The vkey is a value the CALLER pins
++# independently (e.g. from a reviewed vkey record); it is never read from, or trusted because it travels
++# with, the proof. A new verifier version is a new mode (sp1-groth16.v1, …), never a silent change to v0.
++#
++# --selftest also runs four tampered copies (flipped public-values byte, wrong vkey, flipped proof
++# word, changed nonce) and requires the verifier to reject every one: the check must be able to fail.
++#
++# Tri-state exits: 0 verified-good · 1 verified-bad · 2 UNVERIFIABLE (tooling/pins unavailable) · 64 usage
++import hashlib, json, os, pathlib, shutil, subprocess, sys, tempfile, urllib.request
++
++COMMIT = "2ac5ecbbe473421a963d67e55f182e9a36576f7c"   # sp1-contracts: "feat: add v6.1.0 verifier contracts (#75)"
++ISP1 = ("contracts/src/ISP1Verifier.sol", "9e918032a5aa799c1319b14b013154d6a40ca6e5f2267c9f540560abd7fd7689")
++# One mode per pinned verifier version (WG, 29 Nov): a new verifier version is a new mode, never a change here.
++MODES = {
++    "sp1-groth16.v0": {"main": "SP1VerifierGroth16.sol", "selector": "4388a21c", "proof_len": 4 + 32 * 3 + 32 * 8,
++        "pins": {"contracts/src/v6.1.0/SP1VerifierGroth16.sol": "48e1db5baca3b102242ebd88280b3689a088076688146cd0d98876f5dacb76d0",
++                 "contracts/src/v6.1.0/Groth16Verifier.sol": "d5e777120d9f675aefcc8c0c8786d4043acb8e063646e60818564b44fb2ec457"}},
++    "sp1-plonk.v0": {"main": "SP1VerifierPlonk.sol", "selector": "5a093a2f", "proof_len": 4 + 32 * 3 + 0x300 + 1 * 0x60,
++        "pins": {"contracts/src/v6.1.0/SP1VerifierPlonk.sol": "23484564ed34dd6b083f591d52c311a5567951f32b2322e7036e804cc782dd04",
++                 "contracts/src/v6.1.0/PlonkVerifier.sol": "0263d7fd2b47d41798ac6093188cc39a7cf1c9bfbd4cde6294f3999c41bbd6f9"}},
++}
++MODE = "sp1-plonk.v0" if "--plonk" in sys.argv else "sp1-groth16.v0"
++M = MODES[MODE]
++PINS = dict([ISP1], **M["pins"])
++SELECTOR = M["selector"]   # bytes4(VERIFIER_HASH()) of the mode's verifier
++PROOF_LEN = M["proof_len"]
++VERDICTS = {1: "YES", 2: "WITHIN_LIMITS", 3: "NO", 4: "NOT_A_VERIFICATION", 5: "NOT_CHECKED"}
++CACHE = pathlib.Path(os.environ.get("RECOMPUTE_KIT_CACHE", pathlib.Path.home() / ".cache" / "recompute-kit")) / MODE
++
++def unverifiable(m): print("⊘ UNVERIFIABLE —", m); sys.exit(2)
++def bad(m): print("✗ VERIFIED-BAD —", m); sys.exit(1)
++
++def load(arg):
++    if arg.startswith("0x"):
++        try: return bytes.fromhex(arg[2:])
++        except ValueError: print("not hex:", arg[:20]); sys.exit(64)
++    try: return pathlib.Path(arg).read_bytes()
++    except OSError as e: print("cannot read", arg, e); sys.exit(64)
++
++FPV1_SCHEMA = 1   # the only FPV1 layout this decoder knows; any other version is not decoded
++
++def fpv1(pv):
++    """Decode a FlashProve FPV1 block (fixed offsets, big-endian), or None. A block with another schema
++    version is returned as {"schema_version": n, "supported": False} and its fields are not read."""
++    if len(pv) < 128 or pv[:4] != b"FPV1": return None
++    be = lambda a, b: int.from_bytes(pv[a:b], "big")
++    if be(4, 6) != FPV1_SCHEMA: return {"schema_version": be(4, 6), "supported": False, "length": len(pv)}
++    return {"schema_version": be(4, 6), "supported": True, "verdict_code": pv[8], "verdict_known": pv[8] in VERDICTS,
++            "verdict": VERDICTS.get(pv[8], f"UNSPECIFIED({pv[8]})"), "call_status": be(10, 12),
++            "result_v1_status": be(12, 16), "commitment_id": "0x" + pv[16:48].hex(), "input_digest": "0x" + pv[48:80].hex(),
++            "result_v1_digest": "0x" + pv[80:112].hex(),
++            "reserved_zero": pv[6:8] == b"\0\0" and pv[9] == 0 and pv[112:128] == b"\0" * 16, "length": len(pv)}
++
++def workspace():
++    """The pinned verifier sources, compiled once into a cached forge project."""
++    src = CACHE / "src"; src.mkdir(parents=True, exist_ok=True)
++    for path, want in PINS.items():
++        dst = src / (path.split("/")[-1] if "v6.1.0" not in path else "v6.1.0/" + path.split("/")[-1])
++        if not dst.exists():
++            url = f"https://raw.githubusercontent.com/succinctlabs/sp1-contracts/{COMMIT}/{path}"
++            try: data = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "recompute-kit/1.0"}), timeout=30).read()
++            except Exception as e: unverifiable(f"cannot fetch pinned verifier source {path}: {e}")
++            dst.parent.mkdir(parents=True, exist_ok=True); dst.write_bytes(data)
++        got = hashlib.sha256(dst.read_bytes()).hexdigest()
++        if got != want: dst.unlink(); unverifiable(f"pinned source {path} hashes to {got}, expected {want}")
++    # The gas limit is pinned here, and FOUNDRY_*/DAPP_* overrides are dropped from forge's environment
++    # (run_verifier), so a starved run cannot be produced from outside and mistaken for a rejection.
++    (CACHE / "foundry.toml").write_text('[profile.default]\nsrc = "src"\ntest = "test"\nlibs = []\nsolc = "0.8.20"\n'
++                                       'optimizer = true\noptimizer_runs = 200\ngas_limit = "18446744073709551615"\n'
++                                       'fs_permissions = [{ access = "read", path = "/" }]\n')
++    (CACHE / "test").mkdir(exist_ok=True)
++    (CACHE / "test" / "Run.t.sol").write_text('''// SPDX-License-Identifier: CC0-1.0
++pragma solidity ^0.8.20;
++import {SP1Verifier} from "../src/v6.1.0/@@MAIN@@";
++interface Vm { function envBytes32(string calldata) external view returns (bytes32);
++               function envString(string calldata) external view returns (string memory);
++               function readFileBinary(string calldata) external view returns (bytes memory);
++               function toString(bytes calldata) external pure returns (string memory); }
++// setUp deploys the verifier: a failure there is a failure to PREPARE, never a rejection of the proof.
++// test_verify first requires a gas budget far above any SP1 verification (50M; one costs ~0.2-1M), so
++// the verifier cannot be starved. It succeeds only if the verifier accepts. Otherwise it reverts with
++// RK_REJECT:<selector> when the official verifier rejected the proof with one of its own errors (a real
++// rejection, even when a precompile fed an invalid point burned the gas forwarded to it), or
++// RK_INCONCLUSIVE:<...> for anything else: too little gas to start, or a revert it does not recognise.
++contract Run {
++    Vm constant vm = Vm(address(uint160(uint256(keccak256("hevm cheat code")))));
++    SP1Verifier v;
++    function setUp() public { v = new SP1Verifier(); }
++    function test_verify() public {
++        bytes32 k = vm.envBytes32("RK_VKEY"); bytes memory pv = vm.readFileBinary(vm.envString("RK_PV"));
++        bytes memory pr = vm.readFileBinary(vm.envString("RK_PROOF"));
++        if (gasleft() < 50_000_000) revert("RK_INCONCLUSIVE:gas");
++        try v.verifyProof(k, pv, pr) {
++        } catch (bytes memory err) {
++            bytes4 sel = err.length >= 4 ? bytes4(err) : bytes4(0);
++            if (sel == 0x988066a1 || sel == 0x09bde339 || sel == 0x7fcdd1f4 || sel == 0xa54f8e27
++                || sel == bytes4(keccak256("InvalidExitCode()")) || sel == bytes4(keccak256("InvalidVkRoot()"))
++                || sel == 0x08c379a0) revert(string.concat("RK_REJECT:", vm.toString(abi.encodePacked(sel))));
++            revert(string.concat("RK_INCONCLUSIVE:", vm.toString(abi.encodePacked(sel))));
++        }
++    }
++}
++'''.replace("@@MAIN@@", M["main"]))
++    return CACHE
++
++def run_verifier(ws, vkey, pv, proof):
++    """True: the official verifier accepted. False: it rejected the proof (one of its own errors, with gas
++    to spare). Anything else (setup failure, timeout, unreadable forge output, a starved or unknown
++    revert) is UNVERIFIABLE: a failure to run the check is never a verdict on the proof."""
++    with tempfile.TemporaryDirectory() as t:
++        p1, p2 = pathlib.Path(t, "pv.bin"), pathlib.Path(t, "proof.bin"); p1.write_bytes(pv); p2.write_bytes(proof)
++        env = {k: v for k, v in os.environ.items() if not k.startswith(("FOUNDRY_", "DAPP_"))}
++        env.update(RK_VKEY="0x" + vkey.hex(), RK_PV=str(p1), RK_PROOF=str(p2))
++        try:
++            r = subprocess.run(["forge", "test", "--root", str(ws), "--match-test", "test_verify", "--json"],
++                               capture_output=True, text=True, env=env, timeout=600)
++        except subprocess.TimeoutExpired:
++            unverifiable("forge timed out (600 s) before giving a result")
++        except OSError as e:  # on PATH but not runnable: missing interpreter, bad format, no permission
++            unverifiable(f"forge could not be run: {e}")
++    try:
++        res = json.loads(r.stdout[r.stdout.index("{"):])
++        if not isinstance(res, dict): raise ValueError("top level is not an object")
++        tests = {}
++        for suite in res.values():
++            results = suite.get("test_results") if isinstance(suite, dict) else None
++            if not isinstance(results, dict): raise ValueError("a suite has no test_results object")
++            for name, t in results.items():
++                if not isinstance(t, dict) or not isinstance(t.get("status"), str):
++                    raise ValueError(f"record {name!r} is not a forge test result")
++                tests[name] = t
++    except Exception as e:
++        unverifiable(f"forge did not produce a readable result (exit {r.returncode}; {e}): {(r.stderr or r.stdout)[-400:].strip()}")
++    if "setUp()" in tests and tests["setUp()"].get("status") != "Success":
++        unverifiable(f"verifier setup failed before any proof check: {tests['setUp()'].get('reason')}")
++    t = tests.get("test_verify()")
++    if not t: unverifiable(f"forge reported no result for the verification: {sorted(tests)}")
++    # A verdict needs the record and the process status to agree (pipavlo82, #93): forge exits 0 when
++    # every test passed and 1 when one failed. A Success record from a process that exited otherwise
++    # (or died by a signal, a negative returncode), or an RK_REJECT failure with any code but 1, is
++    # not a consistent result.
++    reason = str(t.get("reason") or "")
++    if t.get("status") == "Success":
++        if r.returncode == 0: return True
++        unverifiable(f"forge reported Success but exited {r.returncode}; the record and the process status disagree")
++    if t.get("status") == "Failure" and "RK_REJECT:" in reason:
++        if r.returncode == 1: return False
++        unverifiable(f"forge reported a rejection but exited {r.returncode}; the record and the process status disagree")
++    unverifiable(f"verification did not complete: {reason or t.get('status')}")
++
++def tamper_cases(vk, pv, proof):
++    """The selftest's tampered copies. Each flips one bit, so each differs from the original whatever
++    the byte held (setting a value could leave the input unchanged if it was already there)."""
++    flip = lambda b, i: b[:i] + bytes([b[i] ^ 1]) + b[i + 1:]
++    cases = {"public values, last byte": (vk, flip(pv, len(pv) - 1), proof), "vkey, last bit": (flip(vk, 31), pv, proof),
++             "proof word 4, one byte": (vk, pv, flip(proof, 200)), "nonce, last byte": (vk, pv, flip(proof, 99))}
++    assert all(c != (vk, pv, proof) for c in cases.values()), "a tampered copy equals the original"
++    return cases
++
++def main():
++    a = [x for x in sys.argv[1:] if x != "--plonk"]
++    if len(a) < 3 or a[0] in ("-h", "--help"):
++        print("usage: recompute-sp1-proof <vkey> <public_values> <proof> [--plonk] [--expect-verdict NAME] [--expect-id 0x..] [--expect-input-digest 0x..] [--selftest]"); sys.exit(64)
++    opt = lambda k: a[a.index(k) + 1] if k in a else None
++    vk = load(a[0]); pv = load(a[1]); proof = load(a[2])
++    if len(vk) != 32: print("vkey must be 32 bytes"); sys.exit(64)
++    if shutil.which("forge") is None: unverifiable("forge (Foundry) not installed")
++
++    print(f"mode {MODE}: sp1-contracts v6.1.0 @ {COMMIT[:7]}, {M['main'][:-4]}, solc 0.8.20")
++    print("scope: proof verification only (not guest re-execution, not claim eligibility); vkey as pinned by the caller")
++    print(f"vkey 0x{vk.hex()} · public values {len(pv)} B (sha256 {hashlib.sha256(pv).hexdigest()[:16]}…) · proof {len(proof)} B")
++    # Structure first; the verifier decides validity, these only say why a proof cannot be this mode's.
++    other = next((n for n, m in MODES.items() if n != MODE and proof[:4].hex() == m["selector"]), None)
++    if proof[:4].hex() != SELECTOR:
++        unverifiable(f"proof selector {proof[:4].hex()} is not {MODE} ({SELECTOR})" + (f"; it is {other}, run that mode" if other else "") + "; this mode cannot judge it")
++    if len(proof) != PROOF_LEN: bad(f"proof is {len(proof)} bytes, the {MODE} layout is {PROOF_LEN}")
++    print(f"proof: selector {SELECTOR} · exitCode {int.from_bytes(proof[4:36], 'big')} · vkRoot 0x{proof[36:68].hex()[:16]}… · nonce {int.from_bytes(proof[68:100], 'big')}")
++
++    ws = workspace()
++    ok = run_verifier(ws, vk, pv, proof)
++    if "--selftest" in a:
++        cases = tamper_cases(vk, pv, proof)
++        for name, (k, p, pr) in cases.items():
++            if run_verifier(ws, k, p, pr): bad(f"selftest: the verifier ACCEPTED a tampered copy ({name})")
++        print(f"selftest: {len(cases)}/{len(cases)} tampered copies rejected")
++    if not ok: bad("the official SP1 v6.1.0 Groth16 verifier rejects this proof for this vkey and these public values")
++    print("✓ the official verifier accepts: the proof binds these exact public values to this program (vkey)")
++
++    f = fpv1(pv)
++    if f and not f["supported"]:
++        print(f"FPV1 block: schema_version {f['schema_version']} is not a version this decoder knows; fields not decoded")
++        if opt("--expect-verdict") or opt("--expect-id") or opt("--expect-input-digest"):
++            unverifiable(f"--expect-* needs FPV1 schema {FPV1_SCHEMA}; this block is schema {f['schema_version']}")
++        print("✓ VERIFIED-GOOD (proof only; FPV1 content not decoded)"); sys.exit(0)
++    if f:
++        print("FPV1 block: " + " · ".join(f"{k} {v}" for k, v in f.items()))
++        if not f["reserved_zero"]: bad("FPV1 reserved bytes are not zero")
++        if not f["verdict_known"]: bad(f"FPV1 verdict code {f['verdict_code']} is outside the schema's 1-5")
++        if len(pv) != 128: print(f"  note: {len(pv) - 128} bytes follow the 128-byte block (pre-#8 guest layout)")
++    if opt("--expect-verdict") or opt("--expect-id") or opt("--expect-input-digest"):
++        if not f: bad("--expect-* given but the public values carry no FPV1 block")
++        if opt("--expect-verdict") and f["verdict"] != opt("--expect-verdict").upper(): bad(f"verdict is {f['verdict']}, expected {opt('--expect-verdict').upper()}")
++        if opt("--expect-id") and f["commitment_id"] != opt("--expect-id").lower(): bad(f"commitment_id is {f['commitment_id']}, expected {opt('--expect-id').lower()}")
++        if opt("--expect-input-digest") and f["input_digest"] != opt("--expect-input-digest").lower():
++            bad(f"input_digest is {f['input_digest']}, expected {opt('--expect-input-digest').lower()}")
++        print("✓ FPV1 expectations hold")
++    print("✓ VERIFIED-GOOD"); sys.exit(0)
++
++if __name__ == "__main__":
++    # Python exits 1 on an uncaught exception, and 1 means VERIFIED-BAD here. Any crash is a failure to
++    # run the check, so it must leave as UNVERIFIABLE (2); only bad() may exit 1.
++    try:
++        main()
++    except SystemExit:
++        raise
++    except BaseException as e:
++        unverifiable(f"the tool failed before reaching a verdict: {type(e).__name__}: {e}")
+diff --git a/bin/recompute-step b/bin/recompute-step
+index 7430368..bceef2f 100755
+--- a/bin/recompute-step
++++ b/bin/recompute-step
+@@ -100,11 +100,13 @@ recompute-step recipes (start: the two steps we built end-to-end)
+     8263/precedence  <digest> <ots_proof_url_or_file> [outcome_timestamp]
+                      OTS digest → Bitcoin block → merkleroot cross-checked off a public
+                      explorer (no node, no trust); strict block_time < outcome if given
++                     (outcome_timestamp: uint64 Unix seconds, 0..18446744073709551615)
+     eas/precedence   <attestation_uid> [outcome_timestamp] [rpc]
+                      sibling anchor, same invariant: committed_at = EAS.getAttestation(uid).time
+                      on Base (the on-chain block timestamp, NOT the issuer's evaluatedAt field),
+                      cross-checked against the block timestamp of the tx that emitted it (no single
+                      trusted read); strict anchor_time < outcome if given
++                     (outcome_timestamp: uint64 Unix seconds, 0..18446744073709551615)
+ 
+   BOUNDED ACTIONS — ERC-8312 aggregate cap (one invariant, two impl layouts)
+     8312/cap-conservation  <rpc> <meter_addr> <key> <cap | struct:S:A:C> [block]
+@@ -322,48 +324,102 @@ PYEOF
+ 
+   8263/precedence)
+     digest="${2:?need OTS digest (event_id stamped)}"; proof="${3:?need .ots proof url or file}"
+-    outcome="${4:-}"
+-    python3 - "$digest" "$proof" "$outcome" <<'PY'
++    has_outcome=0; outcome=""
++    if [ "$#" -ge 4 ]; then has_outcome=1; outcome="$4"; fi
++    python3 - "$digest" "$proof" "$has_outcome" "$outcome" <<'PY'
+ import sys, os, re, json, shutil, subprocess, tempfile, urllib.request
++MAX_OUTCOME_TS = (1 << 64) - 1   # supported range: uint64 Unix seconds (0..18446744073709551615)
+ def unverifiable(msg): print("⊘ UNVERIFIABLE —", msg); sys.exit(2)   # couldn't check ≠ verified-bad
+-digest, proof, outcome = sys.argv[1], sys.argv[2], (sys.argv[3] or None)
+-ots = shutil.which("ots") or os.path.expanduser("~/Library/Python/3.14/bin/ots")
+-if not os.path.exists(ots) and not shutil.which("ots"):
+-    unverifiable("OpenTimestamps client not installed (pip install opentimestamps-client)")
+-# resolve proof → local file
+-pf = proof
+-if proof.startswith("http"):
+-    pf = tempfile.mktemp(suffix=".ots")
+-    try: urllib.request.urlretrieve(proof, pf)
+-    except Exception as e: unverifiable(f"could not fetch the .ots proof: {e}")
+-# OTS resolves the proof to a Bitcoin block + merkleroot (no local node)
+-r = subprocess.run([ots, "--no-bitcoin", "verify", "-d", digest, pf], capture_output=True, text=True)
+-m = re.search(r"Bitcoin block (\d+) has merkleroot ([0-9a-fA-F]+)", r.stdout + r.stderr)
+-if not m:
+-    unverifiable("OTS proof not yet anchored to a Bitcoin block (pending, or node unreachable):\n" + (r.stdout + r.stderr)[-300:])
+-block, ots_root = int(m.group(1)), m.group(2).lower()
+-# cross-check the merkleroot off a public explorer (no node, no trust in the ledger)
++digest, proof, has_outcome, outcome = sys.argv[1], sys.argv[2], (sys.argv[3] == "1"), sys.argv[4]
++outcome_ts = None
++if has_outcome:
++    if not re.fullmatch(r"[0-9]{1,20}", outcome) or int(outcome) > MAX_OUTCOME_TS:
++        shown = outcome if len(outcome) <= 32 else f"{outcome[:32]}… ({len(outcome)} chars)"
++        print(f"usage: recompute-step 8263/precedence <digest> <ots_proof_url_or_file> [outcome_timestamp] — outcome_timestamp must be a 1..20-digit integer in 0..{MAX_OUTCOME_TS} (uint64 Unix seconds), got {shown!r}", file=sys.stderr)
++        sys.exit(64)
++    outcome_ts = int(outcome)
++def main():
++    ots = shutil.which("ots") or os.path.expanduser("~/Library/Python/3.14/bin/ots")
++    if not os.path.exists(ots) and not shutil.which("ots"):
++        unverifiable("OpenTimestamps client not installed (pip install opentimestamps-client)")
++    # resolve proof → local file
++    pf = proof
++    if proof.startswith("http"):
++        pf = tempfile.mktemp(suffix=".ots")
++        try: urllib.request.urlretrieve(proof, pf)
++        except Exception as e: unverifiable(f"could not fetch the .ots proof: {e}")
++    # OTS resolves the proof to a Bitcoin block + merkleroot (no local node)
++    r = subprocess.run([ots, "--no-bitcoin", "verify", "-d", digest, pf], capture_output=True, text=True)
++    # A digest the proof does not commit to is a determinate negative, not "couldn't check": the
++    # client read the proof and the proof names a different digest. Classify it before the anchor
++    # regex, or it falls through to UNVERIFIABLE with a "pending, or node unreachable" message.
++    # Match the client's whole diagnostic line (otsclient cmds.py logs it on its own line, then exits 1),
++    # never a substring: other errors echo the proof's filename, and a file named "...does not match
++    # digest in timestamp.ots" that was never read must stay UNVERIFIABLE.
++    # The line is only a verdict if it is well-formed: the client prints the timestamp's file digest as
++    # lowercase hex and the hash op's tag name, and the tag is one of the four file-hash ops the
++    # OpenTimestamps format defines, each with a fixed digest length. A malformed digest or an unknown
++    # algorithm is not something the client says about a proof it read, so it stays UNVERIFIABLE
++    # (pipavlo82, PR #90 review).
++    OTS_FILE_HASH_HEX_LEN = {"sha1": 40, "ripemd160": 40, "sha256": 64, "keccak256": 64}
++    OTS_DIGEST_MISMATCH = re.compile(r"^Digest provided does not match digest in timestamp, ([0-9a-f]+) \(([a-z0-9]+)\)$", re.M)
++    # It is also only a verdict if it is the client's single, self-consistent answer (pipavlo82, PR #90
++    # follow-up): the client prints it once and exits, so a second mismatch line, or a success or
++    # Bitcoin-anchor line beside it, means the output does not establish a negative. A line that names
++    # the very digest supplied contradicts itself ("does not match" X, where X is what was supplied).
++    all_mm = list(OTS_DIGEST_MISMATCH.finditer(r.stderr)) if r.returncode == 1 else []
++    mm = all_mm[0] if all_mm else None
++    if mm:
++        supplied = digest.strip().lower().removeprefix("0x")
++        out_all = r.stdout + r.stderr
++        # The real client's whole output on a mismatch is that one line on stderr, with stdout empty
++        # (checked against otsclient on ERC-8299 entry 38 with one digest nibble flipped). Any other
++        # line beside it (a second mismatch, Success!, an anchor, Pending confirmation, or anything
++        # else) means the output does not establish a single negative answer (pipavlo82, PR #90).
++        other = [ln for ln in out_all.splitlines() if ln.strip() and ln.strip() != mm.group(0).strip()]
++        if len(all_mm) > 1 or r.stdout.strip() or other:
++            unverifiable("the OTS output carries more than the client's single digest-mismatch line; not a verdict:\n" + out_all.strip()[-300:])
++        if mm.group(1) == supplied:
++            unverifiable("the OTS mismatch line names the digest that was supplied, so it contradicts itself; not a verdict:\n" + mm.group(0)[-200:])
++    if mm and OTS_FILE_HASH_HEX_LEN.get(mm.group(2)) == len(mm.group(1)):
++        print("✗ VERIFIED-BAD — the .ots proof commits to a different digest than the one supplied:\n" + (r.stdout + r.stderr).strip()[-300:])
++        sys.exit(1)
++    if mm:
++        unverifiable(f"malformed OTS digest-mismatch diagnostic ({mm.group(2)}, {len(mm.group(1))} hex digits); not a verdict:\n" + mm.group(0)[-200:])
++    m = re.search(r"Bitcoin block (\d+) has merkleroot ([0-9a-fA-F]+)", r.stdout + r.stderr)
++    if not m:
++        unverifiable("OTS proof not yet anchored to a Bitcoin block (pending, or node unreachable):\n" + (r.stdout + r.stderr)[-300:])
++    block, ots_root = int(m.group(1)), m.group(2).lower()
++    # cross-check the merkleroot off a public explorer (no node, no trust in the ledger)
++    try:
++        h = urllib.request.urlopen(f"https://blockstream.info/api/block-height/{block}", timeout=15).read().decode()
++        b = json.load(urllib.request.urlopen(f"https://blockstream.info/api/block/{h}", timeout=15))
++    except Exception as e:
++        unverifiable(f"explorer unreachable — can't cross-check the merkleroot: {e}")
++    if not isinstance(b, dict) or not isinstance(b.get("merkle_root"), str) or not isinstance(b.get("timestamp"), int) or isinstance(b.get("timestamp"), bool):
++        unverifiable("explorer block response missing merkle_root or integer timestamp")
++    exp_root, block_time = b["merkle_root"].lower(), b["timestamp"]
++    print(f"→ 8263/precedence: OTS digest → Bitcoin block {block}, merkleroot cross-checked off blockstream")
++    print("─" * 56)
++    print(f"OTS merkleroot:      {ots_root}")
++    print(f"explorer merkleroot: {exp_root}  (block {block})")
++    print(f"block_time:          {block_time}")
++    if ots_root != exp_root:
++        print("✗ VERIFIED-BAD — OTS merkleroot ≠ explorer merkleroot (anchor not confirmed)"); sys.exit(1)
++    if outcome_ts is not None:
++        strict = block_time < outcome_ts
++        print(f"strict precedence:   {block_time} < {outcome_ts}  →  {strict}")
++        if not strict:
++            print("✗ VERIFIED-BAD — anchor not strictly before the outcome"); sys.exit(1)
++        print("✓ VERIFIED-GOOD — anchor Bitcoin-confirmed AND strictly precedes the outcome")
++    else:
++        print("✓ VERIFIED-GOOD — anchor Bitcoin-confirmed (merkleroot matches explorer); pass an outcome_ts for the strict < check")
+ try:
+-    h = urllib.request.urlopen(f"https://blockstream.info/api/block-height/{block}", timeout=15).read().decode()
+-    b = json.load(urllib.request.urlopen(f"https://blockstream.info/api/block/{h}", timeout=15))
+-except Exception as e:
+-    unverifiable(f"explorer unreachable — can't cross-check the merkleroot: {e}")
+-exp_root, block_time = b["merkle_root"].lower(), b["timestamp"]
+-print(f"→ 8263/precedence: OTS digest → Bitcoin block {block}, merkleroot cross-checked off blockstream")
+-print("─" * 56)
+-print(f"OTS merkleroot:      {ots_root}")
+-print(f"explorer merkleroot: {exp_root}  (block {block})")
+-print(f"block_time:          {block_time}")
+-if ots_root != exp_root:
+-    print("✗ VERIFIED-BAD — OTS merkleroot ≠ explorer merkleroot (anchor not confirmed)"); sys.exit(1)
+-if outcome:
+-    strict = block_time < int(outcome)
+-    print(f"strict precedence:   {block_time} < {outcome}  →  {strict}")
+-    if not strict:
+-        print("✗ VERIFIED-BAD — anchor not strictly before the outcome"); sys.exit(1)
+-    print("✓ VERIFIED-GOOD — anchor Bitcoin-confirmed AND strictly precedes the outcome")
+-else:
+-    print("✓ VERIFIED-GOOD — anchor Bitcoin-confirmed (merkleroot matches explorer); pass an outcome_ts for the strict < check")
++    main()
++except SystemExit:
++    raise
++except BaseException as e:
++    unverifiable(f"the recipe failed before reaching a verdict: {type(e).__name__}: {e}")
+ PY
+     ;;
+ 
+@@ -375,58 +431,77 @@ PY
+     # data (that would be "the issuer's word"). Cross-checked against the block timestamp of the tx
+     # that emitted the attestation (independent re-derivation) so no single read is trusted.
+     uid="${2:?need attestation uid (bytes32)}"; outcome="${3:-}"; rpc="${4:-https://mainnet.base.org}"
+-    python3 - "$uid" "$outcome" "$rpc" <<'PY'
+-import sys, json, subprocess, urllib.request
++    has_outcome=0
++    if [ "$#" -eq 3 ] || { [ "$#" -ge 4 ] && [ -n "$outcome" ]; }; then has_outcome=1; fi
++    python3 - "$uid" "$has_outcome" "$outcome" "$rpc" <<'PY'
++import sys, re, json, subprocess, urllib.request
++MAX_OUTCOME_TS = (1 << 64) - 1   # supported range: uint64 Unix seconds (0..18446744073709551615)
+ def unverifiable(msg): print("⊘ UNVERIFIABLE —", msg); sys.exit(2)   # couldn't check ≠ verified-bad
+-uid, outcome, rpc = sys.argv[1], (sys.argv[2] or None), sys.argv[3]
+-EAS = "0x4200000000000000000000000000000000000021"  # canonical EAS on Base / all OP-stack
+-STRUCT = "((bytes32,bytes32,uint64,uint64,uint64,bytes32,address,address,bool,bytes))"
+-def cast(a):
+-    r = subprocess.run(["cast", *a], capture_output=True, text=True)
+-    return (None, (r.stderr or r.stdout).strip()) if r.returncode else (r.stdout.strip(), None)
+-# 1) READ THE ANCHOR — EAS.getAttestation(uid) on Base (uid,schema,time,expiry,revoked,refUID,recipient,attester,revocable,data)
+-raw, err = cast(["call", EAS, f"getAttestation(bytes32){STRUCT}", uid, "--rpc-url", rpc])
+-if err: unverifiable(f"getAttestation() call failed (RPC unreachable / bad uid): {err[:160]}")
+-f = [x.strip() for x in raw.lstrip("(").rstrip(")").split(",")]
+-schema, anchor_time, attester = f[1], int(f[2].split()[0]), f[7]
+-if anchor_time == 0 or f[0].lower() == "0x"+"0"*64:
+-    print("✗ VERIFIED-BAD — no attestation found for uid on Base (time=0); uid does not resolve to a real anchor"); sys.exit(1)
+-# 2) CROSS-CHECK — re-derive the anchor timestamp from the block that mined the Attested event (no single trusted read)
+-xnote, txid = "", None
++uid, has_outcome, outcome, rpc = sys.argv[1], (sys.argv[2] == "1"), sys.argv[3], sys.argv[4]
++outcome_ts = None
++if has_outcome:
++    if not re.fullmatch(r"[0-9]{1,20}", outcome) or int(outcome) > MAX_OUTCOME_TS:
++        shown = outcome if len(outcome) <= 32 else f"{outcome[:32]}… ({len(outcome)} chars)"
++        print(f"usage: recompute-step eas/precedence <attestation_uid> [outcome_timestamp] [rpc] — outcome_timestamp must be a 1..20-digit integer in 0..{MAX_OUTCOME_TS} (uint64 Unix seconds), got {shown!r}", file=sys.stderr)
++        sys.exit(64)
++    outcome_ts = int(outcome)
++def main():
++    EAS = "0x4200000000000000000000000000000000000021"  # canonical EAS on Base / all OP-stack
++    STRUCT = "((bytes32,bytes32,uint64,uint64,uint64,bytes32,address,address,bool,bytes))"
++    def cast(a):
++        r = subprocess.run(["cast", *a], capture_output=True, text=True)
++        return (None, (r.stderr or r.stdout).strip()) if r.returncode else (r.stdout.strip(), None)
++    # 1) READ THE ANCHOR — EAS.getAttestation(uid) on Base (uid,schema,time,expiry,revoked,refUID,recipient,attester,revocable,data)
++    raw, err = cast(["call", EAS, f"getAttestation(bytes32){STRUCT}", uid, "--rpc-url", rpc])
++    if err: unverifiable(f"getAttestation() call failed (RPC unreachable / bad uid): {err[:160]}")
++    f = [x.strip() for x in raw.lstrip("(").rstrip(")").split(",")]
++    if len(f) < 8 or not re.fullmatch(r"[0-9]+", f[2].split()[0] if f[2] else ""):
++        unverifiable(f"unexpected getAttestation() output shape: {raw[:160]}")
++    schema, anchor_time, attester = f[1], int(f[2].split()[0]), f[7]
++    if anchor_time == 0 or f[0].lower() == "0x"+"0"*64:
++        print("✗ VERIFIED-BAD — no attestation found for uid on Base (time=0); uid does not resolve to a real anchor"); sys.exit(1)
++    # 2) CROSS-CHECK — re-derive the anchor timestamp from the block that mined the Attested event (no single trusted read)
++    xnote, txid = "", None
++    try:
++        q = '{"query":"query { attestations(where: {id: {equals: \\"%s\\"}}, take: 1) { txid } }"}' % uid
++        resp = json.load(urllib.request.urlopen(urllib.request.Request(
++            "https://base.easscan.org/graphql", data=q.encode(), headers={"Content-Type":"application/json"}), timeout=15))
++        rows = (resp.get("data") or {}).get("attestations") or []
++        txid = rows[0].get("txid") if rows else None
++    except Exception:
++        txid = None
++    if txid:
++        blk, e2 = cast(["tx", txid, "blockNumber", "--rpc-url", rpc])
++        if blk:
++            bts, e3 = cast(["block", blk, "--field", "timestamp", "--rpc-url", rpc])
++            if bts:
++                bt = int(bts, 0)
++                if bt != anchor_time:
++                    print(f"✗ VERIFIED-BAD — getAttestation().time {anchor_time} ≠ tx block timestamp {bt}; anchor read not internally consistent"); sys.exit(1)
++                xnote = f"block {blk} timestamp re-derived independently = {bt} ✓"
++    if not xnote:
++        xnote = "explorer/txid unavailable — anchor time from getAttestation() only (single-read; reachable indexer needed for the cross-check)"
++    print(f"→ eas/precedence: EAS attestation {uid[:12]}… on Base — anchor read from getAttestation().time (NOT issuer's evaluatedAt)")
++    print("─" * 56)
++    print(f"schema:              {schema}")
++    print(f"attester:            {attester}")
++    print(f"anchor committed_at: {anchor_time}   (on-chain block timestamp, EAS.getAttestation().time)")
++    print(f"cross-check:         {xnote}")
++    # 3) STRICT PRECEDENCE — committed_at < outcome
++    if outcome_ts is not None:
++        strict = anchor_time < outcome_ts
++        print(f"strict precedence:   {anchor_time} < {outcome_ts}  →  {strict}")
++        if not strict:
++            print("✗ VERIFIED-BAD — anchor not strictly before the outcome"); sys.exit(1)
++        print("✓ VERIFIED-GOOD — anchor on-chain-confirmed AND strictly precedes the outcome")
++    else:
++        print("✓ VERIFIED-GOOD — anchor on-chain-confirmed (getAttestation().time read from Base); pass an outcome_ts for the strict < check")
+ try:
+-    q = '{"query":"query { attestations(where: {id: {equals: \\"%s\\"}}, take: 1) { txid } }"}' % uid
+-    resp = json.load(urllib.request.urlopen(urllib.request.Request(
+-        "https://base.easscan.org/graphql", data=q.encode(), headers={"Content-Type":"application/json"}), timeout=15))
+-    rows = (resp.get("data") or {}).get("attestations") or []
+-    txid = rows[0].get("txid") if rows else None
+-except Exception:
+-    txid = None
+-if txid:
+-    blk, e2 = cast(["tx", txid, "blockNumber", "--rpc-url", rpc])
+-    if blk:
+-        bts, e3 = cast(["block", blk, "--field", "timestamp", "--rpc-url", rpc])
+-        if bts:
+-            bt = int(bts)
+-            if bt != anchor_time:
+-                print(f"✗ VERIFIED-BAD — getAttestation().time {anchor_time} ≠ tx block timestamp {bt}; anchor read not internally consistent"); sys.exit(1)
+-            xnote = f"block {blk} timestamp re-derived independently = {bt} ✓"
+-if not xnote:
+-    xnote = "explorer/txid unavailable — anchor time from getAttestation() only (single-read; reachable indexer needed for the cross-check)"
+-print(f"→ eas/precedence: EAS attestation {uid[:12]}… on Base — anchor read from getAttestation().time (NOT issuer's evaluatedAt)")
+-print("─" * 56)
+-print(f"schema:              {schema}")
+-print(f"attester:            {attester}")
+-print(f"anchor committed_at: {anchor_time}   (on-chain block timestamp, EAS.getAttestation().time)")
+-print(f"cross-check:         {xnote}")
+-# 3) STRICT PRECEDENCE — committed_at < outcome
+-if outcome:
+-    strict = anchor_time < int(outcome)
+-    print(f"strict precedence:   {anchor_time} < {outcome}  →  {strict}")
+-    if not strict:
+-        print("✗ VERIFIED-BAD — anchor not strictly before the outcome"); sys.exit(1)
+-    print("✓ VERIFIED-GOOD — anchor on-chain-confirmed AND strictly precedes the outcome")
+-else:
+-    print("✓ VERIFIED-GOOD — anchor on-chain-confirmed (getAttestation().time read from Base); pass an outcome_ts for the strict < check")
++    main()
++except SystemExit:
++    raise
++except BaseException as e:
++    unverifiable(f"the recipe failed before reaching a verdict: {type(e).__name__}: {e}")
+ PY
+     ;;
+ 
+diff --git a/conformance/agent-flow.vectors.json b/conformance/agent-flow.vectors.json
+index 7cd6024..4d9f357 100644
+--- a/conformance/agent-flow.vectors.json
++++ b/conformance/agent-flow.vectors.json
+@@ -958,6 +958,62 @@
+         }
+       },
+       "expected": "indeterminate"
++    },
++    {
++      "id": "8263-forward-precedence-entry38",
++      "step": "8263/precedence",
++      "spec": "ERC-8263 anchor precedence: the verdict's OTS anchor must be Bitcoin-confirmed and its block time strictly before the outcome (same block does not count)",
++      "desc": "First forward-precedence vector (agreed on the ERC-8299 Magicians thread, #53/#54/#56). invinoveritas ledger entry 38 verdict: signed Nostr event id stamped as the OTS digest, Bitcoin block 955810 (block time 1782654639, 28 Jun 2026 13:50:39 UTC), stamped while the outcome was still pending. Outcome: the first settled close, 1782826592 (30 Jun 2026 13:36 UTC), from a producer-signed report (see inputs.outcome_source). anchor_block_time < outcome_timestamp holds. Live recipe: run via recompute-step (needs the OTS client and a Bitcoin explorer).",
++      "inputs": {
++        "digest": "a42205d7e39c684f0aa43f80fe7ea1aa8e180df93ff46e82b5bff95b70c663e9",
++        "ots_proof": "https://api.babyblueviper.com/ledger/38/ots",
++        "outcome_timestamp": 1782826592,
++        "outcome_source": {
++          "kind": "producer-signed-report",
++          "note": "The outcome time is invinoveritas' own signed report, not exchange data: the first settled close in ledger entry 39. Entry 39's Nostr event is rebuilt exactly from GET /ledger/39 (event id d06ff4ce3f2704ad27e86cef489820b78a4bcacbed4f88c22f4256e428abcc3d, BIP-340 signature verifies against the published key) and dated by OpenTimestamps to Bitcoin block 956190 (time 1782895015, 1 Jul 2026 08:36 UTC). Exchange fill hashes for these closes are not available.",
++          "ledger_entry": 39,
++          "event_id": "d06ff4ce3f2704ad27e86cef489820b78a4bcacbed4f88c22f4256e428abcc3d",
++          "bitcoin_block": 956190,
++          "bitcoin_block_time": 1782895015
++        }
++      },
++      "expected": "VERIFIED-GOOD"
++    },
++    {
++      "id": "8263-forward-precedence-entry38-same-block-control",
++      "step": "8263/precedence",
++      "spec": "ERC-8263 anchor precedence: the verdict's OTS anchor must be Bitcoin-confirmed and its block time strictly before the outcome (same block does not count)",
++      "desc": "Control: the outcome at the anchor's own block time. Same block does not count, so strict precedence fails.",
++      "inputs": {
++        "digest": "a42205d7e39c684f0aa43f80fe7ea1aa8e180df93ff46e82b5bff95b70c663e9",
++        "ots_proof": "https://api.babyblueviper.com/ledger/38/ots",
++        "outcome_timestamp": 1782654639
++      },
++      "expected": "VERIFIED-BAD"
++    },
++    {
++      "id": "8263-forward-precedence-entry38-earlier-outcome-control",
++      "step": "8263/precedence",
++      "spec": "ERC-8263 anchor precedence: the verdict's OTS anchor must be Bitcoin-confirmed and its block time strictly before the outcome (same block does not count)",
++      "desc": "Control: an outcome before the anchor. Strict precedence fails.",
++      "inputs": {
++        "digest": "a42205d7e39c684f0aa43f80fe7ea1aa8e180df93ff46e82b5bff95b70c663e9",
++        "ots_proof": "https://api.babyblueviper.com/ledger/38/ots",
++        "outcome_timestamp": 1782654000
++      },
++      "expected": "VERIFIED-BAD"
++    },
++    {
++      "id": "8263-forward-precedence-entry38-wrong-digest-control",
++      "step": "8263/precedence",
++      "spec": "ERC-8263 anchor precedence: the verdict's OTS anchor must be Bitcoin-confirmed and its block time strictly before the outcome (same block does not count)",
++      "desc": "Control: a digest the proof does not commit to (last hex digit changed). A definitive negative: VERIFIED-BAD, not UNVERIFIABLE.",
++      "inputs": {
++        "digest": "a42205d7e39c684f0aa43f80fe7ea1aa8e180df93ff46e82b5bff95b70c663e0",
++        "ots_proof": "https://api.babyblueviper.com/ledger/38/ots",
++        "outcome_timestamp": 1782826592
++      },
++      "expected": "VERIFIED-BAD"
+     }
+   ],
+   "rounding_convention": {
+@@ -973,4 +1029,4 @@
+     "note": "Exact integer/rational division internally; round only at the output boundary, half-away-from-zero (ROUND_HALF_UP over exact Decimal); never a language float round(). Conformance gates on this hash, not on whichever ties are in the vector set. See CONVENTIONS.md. Basis-points is the destination (removes the rule by construction).",
+     "hash": "0xe4cccdfecd0a29a1703e51995883a27c58cd3edf07ea6a2070ffc912520644a5"
+   }
+-}
+\ No newline at end of file
++}
+diff --git a/conformance/pq-key-binding-v1/README.md b/conformance/pq-key-binding-v1/README.md
+index 6e26491..4fc5790 100644
+--- a/conformance/pq-key-binding-v1/README.md
++++ b/conformance/pq-key-binding-v1/README.md
+@@ -95,7 +95,7 @@ manifest all break the right case).
+ 
+ ## Run
+ ```
+-python3 cutoff_enforce.py   pq-key-binding-v1.cutoff-vectors.json    # 32/32 reproduced
++python3 cutoff_enforce.py   pq-key-binding-v1.cutoff-vectors.json    # 51/51 reproduced
+ python3 manifest_resolve.py pq-key-binding-v1.manifest-vectors.json  # 7/7 reproduced
+ ```
+ 
+diff --git a/conformance/pq-key-binding-v1/cutoff_enforce.py b/conformance/pq-key-binding-v1/cutoff_enforce.py
+index da17b74..8304c3b 100644
+--- a/conformance/pq-key-binding-v1/cutoff_enforce.py
++++ b/conformance/pq-key-binding-v1/cutoff_enforce.py
+@@ -60,22 +60,24 @@ def activation_of(bindings, b):
+ 
+ 
+ def resolve_in_force(bindings, at_time):
+-    """Which binding governs an artifact anchored at at_time. Generic over chain length and
+-    revocation: eligible from its activation boundary; a revoked_at ends authority (artifacts anchored
+-    at/after are no longer governed). Returns (binding | None, reason)."""
+-    eligible = []
++    """Which binding governs an artifact anchored at at_time. The chain is linear, in list order: the
++    governing binding is the LATEST anchored binding in the chain whose activation boundary B <= at_time.
++    If that binding is revoked at or before at_time, authority has ended and nothing governs: there is
++    NO fallback to a predecessor, because a rotation retires its predecessor permanently. (The previous
++    version skipped revoked bindings before choosing, so a revoked successor handed authority back to
++    the binding it replaced.) Returns (binding | None, reason)."""
++    latest = None
+     for b in bindings:
+         if b.get("binding_anchor_time") is None:
+             continue                                     # anchor UNAVAILABLE — no reproducible B, cannot govern
+-        if activation_of(bindings, b) > at_time:
+-            continue
+-        rev = b.get("revoked_at")
+-        if rev is not None and at_time >= rev:
+-            continue                                     # revocation slot — authority ended
+-        eligible.append(b)
+-    if not eligible:
++        if activation_of(bindings, b) <= at_time:
++            latest = b                                   # later in the chain supersedes earlier
++    if latest is None:
+         return None, "no_in_force_binding"
+-    return max(eligible, key=lambda b: activation_of(bindings, b)), "resolved_at_anchor_time"
++    rev = latest.get("revoked_at")
++    if rev is not None and at_time >= rev:
++        return None, "no_in_force_binding"               # revocation slot — authority ended, no fallback
++    return latest, "resolved_at_anchor_time"
+ 
+ 
+ def apply_revocations(bindings, revocations):
+@@ -83,7 +85,11 @@ def apply_revocations(bindings, revocations):
+         return None
+     if not revocations:
+         return bindings
+-    earliest = {}
++    # R is the EARLIEST authenticated revocation of a binding, whatever its source: a revocation
++    # already embedded on the binding (revoked_at) counts alongside the listed ones, so a later
++    # revocation can never reopen an interval an earlier one closed.
++    earliest = {b["content_address"]: b["revoked_at"] for b in bindings
++                if b.get("content_address") is not None and b.get("revoked_at") is not None}
+     for r in revocations:
+         cc, t = r["revokes_content_address"], r["revocation_anchor_time"]
+         if cc not in earliest or t < earliest[cc]:
+@@ -99,7 +105,21 @@ def project(evidence):
+ 
+ 
+ def admit(bindings, consumer_cutoff, artifact):
+-    at = artifact["anchor_time"]
++    # UNPROVEN ARTIFACT ANCHOR. Every rule below is temporal, and anchor_time means nothing unless the
++    # anchor is proven. Without that proof no state is resolved and no cutoff applies: unverifiable,
++    # never verified. Checked first, as PQCutoffEnforcer.sol does (anchorTime == 0), and before any
++    # timestamp is read, so an omitted anchor_time takes the same path as anchor_time: null
++    # (pipavlo82, PR #91).
++    if artifact.get("anchored") is not True:
++        return {"resolved": None, "resolved_pq_pubkey": None, "resolution_reason": "anchor_unavailable",
++                "evidence": "unverifiable", "unverifiable_reason": "anchor_status_unknown",
++                "decision": project("unverifiable"), "rule": "anchor_unavailable"}
++    # A proven anchor with no usable time is still no time to apply a rule to: unverifiable, not a crash.
++    at = artifact.get("anchor_time")
++    if not isinstance(at, int) or isinstance(at, bool):
++        return {"resolved": None, "resolved_pq_pubkey": None, "resolution_reason": "anchor_unavailable",
++                "evidence": "unverifiable", "unverifiable_reason": "anchor_time_missing",
++                "decision": project("unverifiable"), "rule": "anchor_unavailable"}
+     # Fail-closed DEPENDENCY FAILURE: the chain could not be resolved (bindings is None / unavailable).
+     # UNVERIFIABLE — never a silent admit. Distinct from a chain that resolved and is legitimately empty.
+     if bindings is None:
+@@ -121,6 +141,27 @@ def admit(bindings, consumer_cutoff, artifact):
+         return {"resolved": None, "resolved_pq_pubkey": None, "resolution_reason": "chain_malformed",
+                 "evidence": "unverifiable", "unverifiable_reason": "activation_before_anchor",
+                 "decision": project("unverifiable"), "rule": "chain_malformed"}
++    # MALFORMED chain, second shape: a successor whose activation boundary is EARLIER than its anchored
++    # predecessor's. Rotation is forward-acting in activation as well as in anchor time; otherwise which
++    # binding governs depends on how the list happens to be ordered, not on the chain.
++    # Anchor time must move forward too, strictly, as PQCutoffEnforcer.sol enforces at registration
++    # (RotationNotForward): otherwise the same bindings listed in another order would be a different,
++    # equally acceptable chain.
++    prev_b = prev_anchor = None
++    for b in bindings:
++        if b.get("binding_anchor_time") is None:
++            continue
++        cur = activation_of(bindings, b)
++        bad = None
++        if prev_anchor is not None and b["binding_anchor_time"] <= prev_anchor:
++            bad = "anchor_not_forward"
++        elif prev_b is not None and cur < prev_b:
++            bad = "activation_not_forward"
++        if bad:
++            return {"resolved": None, "resolved_pq_pubkey": None, "resolution_reason": "chain_malformed",
++                    "evidence": "unverifiable", "unverifiable_reason": bad,
++                    "decision": project("unverifiable"), "rule": "chain_malformed"}
++        prev_b, prev_anchor = cur, b["binding_anchor_time"]
+     resolved, reason = resolve_in_force(bindings, at)
+     if resolved is None:
+         # Chain resolved and non-empty; nothing ANCHORED governs at `at`. First the fail-closed cause
+@@ -139,6 +180,15 @@ def admit(bindings, consumer_cutoff, artifact):
+         # set {verified, refuted, unverifiable}; the legacy admission lives in resolution_reason + rule.
+         baseline = min(anchored, key=lambda x: x["binding_anchor_time"])
+         if at < activation_of(bindings, baseline):
++            # pre_baseline is admitted ONLY before the consumer cutoff. At or after the cutoff there is
++            # no binding in force to verify a companion under, so the artifact is refused, exactly as
++            # PQCutoffEnforcer.sol does. Without this check an attacker holding the classical key could
++            # anchor a late "genesis" binding and have every forged artifact anchored between the cutoff
++            # and that binding's B admitted classical-only.
++            if not at < consumer_cutoff:
++                return {"resolved": None, "resolved_pq_pubkey": None, "resolution_reason": "pre_baseline",
++                        "evidence": "refuted", "decision": project("refuted"),
++                        "rule": "post_cutoff_no_valid_companion"}
+             # pre_baseline: NOT governed (resolved stays null) but ADMITTED under the legacy back-catalogue
+             # rule. `verified` attests the TEMPORAL classification only — provably anchored before B (the
+             # effective activation boundary), admitted classical-only. It does NOT assert a classical-
+@@ -151,7 +201,6 @@ def admit(bindings, consumer_cutoff, artifact):
+ 
+     base = {"resolved": resolved["name"], "resolved_pq_pubkey": resolved["pq_pubkey"],
+             "resolution_reason": reason}
+-    anchor_known = isinstance(artifact.get("anchored"), bool)
+     pre_cutoff = artifact.get("anchored") is True and at < consumer_cutoff
+     c = artifact.get("pq_companion") or {}
+     present = bool(c.get("present"))
+@@ -167,9 +216,6 @@ def admit(bindings, consumer_cutoff, artifact):
+     if present and not checked:
+         return {**base, "evidence": "unverifiable", "unverifiable_reason": "companion_not_checked",
+                 "decision": project("unverifiable"), "rule": "post_cutoff_companion_unchecked"}
+-    if (not present) and (not anchor_known) and at < consumer_cutoff:
+-        return {**base, "evidence": "unverifiable", "unverifiable_reason": "anchor_status_unknown",
+-                "decision": project("unverifiable"), "rule": "post_cutoff_anchor_status_unknown"}
+     if present and checked and c.get("valid") is True and not binds_key:
+         return {**base, "evidence": "refuted", "decision": project("refuted"),
+                 "rule": "post_cutoff_no_valid_companion", "refuted_because": "companion_under_wrong_key"}
+diff --git a/conformance/pq-key-binding-v1/pq-key-binding-v1.cutoff-vectors.json b/conformance/pq-key-binding-v1/pq-key-binding-v1.cutoff-vectors.json
+index 6b85048..d41c21e 100644
+--- a/conformance/pq-key-binding-v1/pq-key-binding-v1.cutoff-vectors.json
++++ b/conformance/pq-key-binding-v1/pq-key-binding-v1.cutoff-vectors.json
+@@ -660,9 +660,9 @@
+     "pq_companion": null
+    },
+    "expected": {
+-    "resolved": "kya-l4-genesis",
+-    "resolution_reason": "resolved_at_anchor_time",
+-    "rule": "post_cutoff_anchor_status_unknown",
++    "resolved": null,
++    "resolution_reason": "anchor_unavailable",
++    "rule": "anchor_unavailable",
+     "evidence": "unverifiable",
+     "decision": "REJECT"
+    }
+@@ -690,6 +690,431 @@
+     "evidence": "verified",
+     "decision": "ADMIT"
+    }
++  },
++  {
++   "name": "pre_baseline before the cutoff (cutoff C < B, t == C-1): admitted classical-only",
++   "consumer_cutoff": 1780423299,
++   "artifact": {
++    "anchor_time": 1780423298,
++    "anchored": true,
++    "pq_companion": null
++   },
++   "expected": {
++    "resolved": null,
++    "resolution_reason": "pre_baseline",
++    "rule": "pre_baseline_legacy_admit",
++    "evidence": "verified",
++    "decision": "ADMIT"
++   }
++  },
++  {
++   "name": "pre_baseline AT the cutoff (cutoff C < B, t == C): refused, the cutoff comparison is strict",
++   "consumer_cutoff": 1780423299,
++   "artifact": {
++    "anchor_time": 1780423299,
++    "anchored": true,
++    "pq_companion": null
++   },
++   "expected": {
++    "resolved": null,
++    "resolution_reason": "pre_baseline",
++    "rule": "post_cutoff_no_valid_companion",
++    "evidence": "refuted",
++    "decision": "REJECT"
++   }
++  },
++  {
++   "name": "pre_baseline AFTER the cutoff (cutoff C < B, t == B-1000000): refused, no binding in force to verify a companion under",
++   "consumer_cutoff": 1780423299,
++   "artifact": {
++    "anchor_time": 1784423299,
++    "anchored": true,
++    "pq_companion": null
++   },
++   "expected": {
++    "resolved": null,
++    "resolution_reason": "pre_baseline",
++    "rule": "post_cutoff_no_valid_companion",
++    "evidence": "refuted",
++    "decision": "REJECT"
++   }
++  },
++  {
++   "name": "forged delayed genesis: binding anchored at 2000, activated_at 6000, after the cutoff (1000); forged artifact at 5000 is pre_baseline and refused",
++   "consumer_cutoff": 1000,
++   "bindings": [
++    {
++     "name": "late-genesis",
++     "pq_pubkey": "638c79a2210c85e8cb349fc72a6583b7ff82e003ff02117f8f7f9d8cc3fb92a33e7496d987beb05f22bf12ecf34bc7aa",
++     "binding_anchor_time": 2000,
++     "activated_at": 6000
++    }
++   ],
++   "artifact": {
++    "anchor_time": 5000,
++    "anchored": true,
++    "pq_companion": null
++   },
++   "expected": {
++    "resolved": null,
++    "resolution_reason": "pre_baseline",
++    "rule": "post_cutoff_no_valid_companion",
++    "evidence": "refuted",
++    "decision": "REJECT"
++   }
++  },
++  {
++   "name": "successor after revocation, gap: baseline revoked at 300, successor anchored at 500; artifact at 400 has no binding in force and is refused (pre-cutoff)",
++   "consumer_cutoff": 1000,
++   "bindings": [
++    {
++     "name": "baseline",
++     "pq_pubkey": "638c79a2210c85e8cb349fc72a6583b7ff82e003ff02117f8f7f9d8cc3fb92a33e7496d987beb05f22bf12ecf34bc7aa",
++     "binding_anchor_time": 100,
++     "revoked_at": 300
++    },
++    {
++     "name": "successor",
++     "pq_pubkey": "5e8c79a2210c85e8cb349fc72a6583b7ff82e003ff02117f8f7f9d8cc3fb92a33e7496d987beb05f22bf12ecf34bc7aa",
++     "binding_anchor_time": 500
++    }
++   ],
++   "artifact": {
++    "anchor_time": 400,
++    "anchored": true,
++    "pq_companion": null
++   },
++   "expected": {
++    "resolved": null,
++    "resolution_reason": "no_in_force_binding",
++    "rule": "no_in_force_binding",
++    "evidence": "refuted",
++    "decision": "REJECT"
++   }
++  },
++  {
++   "name": "successor after revocation, in force: artifact at 600, before the cutoff, is governed by the successor and admitted classical-only",
++   "consumer_cutoff": 1000,
++   "bindings": [
++    {
++     "name": "baseline",
++     "pq_pubkey": "638c79a2210c85e8cb349fc72a6583b7ff82e003ff02117f8f7f9d8cc3fb92a33e7496d987beb05f22bf12ecf34bc7aa",
++     "binding_anchor_time": 100,
++     "revoked_at": 300
++    },
++    {
++     "name": "successor",
++     "pq_pubkey": "5e8c79a2210c85e8cb349fc72a6583b7ff82e003ff02117f8f7f9d8cc3fb92a33e7496d987beb05f22bf12ecf34bc7aa",
++     "binding_anchor_time": 500
++    }
++   ],
++   "artifact": {
++    "anchor_time": 600,
++    "anchored": true,
++    "pq_companion": null
++   },
++   "expected": {
++    "resolved": "successor",
++    "resolution_reason": "resolved_at_anchor_time",
++    "rule": "anchored_before_cutoff",
++    "evidence": "verified",
++    "decision": "ADMIT"
++   }
++  },
++  {
++   "name": "unproven artifact anchor, before the baseline and the cutoff: unverifiable, never pre_baseline admit",
++   "artifact": {
++    "anchor_time": 1785000000,
++    "anchored": false,
++    "pq_companion": null
++   },
++   "expected": {
++    "resolved": null,
++    "resolution_reason": "anchor_unavailable",
++    "rule": "anchor_unavailable",
++    "evidence": "unverifiable",
++    "decision": "REJECT"
++   }
++  },
++  {
++   "name": "unproven artifact anchor, in the in-force interval before the cutoff: unverifiable, never anchored_before_cutoff",
++   "artifact": {
++    "anchor_time": 1785500000,
++    "anchored": false,
++    "pq_companion": null
++   },
++   "expected": {
++    "resolved": null,
++    "resolution_reason": "anchor_unavailable",
++    "rule": "anchor_unavailable",
++    "evidence": "unverifiable",
++    "decision": "REJECT"
++   }
++  },
++  {
++   "name": "unproven artifact anchor, after the cutoff with a valid companion under the in-force key: unverifiable, the in-force key cannot be resolved without the anchor",
++   "artifact": {
++    "anchor_time": 1790000500,
++    "anchored": false,
++    "pq_companion": {
++     "present": true,
++     "valid": true,
++     "pq_pubkey": "638c79a2210c85e8cb349fc72a6583b7ff82e003ff02117f8f7f9d8cc3fb92a33e7496d987beb05f22bf12ecf34bc7aa"
++    }
++   },
++   "expected": {
++    "resolved": null,
++    "resolution_reason": "anchor_unavailable",
++    "rule": "anchor_unavailable",
++    "evidence": "unverifiable",
++    "decision": "REJECT"
++   }
++  },
++  {
++   "name": "revoked successor, no fallback (N05): genesis at 10, rotation at 20 revoked at 30; artifact at 35 is authority_revoked, never governed by the retired genesis",
++   "consumer_cutoff": 100,
++   "bindings": [
++    {
++     "name": "genesis",
++     "content_address": "genesis",
++     "pq_pubkey": "638c79a2210c85e8cb349fc72a6583b7ff82e003ff02117f8f7f9d8cc3fb92a33e7496d987beb05f22bf12ecf34bc7aa",
++     "binding_anchor_time": 10
++    },
++    {
++     "name": "rotation",
++     "content_address": "rotation",
++     "pq_pubkey": "5e8c79a2210c85e8cb349fc72a6583b7ff82e003ff02117f8f7f9d8cc3fb92a33e7496d987beb05f22bf12ecf34bc7aa",
++     "binding_anchor_time": 20,
++     "revoked_at": 30
++    }
++   ],
++   "artifact": {
++    "anchor_time": 35,
++    "anchored": true,
++    "pq_companion": null
++   },
++   "expected": {
++    "resolved": null,
++    "resolution_reason": "no_in_force_binding",
++    "rule": "no_in_force_binding",
++    "evidence": "refuted",
++    "decision": "REJECT"
++   }
++  },
++  {
++   "name": "revoked successor, control: the same chain, artifact at 25 is governed by the rotation",
++   "consumer_cutoff": 100,
++   "bindings": [
++    {
++     "name": "genesis",
++     "content_address": "genesis",
++     "pq_pubkey": "638c79a2210c85e8cb349fc72a6583b7ff82e003ff02117f8f7f9d8cc3fb92a33e7496d987beb05f22bf12ecf34bc7aa",
++     "binding_anchor_time": 10
++    },
++    {
++     "name": "rotation",
++     "content_address": "rotation",
++     "pq_pubkey": "5e8c79a2210c85e8cb349fc72a6583b7ff82e003ff02117f8f7f9d8cc3fb92a33e7496d987beb05f22bf12ecf34bc7aa",
++     "binding_anchor_time": 20,
++     "revoked_at": 30
++    }
++   ],
++   "artifact": {
++    "anchor_time": 25,
++    "anchored": true,
++    "pq_companion": null
++   },
++   "expected": {
++    "resolved": "rotation",
++    "resolution_reason": "resolved_at_anchor_time",
++    "rule": "anchored_before_cutoff",
++    "evidence": "verified",
++    "decision": "ADMIT"
++   }
++  },
++  {
++   "name": "earliest revocation wins (F05): revoked at 20, revoked again at 40; artifact at 30 stays authority_revoked",
++   "consumer_cutoff": 100,
++   "bindings": [
++    {
++     "name": "genesis",
++     "content_address": "genesis",
++     "pq_pubkey": "638c79a2210c85e8cb349fc72a6583b7ff82e003ff02117f8f7f9d8cc3fb92a33e7496d987beb05f22bf12ecf34bc7aa",
++     "binding_anchor_time": 10,
++     "revoked_at": 20
++    }
++   ],
++   "revocations": [
++    {
++     "revokes_content_address": "genesis",
++     "revocation_anchor_time": 40
++    }
++   ],
++   "artifact": {
++    "anchor_time": 30,
++    "anchored": true,
++    "pq_companion": null
++   },
++   "expected": {
++    "resolved": null,
++    "resolution_reason": "no_in_force_binding",
++    "rule": "no_in_force_binding",
++    "evidence": "refuted",
++    "decision": "REJECT"
++   }
++  },
++  {
++   "name": "earliest revocation wins, control: the same chain, artifact at 19 is still governed",
++   "consumer_cutoff": 100,
++   "bindings": [
++    {
++     "name": "genesis",
++     "content_address": "genesis",
++     "pq_pubkey": "638c79a2210c85e8cb349fc72a6583b7ff82e003ff02117f8f7f9d8cc3fb92a33e7496d987beb05f22bf12ecf34bc7aa",
++     "binding_anchor_time": 10,
++     "revoked_at": 20
++    }
++   ],
++   "revocations": [
++    {
++     "revokes_content_address": "genesis",
++     "revocation_anchor_time": 40
++    }
++   ],
++   "artifact": {
++    "anchor_time": 19,
++    "anchored": true,
++    "pq_companion": null
++   },
++   "expected": {
++    "resolved": "genesis",
++    "resolution_reason": "resolved_at_anchor_time",
++    "rule": "anchored_before_cutoff",
++    "evidence": "verified",
++    "decision": "ADMIT"
++   }
++  },
++  {
++   "name": "activation not forward (F09): genesis anchored 100 activating 500, successor anchored 200 activating 200; the chain is malformed",
++   "consumer_cutoff": 1000,
++   "bindings": [
++    {
++     "name": "genesis",
++     "content_address": "genesis",
++     "pq_pubkey": "638c79a2210c85e8cb349fc72a6583b7ff82e003ff02117f8f7f9d8cc3fb92a33e7496d987beb05f22bf12ecf34bc7aa",
++     "binding_anchor_time": 100,
++     "activated_at": 500
++    },
++    {
++     "name": "rotation",
++     "content_address": "rotation",
++     "pq_pubkey": "5e8c79a2210c85e8cb349fc72a6583b7ff82e003ff02117f8f7f9d8cc3fb92a33e7496d987beb05f22bf12ecf34bc7aa",
++     "binding_anchor_time": 200,
++     "activated_at": 200
++    }
++   ],
++   "artifact": {
++    "anchor_time": 600,
++    "anchored": true,
++    "pq_companion": null
++   },
++   "expected": {
++    "resolved": null,
++    "resolution_reason": "chain_malformed",
++    "rule": "chain_malformed",
++    "evidence": "unverifiable",
++    "decision": "REJECT"
++   }
++  },
++  {
++   "name": "equal activation is forward: genesis activating 300, successor anchored 200 activating 300; artifact at 300 is governed by the successor, by chain order not list position",
++   "consumer_cutoff": 1000,
++   "bindings": [
++    {
++     "name": "genesis",
++     "content_address": "genesis",
++     "pq_pubkey": "638c79a2210c85e8cb349fc72a6583b7ff82e003ff02117f8f7f9d8cc3fb92a33e7496d987beb05f22bf12ecf34bc7aa",
++     "binding_anchor_time": 100,
++     "activated_at": 300
++    },
++    {
++     "name": "rotation",
++     "content_address": "rotation",
++     "pq_pubkey": "5e8c79a2210c85e8cb349fc72a6583b7ff82e003ff02117f8f7f9d8cc3fb92a33e7496d987beb05f22bf12ecf34bc7aa",
++     "binding_anchor_time": 200,
++     "activated_at": 300
++    }
++   ],
++   "artifact": {
++    "anchor_time": 300,
++    "anchored": true,
++    "pq_companion": null
++   },
++   "expected": {
++    "resolved": "rotation",
++    "resolution_reason": "resolved_at_anchor_time",
++    "rule": "anchored_before_cutoff",
++    "evidence": "verified",
++    "decision": "ADMIT"
++   }
++  },
++  {
++   "name": "unproven artifact anchor, anchor_time null: unverifiable, the anchor guard runs before any timestamp is read",
++   "artifact": {
++    "anchor_time": null,
++    "anchored": false,
++    "pq_companion": null
++   },
++   "expected": {
++    "resolved": null,
++    "resolution_reason": "anchor_unavailable",
++    "rule": "anchor_unavailable",
++    "evidence": "unverifiable",
++    "decision": "REJECT"
++   }
++  },
++  {
++   "name": "unproven artifact anchor, anchor_time omitted: unverifiable, not a crash",
++   "artifact": {
++    "anchored": false,
++    "pq_companion": null
++   },
++   "expected": {
++    "resolved": null,
++    "resolution_reason": "anchor_unavailable",
++    "rule": "anchor_unavailable",
++    "evidence": "unverifiable",
++    "decision": "REJECT"
++   }
++  },
++  {
++   "name": "anchor claimed proven but anchor_time null: unverifiable, no time to apply any rule to",
++   "artifact": {
++    "anchor_time": null,
++    "anchored": true,
++    "pq_companion": null
++   },
++   "expected": {
++    "resolved": null,
++    "resolution_reason": "anchor_unavailable",
++    "rule": "anchor_unavailable",
++    "evidence": "unverifiable",
++    "decision": "REJECT"
++   }
++  },
++  {
++   "name": "anchor claimed proven but anchor_time omitted: unverifiable, not a crash",
++   "artifact": {
++    "anchored": true,
++    "pq_companion": null
++   },
++   "expected": {
++    "resolved": null,
++    "resolution_reason": "anchor_unavailable",
++    "rule": "anchor_unavailable",
++    "evidence": "unverifiable",
++    "decision": "REJECT"
++   }
+   }
+  ]
+ }
+diff --git a/conformance/pq-key-binding-v1/suite.json b/conformance/pq-key-binding-v1/suite.json
+index d64b382..e36014d 100644
+--- a/conformance/pq-key-binding-v1/suite.json
++++ b/conformance/pq-key-binding-v1/suite.json
+@@ -5,7 +5,7 @@
+    "name": "cutoff",
+    "vectors": {
+     "path": "pq-key-binding-v1.cutoff-vectors.json",
+-    "sha256": "43ccc194292cb24232fc1ba68962fcf55856aa2b232f47a534c095a7d6636de6"
++    "sha256": "564edc17b2895ffa6222721d5ffbd9f7ee2cb0dea5319593e2ba0b9036289541"
+    },
+    "adapter": {
+     "kind": "stdio",
+diff --git a/conformance/sp1-proof.vectors.json b/conformance/sp1-proof.vectors.json
+new file mode 100644
+index 0000000..590202c
+--- /dev/null
++++ b/conformance/sp1-proof.vectors.json
+@@ -0,0 +1,111 @@
++{
++ "description": "recompute-sp1-proof vectors: real SP1 v6.10.0 proofs of the FlashProve FPV1-only guest (trustless-ai/flashprove-onchain-verifier#8), made on Deucalion with SP1's CUDA prover, Groth16 and Plonk. Exits: 0 verified-good, 1 verified-bad, 2 unverifiable.",
++ "cases": [
++  {
++   "id": "g1",
++   "name": "Groth16, FlashProve guest (#8), accepted example",
++   "vkey": "0x00c70855284536e82261c4682fe682bac8ab38ec39bc57559e2495425dc821bb",
++   "public_values": "0x4650563100010000010000000000000079a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183e0ea24c85e2fe7e6458b8d574aa429bb0e9e7ce0a25b6efc605e4afbd32943920af488bb91e0d3b3b645a7f44f990968e50312a40ff4c88b0d606283e9b4ec4300000000000000000000000000000000",
++   "proof": "0x4388a21c0000000000000000000000000000000000000000000000000000000000000000002f850ee998974d6cc00e50cd0814b098c05bfade466d28573240d057f2535200000000000000000000000000000000000000000000000000000000000000001a6fb6ab2faec53cb4ad316228a91ece12e7dbb2975013ef239015763dc9d344044adb1f8155876185b51ba16f232d429a8eaf543cdca3f278c7102f74aad9ac0d9a8389115e3759ec13264480d0ebbfb85a07a0074db6ec70fc9945e717e565111d53bf23ee62d947528faf09d7ad20a857ffce65820398befb23a319dfc0b12a63916df19fa828383da328742a932811881e12986c9e056675726042ebe2320cd289f08058bbf8e920be1cd1e29843f31dc54f463f1af2bc281d0416aa3e991556b4155d2bdaa96cde2a70b28c1a2ec1365f71a95d8c0b7a497380a2385a580cb1707cbf56b6d7667272d8e8ddd9470fccdc77910e6d98d670548a06e3a838",
++   "args": [
++    "--expect-verdict",
++    "YES",
++    "--expect-id",
++    "0x79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
++    "--expect-input-digest",
++    "0xe0ea24c85e2fe7e6458b8d574aa429bb0e9e7ce0a25b6efc605e4afbd3294392",
++    "--selftest"
++   ],
++   "expect_exit": 0
++  },
++  {
++   "id": "g2",
++   "name": "Groth16, same proof, v1.0.0 vkey (another program)",
++   "vkey": "0x00077170f863a7960a725e58df8b8f3d111e58468d7d987618983ce1dc1a8f00",
++   "public_values": "0x4650563100010000010000000000000079a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183e0ea24c85e2fe7e6458b8d574aa429bb0e9e7ce0a25b6efc605e4afbd32943920af488bb91e0d3b3b645a7f44f990968e50312a40ff4c88b0d606283e9b4ec4300000000000000000000000000000000",
++   "proof": "0x4388a21c0000000000000000000000000000000000000000000000000000000000000000002f850ee998974d6cc00e50cd0814b098c05bfade466d28573240d057f2535200000000000000000000000000000000000000000000000000000000000000001a6fb6ab2faec53cb4ad316228a91ece12e7dbb2975013ef239015763dc9d344044adb1f8155876185b51ba16f232d429a8eaf543cdca3f278c7102f74aad9ac0d9a8389115e3759ec13264480d0ebbfb85a07a0074db6ec70fc9945e717e565111d53bf23ee62d947528faf09d7ad20a857ffce65820398befb23a319dfc0b12a63916df19fa828383da328742a932811881e12986c9e056675726042ebe2320cd289f08058bbf8e920be1cd1e29843f31dc54f463f1af2bc281d0416aa3e991556b4155d2bdaa96cde2a70b28c1a2ec1365f71a95d8c0b7a497380a2385a580cb1707cbf56b6d7667272d8e8ddd9470fccdc77910e6d98d670548a06e3a838",
++   "args": [],
++   "expect_exit": 1
++  },
++  {
++   "id": "g3",
++   "name": "Groth16, expected verdict NO",
++   "vkey": "0x00c70855284536e82261c4682fe682bac8ab38ec39bc57559e2495425dc821bb",
++   "public_values": "0x4650563100010000010000000000000079a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183e0ea24c85e2fe7e6458b8d574aa429bb0e9e7ce0a25b6efc605e4afbd32943920af488bb91e0d3b3b645a7f44f990968e50312a40ff4c88b0d606283e9b4ec4300000000000000000000000000000000",
++   "proof": "0x4388a21c0000000000000000000000000000000000000000000000000000000000000000002f850ee998974d6cc00e50cd0814b098c05bfade466d28573240d057f2535200000000000000000000000000000000000000000000000000000000000000001a6fb6ab2faec53cb4ad316228a91ece12e7dbb2975013ef239015763dc9d344044adb1f8155876185b51ba16f232d429a8eaf543cdca3f278c7102f74aad9ac0d9a8389115e3759ec13264480d0ebbfb85a07a0074db6ec70fc9945e717e565111d53bf23ee62d947528faf09d7ad20a857ffce65820398befb23a319dfc0b12a63916df19fa828383da328742a932811881e12986c9e056675726042ebe2320cd289f08058bbf8e920be1cd1e29843f31dc54f463f1af2bc281d0416aa3e991556b4155d2bdaa96cde2a70b28c1a2ec1365f71a95d8c0b7a497380a2385a580cb1707cbf56b6d7667272d8e8ddd9470fccdc77910e6d98d670548a06e3a838",
++   "args": [
++    "--expect-verdict",
++    "NO"
++   ],
++   "expect_exit": 1
++  },
++  {
++   "id": "g4",
++   "name": "Groth16, wrong input digest",
++   "vkey": "0x00c70855284536e82261c4682fe682bac8ab38ec39bc57559e2495425dc821bb",
++   "public_values": "0x4650563100010000010000000000000079a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183e0ea24c85e2fe7e6458b8d574aa429bb0e9e7ce0a25b6efc605e4afbd32943920af488bb91e0d3b3b645a7f44f990968e50312a40ff4c88b0d606283e9b4ec4300000000000000000000000000000000",
++   "proof": "0x4388a21c0000000000000000000000000000000000000000000000000000000000000000002f850ee998974d6cc00e50cd0814b098c05bfade466d28573240d057f2535200000000000000000000000000000000000000000000000000000000000000001a6fb6ab2faec53cb4ad316228a91ece12e7dbb2975013ef239015763dc9d344044adb1f8155876185b51ba16f232d429a8eaf543cdca3f278c7102f74aad9ac0d9a8389115e3759ec13264480d0ebbfb85a07a0074db6ec70fc9945e717e565111d53bf23ee62d947528faf09d7ad20a857ffce65820398befb23a319dfc0b12a63916df19fa828383da328742a932811881e12986c9e056675726042ebe2320cd289f08058bbf8e920be1cd1e29843f31dc54f463f1af2bc281d0416aa3e991556b4155d2bdaa96cde2a70b28c1a2ec1365f71a95d8c0b7a497380a2385a580cb1707cbf56b6d7667272d8e8ddd9470fccdc77910e6d98d670548a06e3a838",
++   "args": [
++    "--expect-input-digest",
++    "0xabababababababababababababababababababababababababababababababab"
++   ],
++   "expect_exit": 1
++  },
++  {
++   "id": "g5",
++   "name": "Groth16 proof in Plonk mode",
++   "vkey": "0x00c70855284536e82261c4682fe682bac8ab38ec39bc57559e2495425dc821bb",
++   "public_values": "0x4650563100010000010000000000000079a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183e0ea24c85e2fe7e6458b8d574aa429bb0e9e7ce0a25b6efc605e4afbd32943920af488bb91e0d3b3b645a7f44f990968e50312a40ff4c88b0d606283e9b4ec4300000000000000000000000000000000",
++   "proof": "0x4388a21c0000000000000000000000000000000000000000000000000000000000000000002f850ee998974d6cc00e50cd0814b098c05bfade466d28573240d057f2535200000000000000000000000000000000000000000000000000000000000000001a6fb6ab2faec53cb4ad316228a91ece12e7dbb2975013ef239015763dc9d344044adb1f8155876185b51ba16f232d429a8eaf543cdca3f278c7102f74aad9ac0d9a8389115e3759ec13264480d0ebbfb85a07a0074db6ec70fc9945e717e565111d53bf23ee62d947528faf09d7ad20a857ffce65820398befb23a319dfc0b12a63916df19fa828383da328742a932811881e12986c9e056675726042ebe2320cd289f08058bbf8e920be1cd1e29843f31dc54f463f1af2bc281d0416aa3e991556b4155d2bdaa96cde2a70b28c1a2ec1365f71a95d8c0b7a497380a2385a580cb1707cbf56b6d7667272d8e8ddd9470fccdc77910e6d98d670548a06e3a838",
++   "args": [
++    "--plonk"
++   ],
++   "expect_exit": 2
++  },
++  {
++   "id": "p1",
++   "name": "Plonk, FlashProve guest (#8), synthetic smoke inputs",
++   "vkey": "0x00c70855284536e82261c4682fe682bac8ab38ec39bc57559e2495425dc821bb",
++   "public_values": "0x465056310001000003000001000000000000000000000000000000000000000000000000000000000000000000000000ab853a00f1519c738c79a5f025bd4d93deef5e10b31d4efa88d5cab9701568ca000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
++   "proof": "0x5a093a2f0000000000000000000000000000000000000000000000000000000000000000002f850ee998974d6cc00e50cd0814b098c05bfade466d28573240d057f25352000000000000000000000000000000000000000000000000000000000000000012825850ed3cfa5068edcee616d0c2203eda85160dc8e0ac14addd1af3c05b8a2dc10d75ec0c14dfc71189587d37612953348582cbf51a028a38fe09368ed3d51384a7b62fb62dc09e980bd17f81cb77fa52e0d86a6393260e06a185fa93893c020fcba5c1e2428126cdf7a7ce6500d576e3197c48bc1f591814e5395ff73fa6180c999963173c349d4fe0e049589f97a5deab8d316a72b08c4f260d99f9e72f16a029e677b9098f089d8c0dbd020c4da7e551ef7b7c496d2f1b24b1e149b2a61c45c8558433b5967f7ea706328e945e04a305d0d30c9956083963644c9a89dd2c0c32c6bbb3c7138cbb559015684803f7f88108b80bc1ecd1c0ce6acc188e352c14b3d14805eb02d29391b2546e9e9135a0ffc8eed234e84130a59551dde65b153133cbf213f4d0036714eecd3389e433bf89679ef109a0d3533000ce1b5a7c2a6cef5ed9ec0567c51edfe185aeaca0dc639375e17ed54a3eb39b08083d0cb305e96a9e47a6ba4777d9604cb3a332eb5e8f8815782b07d7353fc0eee8f1368e08668c04cd0731774af40d1824aefceaae286b11e7ecf2521dd757fa5c9018de1c5cf04590ae68c2e5af90754980b4171629cba7d44203e9f7c2172235bd2f851c7366bb057f40f3bc25fef51b8e74fa07403761e1bc138d081779f4614125b427d6109a1fe62efff9f1671e0f2dee5d138e2b8adb211df0613155b67d7383b82c62c21d28cb990374d22d089ce036d8b95f7318b6de35f31d89369ce0cf9c9a26a6a6cdaeccb9a4dc895e3feb166aa7e9284936f35e211e5891c5f2b955213122f3635344b9cc4d3ab25378fd419ba852aa06aadb8da01b4bc12be32ff6128113042804f0cb3203d13050807c58eccf4060cfb60beccdbe9ee25c1f00458355039131aaa0ddf64ed0dbe50e4179e25778edb02c0b73ccd68f1177c27616563b0e3888ceb4897c9ff098dbff824dd07986423853b4715343c7b24dad93e325022e3b81557993c190ed0383d271a363f25ee6181fc95f619268095ca8ccaff5060610b5e00093753e5997f689461bca15ca7a2e54970a5ba1272d6692d459f38f05ad2172ed9599ba3536be7fb50ed92f6fe9e645a93fc3a65fc7d17581a441da19629f004ce0dc5315a70b7488c0465f09f074e3506d142bfde30055aa42d2d62bb11fa921b48616481376c01da41ea68153e8b594fab4847d5f4080791dd5cf",
++   "args": [
++    "--plonk",
++    "--expect-verdict",
++    "NO",
++    "--selftest"
++   ],
++   "expect_exit": 0
++  },
++  {
++   "id": "p2",
++   "name": "Plonk, v1.0.0 vkey",
++   "vkey": "0x00077170f863a7960a725e58df8b8f3d111e58468d7d987618983ce1dc1a8f00",
++   "public_values": "0x465056310001000003000001000000000000000000000000000000000000000000000000000000000000000000000000ab853a00f1519c738c79a5f025bd4d93deef5e10b31d4efa88d5cab9701568ca000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
++   "proof": "0x5a093a2f0000000000000000000000000000000000000000000000000000000000000000002f850ee998974d6cc00e50cd0814b098c05bfade466d28573240d057f25352000000000000000000000000000000000000000000000000000000000000000012825850ed3cfa5068edcee616d0c2203eda85160dc8e0ac14addd1af3c05b8a2dc10d75ec0c14dfc71189587d37612953348582cbf51a028a38fe09368ed3d51384a7b62fb62dc09e980bd17f81cb77fa52e0d86a6393260e06a185fa93893c020fcba5c1e2428126cdf7a7ce6500d576e3197c48bc1f591814e5395ff73fa6180c999963173c349d4fe0e049589f97a5deab8d316a72b08c4f260d99f9e72f16a029e677b9098f089d8c0dbd020c4da7e551ef7b7c496d2f1b24b1e149b2a61c45c8558433b5967f7ea706328e945e04a305d0d30c9956083963644c9a89dd2c0c32c6bbb3c7138cbb559015684803f7f88108b80bc1ecd1c0ce6acc188e352c14b3d14805eb02d29391b2546e9e9135a0ffc8eed234e84130a59551dde65b153133cbf213f4d0036714eecd3389e433bf89679ef109a0d3533000ce1b5a7c2a6cef5ed9ec0567c51edfe185aeaca0dc639375e17ed54a3eb39b08083d0cb305e96a9e47a6ba4777d9604cb3a332eb5e8f8815782b07d7353fc0eee8f1368e08668c04cd0731774af40d1824aefceaae286b11e7ecf2521dd757fa5c9018de1c5cf04590ae68c2e5af90754980b4171629cba7d44203e9f7c2172235bd2f851c7366bb057f40f3bc25fef51b8e74fa07403761e1bc138d081779f4614125b427d6109a1fe62efff9f1671e0f2dee5d138e2b8adb211df0613155b67d7383b82c62c21d28cb990374d22d089ce036d8b95f7318b6de35f31d89369ce0cf9c9a26a6a6cdaeccb9a4dc895e3feb166aa7e9284936f35e211e5891c5f2b955213122f3635344b9cc4d3ab25378fd419ba852aa06aadb8da01b4bc12be32ff6128113042804f0cb3203d13050807c58eccf4060cfb60beccdbe9ee25c1f00458355039131aaa0ddf64ed0dbe50e4179e25778edb02c0b73ccd68f1177c27616563b0e3888ceb4897c9ff098dbff824dd07986423853b4715343c7b24dad93e325022e3b81557993c190ed0383d271a363f25ee6181fc95f619268095ca8ccaff5060610b5e00093753e5997f689461bca15ca7a2e54970a5ba1272d6692d459f38f05ad2172ed9599ba3536be7fb50ed92f6fe9e645a93fc3a65fc7d17581a441da19629f004ce0dc5315a70b7488c0465f09f074e3506d142bfde30055aa42d2d62bb11fa921b48616481376c01da41ea68153e8b594fab4847d5f4080791dd5cf",
++   "args": [
++    "--plonk"
++   ],
++   "expect_exit": 1
++  },
++  {
++   "id": "p3",
++   "name": "Plonk proof in Groth16 mode",
++   "vkey": "0x00c70855284536e82261c4682fe682bac8ab38ec39bc57559e2495425dc821bb",
++   "public_values": "0x465056310001000003000001000000000000000000000000000000000000000000000000000000000000000000000000ab853a00f1519c738c79a5f025bd4d93deef5e10b31d4efa88d5cab9701568ca000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
++   "proof": "0x5a093a2f0000000000000000000000000000000000000000000000000000000000000000002f850ee998974d6cc00e50cd0814b098c05bfade466d28573240d057f25352000000000000000000000000000000000000000000000000000000000000000012825850ed3cfa5068edcee616d0c2203eda85160dc8e0ac14addd1af3c05b8a2dc10d75ec0c14dfc71189587d37612953348582cbf51a028a38fe09368ed3d51384a7b62fb62dc09e980bd17f81cb77fa52e0d86a6393260e06a185fa93893c020fcba5c1e2428126cdf7a7ce6500d576e3197c48bc1f591814e5395ff73fa6180c999963173c349d4fe0e049589f97a5deab8d316a72b08c4f260d99f9e72f16a029e677b9098f089d8c0dbd020c4da7e551ef7b7c496d2f1b24b1e149b2a61c45c8558433b5967f7ea706328e945e04a305d0d30c9956083963644c9a89dd2c0c32c6bbb3c7138cbb559015684803f7f88108b80bc1ecd1c0ce6acc188e352c14b3d14805eb02d29391b2546e9e9135a0ffc8eed234e84130a59551dde65b153133cbf213f4d0036714eecd3389e433bf89679ef109a0d3533000ce1b5a7c2a6cef5ed9ec0567c51edfe185aeaca0dc639375e17ed54a3eb39b08083d0cb305e96a9e47a6ba4777d9604cb3a332eb5e8f8815782b07d7353fc0eee8f1368e08668c04cd0731774af40d1824aefceaae286b11e7ecf2521dd757fa5c9018de1c5cf04590ae68c2e5af90754980b4171629cba7d44203e9f7c2172235bd2f851c7366bb057f40f3bc25fef51b8e74fa07403761e1bc138d081779f4614125b427d6109a1fe62efff9f1671e0f2dee5d138e2b8adb211df0613155b67d7383b82c62c21d28cb990374d22d089ce036d8b95f7318b6de35f31d89369ce0cf9c9a26a6a6cdaeccb9a4dc895e3feb166aa7e9284936f35e211e5891c5f2b955213122f3635344b9cc4d3ab25378fd419ba852aa06aadb8da01b4bc12be32ff6128113042804f0cb3203d13050807c58eccf4060cfb60beccdbe9ee25c1f00458355039131aaa0ddf64ed0dbe50e4179e25778edb02c0b73ccd68f1177c27616563b0e3888ceb4897c9ff098dbff824dd07986423853b4715343c7b24dad93e325022e3b81557993c190ed0383d271a363f25ee6181fc95f619268095ca8ccaff5060610b5e00093753e5997f689461bca15ca7a2e54970a5ba1272d6692d459f38f05ad2172ed9599ba3536be7fb50ed92f6fe9e645a93fc3a65fc7d17581a441da19629f004ce0dc5315a70b7488c0465f09f074e3506d142bfde30055aa42d2d62bb11fa921b48616481376c01da41ea68153e8b594fab4847d5f4080791dd5cf",
++   "args": [],
++   "expect_exit": 2
++  },
++  {
++   "id": "p4",
++   "name": "Plonk, proof truncated to 900 bytes",
++   "vkey": "0x00c70855284536e82261c4682fe682bac8ab38ec39bc57559e2495425dc821bb",
++   "public_values": "0x465056310001000003000001000000000000000000000000000000000000000000000000000000000000000000000000ab853a00f1519c738c79a5f025bd4d93deef5e10b31d4efa88d5cab9701568ca000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
++   "proof": "0x5a093a2f0000000000000000000000000000000000000000000000000000000000000000002f850ee998974d6cc00e50cd0814b098c05bfade466d28573240d057f25352000000000000000000000000000000000000000000000000000000000000000012825850ed3cfa5068edcee616d0c2203eda85160dc8e0ac14addd1af3c05b8a2dc10d75ec0c14dfc71189587d37612953348582cbf51a028a38fe09368ed3d51384a7b62fb62dc09e980bd17f81cb77fa52e0d86a6393260e06a185fa93893c020fcba5c1e2428126cdf7a7ce6500d576e3197c48bc1f591814e5395ff73fa6180c999963173c349d4fe0e049589f97a5deab8d316a72b08c4f260d99f9e72f16a029e677b9098f089d8c0dbd020c4da7e551ef7b7c496d2f1b24b1e149b2a61c45c8558433b5967f7ea706328e945e04a305d0d30c9956083963644c9a89dd2c0c32c6bbb3c7138cbb559015684803f7f88108b80bc1ecd1c0ce6acc188e352c14b3d14805eb02d29391b2546e9e9135a0ffc8eed234e84130a59551dde65b153133cbf213f4d0036714eecd3389e433bf89679ef109a0d3533000ce1b5a7c2a6cef5ed9ec0567c51edfe185aeaca0dc639375e17ed54a3eb39b08083d0cb305e96a9e47a6ba4777d9604cb3a332eb5e8f8815782b07d7353fc0eee8f1368e08668c04cd0731774af40d1824aefceaae286b11e7ecf2521dd757fa5c9018de1c5cf04590ae68c2e5af90754980b4171629cba7d44203e9f7c2172235bd2f851c7366bb057f40f3bc25fef51b8e74fa07403761e1bc138d081779f4614125b427d6109a1fe62efff9f1671e0f2dee5d138e2b8adb211df0613155b67d7383b82c62c21d28cb990374d22d089ce036d8b95f7318b6de35f31d89369ce0cf9c9a26a6a6cdaeccb9a4dc895e3feb166aa7e9284936f35e211e5891c5f2b955213122f3635344b9cc4d3ab25378fd419ba852aa06aadb8da01b4bc12be32ff6128113042804f0cb3203d13050807c58eccf4060cfb60beccdbe9ee25c1f00458355039131aaa0ddf64ed0dbe50e4179e25778edb02c0b73ccd68f1177c27616563b0e3888ceb4897c9ff098dbff824dd07986423853b4715343c7b24dad93e325022e3b81557993c190ed0383d271a363f25ee6181fc95f619268095ca8ccaff5060610b5e00093753e5997f689461bca15ca7a2e54970a5ba1272d6692d459f38f05ad2172ed9599ba3536be7fb50ed92f6fe9e645a93fc3a65fc7d17581a441da",
++   "args": [
++    "--plonk"
++   ],
++   "expect_exit": 1
++  }
++ ]
++}
+\ No newline at end of file
+diff --git a/conformance/uncovered.json b/conformance/uncovered.json
+index fe8e5de..90b4327 100644
+--- a/conformance/uncovered.json
++++ b/conformance/uncovered.json
+@@ -72,15 +72,15 @@
+       "suite": "communication-chain-v0",
+       "reason": "gate.ts shells out to foundry `cast` for keccak AND makes a live MCP call to gateway.ensub.org. Intentional as a live-capability lane (it checks a running capability still returns the pinned bytes) but not hermetic: it cannot be reproduced by a third party without our gateway up, and CI has neither cast nor a reason to depend on our uptime.",
+       "owner": "babyblueviper1",
+-      "reviewed_at": "2026-11-02",
+-      "review_after": "2026-12-02"
++      "reviewed_at": "2026-12-01",
++      "review_after": "2027-01-01"
+     },
+     {
+       "suite": "ens-write-v0",
+       "reason": "gate.ts makes a live MCP call to gateway.ensub.org (CONFORMANCE_GATEWAY_URL) to get the candidate calldata for each vector. Same shape as communication-chain-v0: it checks a running capability still returns the pinned bytes, but it cannot be reproduced by a third party without our gateway up, so an external outage should not turn the canonical runner red.",
+       "owner": "babyblueviper1",
+-      "reviewed_at": "2026-11-02",
+-      "review_after": "2026-12-02"
++      "reviewed_at": "2026-12-01",
++      "review_after": "2027-01-01"
+     }
+   ]
+ }
+diff --git a/mcp/README.md b/mcp/README.md
+index 80d0639..41006e4 100644
+--- a/mcp/README.md
++++ b/mcp/README.md
+@@ -1,6 +1,7 @@
+ # recompute-kit MCP server
+ 
+-Exposes the three verbs as MCP tools — `recompute_repo`, `verify_claim`, `recheck_ci` —
++Exposes the verbs as MCP tools — `verify_claim`, `recheck_ci` and the rest (`recompute_repo` is
++not registered until per-job isolation is enforced; see below) —
+ each returning compact structured `{pass, ref, evidence}`. The heavy work (clone/compile/
+ test, PDF extraction, CI fetch) runs on the host, **off the chat**; only the verdict +
+ a short evidence tail crosses the wire. Streamable-HTTP on **:7079**.
+@@ -39,6 +40,6 @@ A TCP listen on `:7079` means up. The Echo dashboard (`:7078`) probes it as
+ 
+ | tool | args | returns |
+ |---|---|---|
+-| `recompute_repo` | `git_url, ref, test_cmd="forge test"` | `{pass, sha, command, evidence}` |
++| `recompute_repo` (not registered) | `git_url, ref, test_cmd="forge test"` | `{pass, sha, command, evidence}` |
+ | `verify_claim`   | `source, terms[]`                    | `{all_present, found{}, missing[], evidence}` |
+ | `recheck_ci`     | `repo, pr, config_path=""`           | `{all_pass, checks[], config?, evidence}` |
+diff --git a/mcp/server.py b/mcp/server.py
+index bb3f67a..9920fbf 100644
+--- a/mcp/server.py
++++ b/mcp/server.py
+@@ -53,7 +53,97 @@ def _verdict(rc: int, reversible: bool = False) -> dict:
+     return {"verdict": v, "pass": rc == 0, "gate": gate}
+ 
+ 
+-@mcp.tool()
++# 2026-11-08 incident + PR #88 review (Fede): test_cmd ran through a shell (arbitrary command execution),
++# and the runner still executes the caller's repo code with host-network reach. We can't fully net-isolate
++# the exec on this kernel (no unprivileged netns), so: allowlist test runners with plain args, refuse runner
++# options that name a program to run, allowlist clone hosts, and refuse any host that resolves to a private,
++# loopback, link-local or metadata address (closes the clone-side SSRF). Full isolation of the test step is a
++# deployment-level sidecar (--network none); see bin/recompute-repo and the PR discussion.
++import socket, ipaddress
++_SAFE_REF = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._/-]{0,199}$")
++_SAFE_URL = re.compile(r"^https://([A-Za-z0-9.-]+)(:[0-9]{2,5})?/[A-Za-z0-9._~/-]+$")
++_CLONE_HOSTS = ("github.com", "gitlab.com", "codeberg.org", "bitbucket.org", "git.sr.ht")
++# Every suffix token must match a runner's grammar. Package scripts and npx
++# accept no caller arguments because downstream parsers vary by repository.
++_TEST_SELECTOR = r"[A-Za-z0-9_][A-Za-z0-9_.-]*"
++_LOCAL_TEST_PATH = r"(?:\./)?(?:[A-Za-z0-9_][A-Za-z0-9_.-]*/)*[A-Za-z0-9_][A-Za-z0-9_.-]*/?"
++_GO_PACKAGE = r"(?:\.|\./(?:[A-Za-z0-9_][A-Za-z0-9_.-]*/)*(?:\.\.\.|[A-Za-z0-9_][A-Za-z0-9_.-]*))"
++_PYTEST_FLAGS = (r"-(?:q{1,2}|v{1,3}|x|s)", _LOCAL_TEST_PATH + r"(?:::" + _TEST_SELECTOR + r")*")
++_PYTEST_VALUES = (r"(?:-k|-m)[ =]" + _TEST_SELECTOR,)
++# Each entry has one-token forms and two-token forms (also accepting =).
++_TEST_SCHEMAS = {
++    "forge test": ((r"-v{1,5}",), (r"--match-(?:test|contract)[ =]" + _TEST_SELECTOR,)),
++    "npm test": ((), ()),
++    "npm run test": ((), ()),
++    "pnpm test": ((), ()),
++    "yarn test": ((), ()),
++    "bun test": ((), ()),
++    "pytest": (_PYTEST_FLAGS, _PYTEST_VALUES),
++    "python -m pytest": (_PYTEST_FLAGS, _PYTEST_VALUES),
++    "python3 -m pytest": (_PYTEST_FLAGS, _PYTEST_VALUES),
++    "cargo test": (
++        (r"--(?:workspace|lib|release|locked|offline)",),
++        (r"(?:-p|--package|--test)[ =]" + _TEST_SELECTOR,),
++    ),
++    "go test": (
++        (r"-(?:v|race|short|cover)", _GO_PACKAGE),
++        (r"-run[ =]" + _TEST_SELECTOR, r"-count[ =][0-9]{1,4}",
++         r"-timeout[ =][1-9][0-9]{0,4}(?:ms|s|m)"),
++    ),
++    "make test": ((r"-k", r"-j[1-9][0-9]?"), ()),
++    "npx hardhat test": ((), ()),
++    "node --test": ((_LOCAL_TEST_PATH,), ()),
++}
++
++
++def _host_is_internal(host: str) -> bool:
++    try:
++        infos = socket.getaddrinfo(host, None)
++    except Exception:
++        return True  # unresolvable → refuse
++    for info in infos:
++        ip = ipaddress.ip_address(info[4][0])
++        if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved or ip.is_multicast or ip.is_unspecified:
++            return True
++    return False
++
++
++def _check_repo_args(git_url: str, ref: str, test_cmd: str) -> str | None:
++    m = _SAFE_URL.match(git_url or "")
++    if not m:
++        return "git_url must be a plain https URL"
++    host = m.group(1).lower()
++    if host not in _CLONE_HOSTS and not any(host.endswith("." + h) for h in _CLONE_HOSTS):
++        return "clone host not allowed; use one of: " + ", ".join(_CLONE_HOSTS)
++    if _host_is_internal(host):
++        return "clone host resolves to a private/loopback/link-local address"
++    if not _SAFE_REF.match(ref or ""):
++        return "ref must be a plain commit SHA, branch or tag"
++    cmd = " ".join((test_cmd or "").split())
++    runner = next((r for r in _TEST_SCHEMAS if cmd == r or cmd.startswith(r + " ")), None)
++    if not runner:
++        return "test_cmd must start with an allowlisted test runner: " + ", ".join(_TEST_SCHEMAS)
++    return _test_cmd_problem(runner, cmd[len(runner):].split())
++
++
++def _test_cmd_problem(runner: str, args: list[str]) -> str | None:
++    token_patterns, option_patterns = _TEST_SCHEMAS[runner]
++    index = 0
++    while index < len(args):
++        token = args[index]
++        if any(re.fullmatch(pattern, token) for pattern in (*token_patterns, *option_patterns)):
++            index += 1
++            continue
++        if index + 1 < len(args):
++            pair = token + " " + args[index + 1]
++            if any(re.fullmatch(pattern, pair) for pattern in option_patterns):
++                index += 2
++                continue
++        return "test_cmd contains an argument outside the allowed syntax for " + runner
++    return None
++
++
++# Register only once an isolated execution backend is available.
+ def recompute_repo(git_url: str, ref: str, test_cmd: str = "forge test") -> dict:
+     """Clone a repo at an EXACT ref (commit SHA / branch / tag) and run its tests
+     yourself — the atomic recomputation. Green only counts when it ran here.
+@@ -61,10 +151,15 @@ def recompute_repo(git_url: str, ref: str, test_cmd: str = "forge test") -> dict
+     Args:
+         git_url: clone URL of the repo.
+         ref: the exact ref to pin (SHA preferred; branch/tag ok).
+-        test_cmd: command to run in the repo (default "forge test"; shell operators ok).
++        test_cmd: an allowlisted test runner with runner-specific arguments (default "forge test"; no shell operators).
++            Deliberate limits: pytest -k/-m take a single selector (no expressions such as "not slow"),
++            and go -run takes a plain name, not a regex.
+     Returns {pass, sha, git_url, ref, command, evidence}.
+     """
+-    rc, out, err = _run("recompute-repo", git_url, ref, test_cmd)
++    problem = _check_repo_args(git_url, ref, test_cmd)
++    if problem:
++        return {"pass": False, "sha": None, "git_url": git_url, "ref": ref, "command": test_cmd, "evidence": "refused: " + problem}
++    rc, out, err = _run("recompute-repo", git_url, ref, " ".join(test_cmd.split()))
+     m = re.search(r"@ ([0-9a-f]{7,40})", out)
+     return {
+         "pass": rc == 0,
+@@ -212,6 +307,57 @@ def recompute_receipt_proof(rpc_url: str, block: str, target: str,
+     }
+ 
+ 
++def _sp1_rc(rc, out: str) -> int:
++    """An exit code from recompute-sp1-proof counts as a verdict only with the tool's own verdict line.
++    A traceback also exits 1, and a failure to run the check must never read as a rejection."""
++    # The tool prints exactly one terminal verdict line and exits. Anything else (no verdict line, two
++    # kinds, or the same line twice) is not one clean run, so it is unverifiable (pipavlo82, #93).
++    terminal = [ln for ln in out.splitlines() if ln.startswith(("✓ VERIFIED-GOOD", "✗ VERIFIED-BAD", "⊘ UNVERIFIABLE"))]
++    if len(terminal) != 1:
++        return 2
++    if rc == 1 and terminal[0].startswith("✗ VERIFIED-BAD"): return 1
++    if rc == 0 and terminal[0].startswith("✓ VERIFIED-GOOD"): return 0
++    return 2
++
++
++@mcp.tool()
++def recompute_sp1_proof(vkey: str, public_values_hex: str, proof_hex: str, expect_verdict: str = "",
++                        expect_commitment_id: str = "", expect_input_digest: str = "", selftest: bool = False,
++                        plonk: bool = False, reversible: bool = False) -> dict:
++    """Verify an SP1 Groth16 proof with Succinct's OFFICIAL verifier (mode sp1-groth16.v0:
++    sp1-contracts v6.1.0 @ 2ac5ecb, sources hash-pinned, solc 0.8.20, run locally under forge;
++    no chain, no RPC) and decode what it binds. If the public values carry a FlashProve FPV1
++    block, its verdict, status and digests are returned and the expect_* checks run on them.
++    Cheap: no proving or re-execution, only verification. Scope is proof verification only, not
++    guest re-execution or claim eligibility; the vkey must be pinned by the caller, never taken from the proof.
++
++    Args:
++        vkey: the program's 32-byte verifying key (0x…), e.g. FlashProve's programVKey.
++        public_values_hex: the SP1 public values (0x…).
++        proof_hex: the 356-byte v6.1.0 Groth16 proof (selector|exitCode|vkRoot|nonce|8 words).
++        expect_verdict: optional FPV1 verdict to require (YES, WITHIN_LIMITS, NO, …).
++        expect_commitment_id: optional FPV1 commitment_id to require (0x…).
++        expect_input_digest: optional FPV1 input_digest to require (0x…), e.g. recomputed from the inputs.
++        selftest: also require the verifier to reject four tampered copies.
++        plonk: use mode sp1-plonk.v0 (SP1VerifierPlonk v6.1.0, 964-byte proof) instead of Groth16.
++        reversible: governs the UNVERIFIABLE gate.
++    Returns {verdict, pass, gate, mode, evidence}.
++    """
++    a = [vkey, public_values_hex, proof_hex]
++    if expect_verdict: a += ["--expect-verdict", expect_verdict]
++    if expect_commitment_id: a += ["--expect-id", expect_commitment_id]
++    if expect_input_digest: a += ["--expect-input-digest", expect_input_digest]
++    if selftest: a.append("--selftest")
++    if plonk: a.append("--plonk")
++    try:
++        rc, out, err = _run("recompute-sp1-proof", *a, timeout=900)
++    except subprocess.TimeoutExpired:
++        rc, out, err = None, "", "recompute-sp1-proof timed out (900 s)"
++    rc = _sp1_rc(rc, out)
++    return {**_verdict(rc, reversible), "mode": "sp1-plonk.v0" if plonk else "sp1-groth16.v0",
++            "evidence": _tail(out + ("\n" + err if err.strip() else ""), 14)}
++
++
+ @mcp.tool()
+ def recompute_commitment(scheme: str, expect: str, args: list[str]) -> dict:
+     """Recompute a digest from PUBLIC inputs and compare to a committed value — the
+@@ -231,6 +377,49 @@ def recompute_commitment(scheme: str, expect: str, args: list[str]) -> dict:
+     }
+ 
+ 
++_STEP_GOOD = (
++    "✓ VERIFIED-GOOD", "VERIFIED-GOOD -", "✓ RECOMPUTED", "✓ STANDING",
++    "✓ VALUE-FIDELITY HOLDS", "✓ SEAM 4 HOLDS", "✓ CELL VERIFIED",
++)
++_STEP_BAD = (
++    "✗ VERIFIED-BAD", "VERIFIED-BAD -", "✗ MISMATCH", "✗ NOT STANDING",
++    "✗ RECOMPUTE FAILED", "✗ SEAM 4 FAILED", "✗ GATE REJECTED",
++    "✗ NOT LIFTABLE", "✗ CELL INVALID", "✗ strict parse —", "✗ content strict-parse —",
++)
++_STEP_UNV = ("⊘ UNVERIFIABLE", "… UNVERIFIABLE", "… no expected")
++
++
++def _step_compute_only(recipe: str, args: list[str] | tuple[str, ...]) -> bool:
++    """Four recipes omit their verdict line when called without an expected value to compare against."""
++    return (
++        (recipe in ("8004/agent-id", "ens/namehash") and len(args) == 1)
++        or (recipe == "scope/value-fidelity" and len(args) >= 1 and args[0] == "-")
++        or (recipe == "scope/contest-verify" and len(args) == 3)
++    )
++
++
++def _step_rc(rc, out: str, recipe: str = "", args: list[str] | tuple[str, ...] = ()) -> int:
++    """An exit 0/1 from recompute-step counts as a verdict only with a single matching terminal verdict line.
++    An uncaught exception or shell failure also exits 1, and a failure to run the check must never read as
++    verified-bad (#96 follow-up, pipavlo82). Usage exits (64, etc.) without verdict lines stay as-is so
++    _verdict() reports 'error'."""
++    if rc is None:
++        return 2
++    good = [ln for ln in out.splitlines() if ln.startswith(_STEP_GOOD)]
++    bad = [ln for ln in out.splitlines() if ln.startswith(_STEP_BAD)]
++    unv = [ln for ln in out.splitlines() if ln.startswith(_STEP_UNV)]
++    total = len(good) + len(bad) + len(unv)
++    if rc not in (0, 1, 2):
++        return rc if total == 0 else 2
++    if rc == 2:
++        return 2
++    if rc == 1:
++        return 1 if (total == 1 and len(bad) == 1) else 2
++    if total == 0 and _step_compute_only(recipe, args):
++        return 0
++    return 0 if (total == 1 and len(good) == 1) else 2
++
++
+ @mcp.tool()
+ def recompute_step(recipe: str = "list", args: list[str] = [], reversible: bool = False) -> dict:
+     """Recompute a named step of the agent-standards flow from public inputs, composing
+@@ -246,15 +435,22 @@ def recompute_step(recipe: str = "list", args: list[str] = [], reversible: bool
+             the materiality the completeness bond slashes on; tri-state via its guard-7 leg);
+             8312/cap-conservation (reserved+confirmed ≤ cap, storage-proven vs stateRoot —
+             the indexer-uncheatable audit half of the ERC-8312 cursor);
+-            8263/precedence, scope/bond-standing (precedence + Layer-3 defense).
++            8263/precedence, eas/precedence, scope/bond-standing (precedence + Layer-3 defense;
++            precedence outcome_timestamp range: uint64 Unix seconds, 0..18446744073709551615).
+         args: the recipe's inputs (see `list`).
+         reversible: is the action being gated reversible? Governs the UNVERIFIABLE gate:
+             False (default, safe) → fail-closed; True → annotate.
+     Returns {recipe, verdict, pass, gate, evidence}. verdict ∈ verified-good /
+     verified-bad / unverifiable — "couldn't check" is its own verdict, never a pass.
+     """
+-    rc, out, err = _run("recompute-step", recipe, *args)
+-    v = _verdict(rc, reversible) if recipe != "list" else {"verdict": "n/a", "pass": rc == 0, "gate": "n/a"}
++    try:
++        rc, out, err = _run("recompute-step", recipe, *args)
++    except subprocess.TimeoutExpired:
++        rc, out, err = None, "", "recompute-step timed out (1200 s)"
++    if recipe == "list":
++        v = {"verdict": "n/a", "pass": rc == 0, "gate": "n/a"}
++    else:
++        v = _verdict(_step_rc(rc, out, recipe, args), reversible)
+     return {
+         "recipe": recipe, **v,
+         "evidence": _tail(out + ("\n" + err if err.strip() else ""), 20),
+diff --git a/tools/test_8263_precedence_classes.py b/tools/test_8263_precedence_classes.py
+new file mode 100755
+index 0000000..5e45226
+--- /dev/null
++++ b/tools/test_8263_precedence_classes.py
+@@ -0,0 +1,55 @@
++#!/usr/bin/env python3
++"""8263/precedence must put each OTS outcome in the right class.
++
++The recipe shells out to the OpenTimestamps client. A digest that the proof does not commit to is a
++definitive negative (the proof was read, and it is for something else), so it must be VERIFIED-BAD,
++exit 1. Before this test the recipe reported it as UNVERIFIABLE ("not yet anchored"), exit 2: never a
++pass, but in the wrong class, which hides a forgery behind "couldn't check".
++
++The client is replaced by a fake on PATH so the test needs no network and no real proof:
++  mismatch  -> the client's own mismatch message      -> must be exit 1, VERIFIED-BAD
++  pending   -> no Bitcoin attestation yet             -> must stay exit 2, UNVERIFIABLE
++The pending case proves the fix did not turn every non-anchored proof into a refutation.
++"""
++import os, stat, subprocess, sys, tempfile
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parent.parent
++STEP = ROOT / "bin" / "recompute-step"
++DIGEST = "d06ff4ce3f2704ad27e86cef489820b78a4bcacbed4f88c22f4256e428abcc3e"
++
++OUTPUTS = {
++    "mismatch": "Digest provided does not match digest in timestamp, "
++                "d06ff4ce3f2704ad27e86cef489820b78a4bcacbed4f88c22f4256e428abcc3d (sha256)",
++    "pending": "Calendar https://alice.btc.calendar.opentimestamps.org: Pending confirmation in Bitcoin blockchain",
++}
++EXPECT = {"mismatch": (1, "VERIFIED-BAD"), "pending": (2, "UNVERIFIABLE")}
++
++
++def run(case: str):
++    with tempfile.TemporaryDirectory() as d:
++        fake = Path(d) / "ots"
++        fake.write_text("#!/bin/sh\necho '%s' >&2\nexit 1\n" % OUTPUTS[case])
++        fake.chmod(fake.stat().st_mode | stat.S_IEXEC)
++        proof = Path(d) / "p.ots"
++        proof.write_bytes(b"\x00")
++        env = {**os.environ, "PATH": d + os.pathsep + os.environ.get("PATH", "")}
++        r = subprocess.run([str(STEP), "8263/precedence", DIGEST, str(proof)],
++                           capture_output=True, text=True, env=env, timeout=60)
++        return r.returncode, r.stdout + r.stderr
++
++
++def main() -> int:
++    bad = 0
++    for case, (code, label) in EXPECT.items():
++        got, out = run(case)
++        ok = got == code and label in out
++        bad += not ok
++        print(f"{'OK ' if ok else 'BAD'} {case}: exit {got} (want {code}), {label!r} {'present' if label in out else 'MISSING'}")
++        if not ok:
++            print("   " + out.strip().replace("\n", "\n   ")[-400:])
++    return 1 if bad else 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/tools/test_recompute_repo_allowlist.py b/tools/test_recompute_repo_allowlist.py
+new file mode 100644
+index 0000000..df58b5b
+--- /dev/null
++++ b/tools/test_recompute_repo_allowlist.py
+@@ -0,0 +1,117 @@
++#!/usr/bin/env python3
++# SPDX-License-Identifier: CC0-1.0
++"""recompute_repo's test_cmd allowlist (mcp/server.py, PR #88).
++
++Runs without the mcp package and without network: the allowlist's constants and functions are taken out
++of mcp/server.py with ast (the rest of the server needs starlette and other packages), and the
++clone-host DNS check is replaced, so only the test_cmd rules are exercised.
++
++The regression cases exercise the accepted argument grammar and its refusal boundaries.
++"""
++import ast, pathlib, re, sys, types
++
++ROOT = pathlib.Path(__file__).resolve().parent.parent
++src = (ROOT / "mcp" / "server.py").read_text()
++CONST = re.compile(r"^_[A-Z][A-Z0-9_]*$")
++FUNCS = {"_host_is_internal", "_check_repo_args", "_test_cmd_problem"}
++body = ast.parse(src).body
++# the allowlist block: from `import socket, ipaddress` to the recompute_repo tool
++start = next(n.lineno for n in body if isinstance(n, ast.Import) and any(a.name == "socket" for a in n.names))
++end = next(n.lineno for n in body if isinstance(n, ast.FunctionDef) and n.name == "recompute_repo")
++keep = []
++for n in body:
++    if not (start <= n.lineno < end): continue
++    if isinstance(n, ast.Assign) and all(isinstance(t, ast.Name) and CONST.match(t.id) for t in n.targets):
++        keep.append(n)
++    elif isinstance(n, ast.FunctionDef) and n.name in FUNCS:
++        n.decorator_list = []; keep.append(n)
++import socket, ipaddress
++ns = {"re": re, "socket": socket, "ipaddress": ipaddress}
++exec(compile(ast.Module(keep, []), "mcp/server.py (allowlist)", "exec"), ns)
++ns["_host_is_internal"] = lambda host: False   # no DNS in this test; the host rule is not under test
++server = types.SimpleNamespace(_check_repo_args=ns["_check_repo_args"])
++
++URL, REF = "https://github.com/example/repo", "main"
++REFUSE = [
++    # Fede's counterexamples
++    "pytest -qp evil", "pytest -qpevil", "make test -sf other.mk",
++    # the single-letter and glued forms stay refused
++    "pytest -p evil", "pytest -pevil", "make test -f other.mk", "python -m pytest -c other.ini",
++    "pytest -o addopts=-pevil", "python3 -m pytest -xo addopts=x",
++    # make: change directory, include path, eval
++    "make test -C ..", "make test -I ..", "make test -E x", "make test --eval=x",
++    # node: require, eval, print, import, loader
++    "node --test -r ./x.js", "node --test -e 1", "node --test -pe 1", "node --test --import=./x.mjs",
++    "node --test --loader ./x.mjs", "node --test --require=./x.js",
++    # package managers and runners that take a config or another directory
++    "npm test --script-shell=x", "npm test --prefix ..", "yarn test --cwd ..", "bun test --preload ./x.ts",
++    "bun test -r ./x.ts", "cargo test --config x", "cargo test -Zunstable-options", "cargo test --manifest-path ../Cargo.toml",
++    "forge test --root ..", "forge test --config-path x.toml", "npx hardhat test --config x.js",
++    # Go: program and toolchain selection are outside the accepted grammar
++    "go test -exec=x", "go test -exec x", "go test --exec=x", "go test -toolexec x", "go test -toolexec=x",
++    # environment / make variable overrides
++    "make test SHELL=/bin/sh", "go test CGO_ENABLED=1",
++    # Fede's long-option counterexamples on 5fa2589: config files, paths outside the checkout
++    "pytest --config-file x", "pytest --config-file=x", "pytest --basetemp=/some/dir", "pytest --rootdir ..",
++    "npm test --userconfig ./x", "npm test --globalconfig=x", "cargo test --target-dir /tmp",
++    # same class: report, log and cache paths written wherever they point
++    "pytest --junitxml=/tmp/x.xml", "pytest --log-file /tmp/x", "pytest --confcutdir ..",
++    "forge test --out /tmp/out", "forge test --cache-path /tmp/c",
++    # Fede on dea8378: three more paths written wherever they point, plus two of the same class
++    "npm test --cache=/tmp/x", "npm test --cache /tmp/x", "pnpm test --store-dir /tmp/x",
++    "pnpm test --store-dir=/tmp/x", "pytest --report-log=/tmp/x", "pytest --report-log /tmp/x",
++    "yarn test --cache-folder /tmp/x", "pnpm test --virtual-store-dir=/tmp/x",
++]
++ALLOW = [
++    "forge test", "forge test -vvv", "forge test --match-test test_verify",
++    "go test ./...", "go test -run TestX -count=1 -cover -race ./...", "go test -v -timeout=60s ./pkg/...",
++    "pytest", "pytest -q", "pytest -x -k name", "python3 -m pytest -q tests/",
++    "make test", "make test -j4", "make test -k",
++    "cargo test", "cargo test -p mycrate", "cargo test --workspace --lib",
++    "node --test", "node --test test/", "npm test", "bun test", "npx hardhat test",
++]
++
++# Synthetic arguments exercise the parser only. No runners or files are invoked.
++for runner in ns["_TEST_SCHEMAS"]:
++    REFUSE.extend([
++        f"{runner} --unknown-option",
++        f"{runner} --unknown-option=value",
++        f"{runner} -- example",
++        f"{runner} /example",
++        f"{runner} ./tests/../example",
++    ])
++
++REFUSE.extend([
++    "go test -run", "go test -run=", "go test -run -v",
++    "go test -count not-a-number", "go test -timeout=0s",
++    "go test -v=false", "go test --count=1",
++    "pytest -k", "pytest -m -q", "pytest -qv",
++    "forge test --match-test", "cargo test -p --lib",
++    "make test second-target", "npm test example", "bun test example",
++    "npx hardhat test example", "node --test file.js=example",
++    "pytest tests/test_unit.py; echo",
++])
++ALLOW.extend([
++    "go test -run=TestX -count 1 -timeout 60s -short ./pkg",
++    "pytest -qq tests/test_unit.py::TestSuite::test_case",
++    "python -m pytest -m=unit",
++    "forge test --match-contract=VerifierTest",
++    "cargo test --package mycrate --test smoke --locked",
++    "npm run test", "pnpm test", "yarn test",
++    "node --test ./test/check.test.js",
++])
++
++fails = 0
++def check(name, ok):
++    global fails; fails += not ok; print(f"{'ok  ' if ok else 'FAIL'} {name}")
++
++for cmd in REFUSE:
++    p = server._check_repo_args(URL, REF, cmd)
++    check(f"refused: {cmd!r}" + ("" if p else "  (was allowed)"), p is not None)
++for cmd in ALLOW:
++    p = server._check_repo_args(URL, REF, cmd)
++    check(f"allowed: {cmd!r}" + (f"  (refused: {p})" if p else ""), p is None)
++repo_tool = next(n for n in body if isinstance(n, ast.FunctionDef) and n.name == "recompute_repo")
++check("recompute_repo has no MCP registration decorator", not repo_tool.decorator_list)
++print(f"{'FAIL' if fails else 'OK'}: {fails} failing check(s)")
++sys.exit(1 if fails else 0)
+diff --git a/tools/test_recompute_sp1_proof.py b/tools/test_recompute_sp1_proof.py
+new file mode 100644
+index 0000000..d497632
+--- /dev/null
++++ b/tools/test_recompute_sp1_proof.py
+@@ -0,0 +1,17 @@
++#!/usr/bin/env python3
++# SPDX-License-Identifier: CC0-1.0
++"""Runs bin/recompute-sp1-proof on every case in conformance/sp1-proof.vectors.json and checks the exit
++code. Needs forge (Foundry) and network on first run (pinned verifier sources); without forge every
++case would be UNVERIFIABLE, so the test refuses to pass rather than skip silently."""
++import json, pathlib, shutil, subprocess, sys
++ROOT = pathlib.Path(__file__).resolve().parent.parent
++if shutil.which("forge") is None: sys.exit("forge not installed: cannot run sp1 proof vectors")
++doc = json.load(open(ROOT / "conformance" / "sp1-proof.vectors.json"))
++bad = 0
++for c in doc["cases"]:
++    r = subprocess.run([sys.executable, "-I", str(ROOT / "bin" / "recompute-sp1-proof"), c["vkey"], c["public_values"], c["proof"], *c["args"]],
++                       capture_output=True, text=True, timeout=900)
++    ok = r.returncode == c["expect_exit"]; bad += not ok
++    print(f"{'OK ' if ok else 'BAD'} {c['id']} exit {r.returncode} (want {c['expect_exit']})  {c['name']}")
++print(f"{len(doc['cases']) - bad}/{len(doc['cases'])} sp1 proof vectors")
++sys.exit(1 if bad else 0)
+diff --git a/tools/test_recompute_sp1_proof_decode.py b/tools/test_recompute_sp1_proof_decode.py
+new file mode 100644
+index 0000000..becee5e
+--- /dev/null
++++ b/tools/test_recompute_sp1_proof_decode.py
+@@ -0,0 +1,155 @@
++#!/usr/bin/env python3
++# SPDX-License-Identifier: CC0-1.0
++"""recompute-sp1-proof without forge: the FPV1 decoder and the selftest's tampered copies
++(pipavlo82, PR #93 review). Runs in plain CI.
++
++  - an FPV1 block of another schema version is not decoded (supported=False), never read as v1
++  - a v1 verdict code outside 1-5 is flagged (verdict_known=False), not shown as a verdict
++  - nonzero reserved bytes are flagged
++  - every tampered copy differs from the original, including when the nonce byte is already 0x01
++  - the runner's classification, with a stand-in `forge` on PATH: only a test_verify failure carrying
++    RK_REJECT is VERIFIED-BAD; a failed setUp, a starved or unknown revert, unreadable output and a
++    missing result are all UNVERIFIABLE (exit 2); success is exit 0
++"""
++import importlib.machinery, importlib.util, pathlib, sys
++ROOT = pathlib.Path(__file__).resolve().parent.parent
++loader = importlib.machinery.SourceFileLoader("rsp", str(ROOT / "bin" / "recompute-sp1-proof"))
++spec = importlib.util.spec_from_loader("rsp", loader); m = importlib.util.module_from_spec(spec); loader.exec_module(m)
++
++def block(schema=1, verdict=1, reserved=b"\0" * 16):
++    return b"FPV1" + schema.to_bytes(2, "big") + b"\0\0" + bytes([verdict]) + b"\0" + b"\0\0" + b"\0" * 4 + b"\x11" * 96 + reserved
++
++fails = 0
++def check(name, ok):
++    global fails; fails += not ok; print(f"{'ok  ' if ok else 'FAIL'} {name}")
++
++f = m.fpv1(block()); check("v1 block decodes, verdict YES", f["supported"] and f["verdict"] == "YES" and f["verdict_known"] and f["reserved_zero"])
++f = m.fpv1(block(schema=2)); check("schema 2 is not decoded as v1", f["supported"] is False and "verdict" not in f)
++f = m.fpv1(block(verdict=9)); check("verdict code 9 is flagged", f["supported"] and not f["verdict_known"])
++f = m.fpv1(block(verdict=0)); check("verdict code 0 is flagged", f["supported"] and not f["verdict_known"])
++f = m.fpv1(block(reserved=b"\0" * 15 + b"\x01")); check("nonzero reserved bytes are flagged", not f["reserved_zero"])
++check("non-FPV1 public values decode to None", m.fpv1(b"\0" * 128) is None)
++
++vk, pv = b"\x07" * 32, block()
++for nonce_byte in (0x00, 0x01, 0xff):
++    proof = bytes(range(99)) + bytes([nonce_byte]) + bytes(256)
++    cases = m.tamper_cases(vk, pv, proof)
++    check(f"all 4 tampered copies differ (nonce byte {nonce_byte:#04x})", len(cases) == 4 and all(c != (vk, pv, proof) for c in cases.values()))
++import json, os, stat, subprocess, tempfile
++VK = "0x" + "07" * 32; PV = "0x" + block().hex(); PROOF = "0x4388a21c" + "00" * 352
++PLONK_PROOF = "0x5a093a2f" + "00" * 960
++def forge_is(script, plonk=False):
++    """Run the tool with `script` (bytes) as the `forge` on PATH; return (exit code, stdout)."""
++    args = [VK, PV, PLONK_PROOF, "--plonk"] if plonk else [VK, PV, PROOF]
++    with tempfile.TemporaryDirectory() as d:
++        stub = pathlib.Path(d, "forge"); stub.write_bytes(script)
++        stub.chmod(stub.stat().st_mode | stat.S_IEXEC)
++        # PATH holds only the stub: when a stub cannot be executed, subprocess moves on to the next
++        # `forge` on PATH, and a real Foundry install (as in CI) would then answer instead.
++        env = dict(os.environ, PATH=d, RECOMPUTE_KIT_CACHE=str(pathlib.Path(d, "cache")))
++        r = subprocess.run([sys.executable, "-I", str(ROOT / "bin" / "recompute-sp1-proof"), *args],
++                           capture_output=True, text=True, env=env, timeout=120)
++        return r.returncode, r.stdout
++def forge_says(out, code=None, plonk=False):
++    """A stand-in forge that prints `out` and exits like real forge: 0 when every test passed, 1 when
++    one failed. `code` overrides that; "KILL" makes the process die by SIGKILL after printing."""
++    if code is None:
++        code = 1 if '"Failure"' in out else 0
++    tail = "kill -KILL $$\n" if code == "KILL" else f"exit {code}\n"
++    return forge_is(("#!/bin/sh\n/bin/cat <<'JSON'\n" + out + "\nJSON\n" + tail).encode(), plonk)[0]
++suite = lambda tests: json.dumps({"test/Run.t.sol:Run": {"test_results": tests}})
++res = lambda status, reason=None: {"status": status, "reason": reason}
++for name, out, want in [
++    ("success", suite({"test_verify()": res("Success")}), 0),
++    ("genuine rejection (RK_REJECT)", suite({"test_verify()": res("Failure", "RK_REJECT:0x7fcdd1f4")}), 1),
++    ("setUp failed (e.g. out of gas deploying)", suite({"setUp()": res("Failure", "EvmError: OutOfGas")}), 2),
++    ("verification starved (RK_INCONCLUSIVE:gas)", suite({"test_verify()": res("Failure", "RK_INCONCLUSIVE:gas")}), 2),
++    ("unknown revert (RK_INCONCLUSIVE)", suite({"test_verify()": res("Failure", "RK_INCONCLUSIVE:0x00000000")}), 2),
++    ("failure with no marker", suite({"test_verify()": res("Failure", "EvmError: Revert")}), 2),
++    ("no test_verify result", suite({"constructor()": res("Failure", "OutOfGas")}), 2),
++    ("unreadable output", "not json at all", 2),
++    ("JSON of the wrong shape", json.dumps({"x": 1}), 2),
++    # Structurally malformed records (pipavlo82, #93 follow-up at d0e464d): parseable JSON whose
++    # records are not what forge writes must never crash into exit 1.
++    ("top level is a list", json.dumps([{"test_results": {}}]), 2),
++    ("suite is not an object", json.dumps({"test/Run.t.sol:Run": "x"}), 2),
++    ("test_results is a list", json.dumps({"test/Run.t.sol:Run": {"test_results": ["test_verify()"]}}), 2),
++    ("test_verify record is a string", suite({"test_verify()": "Failure"}), 2),
++    ("setUp record is a string", suite({"setUp()": "Failure", "test_verify()": res("Success")}), 2),
++    ("status is not a string", suite({"test_verify()": {"status": 1, "reason": "RK_REJECT:0x7fcdd1f4"}}), 2),
++    ("record without a status", suite({"test_verify()": {"reason": "RK_REJECT:0x7fcdd1f4"}}), 2),
++    ("empty object", "{}", 2),
++]:
++    rc = forge_says(out); check(f"stand-in forge, {name}: exit {rc} (want {want})", rc == want)
++
++# Process status must agree with the record (pipavlo82, #93 follow-up at 4bb15e0): a Success record
++# counts only when forge exited 0, an RK_REJECT failure only when it exited 1 (forge's code for a
++# failed test). An abnormal termination, or a code that contradicts the record, is UNVERIFIABLE.
++ok_rec = suite({"test_verify()": res("Success")})
++rej_rec = suite({"test_verify()": res("Failure", "RK_REJECT:0x7fcdd1f4")})
++for mode in ("groth16", "plonk"):
++    for name, out, code, want in [
++        ("Success record, exit 0", ok_rec, 0, 0),
++        ("Success record, exit 1", ok_rec, 1, 2),
++        ("Success record, exit 2", ok_rec, 2, 2),
++        ("Success record, killed by SIGKILL", ok_rec, "KILL", 2),
++        ("RK_REJECT record, exit 1", rej_rec, 1, 1),
++        ("RK_REJECT record, exit 0", rej_rec, 0, 2),
++        ("RK_REJECT record, exit 134", rej_rec, 134, 2),
++        ("RK_REJECT record, killed by SIGKILL", rej_rec, "KILL", 2),
++    ]:
++        rc = forge_says(out, code, mode == "plonk"); check(f"{mode}: process status, {name}: exit {rc} (want {want})", rc == want)
++
++# Forge present on PATH but not runnable (pipavlo82, #93 follow-up): the exec bit is set, so
++# shutil.which finds it, but exec fails. That is a failure to run the check, never a rejection.
++for plonk in (False, True):
++    mode = "plonk" if plonk else "groth16"
++    for name, script in [("interpreter missing", b"#!/nonexistent/interpreter\n"),
++                         ("not an executable format", b"\x00\x01\x02 not a program\n")]:
++        rc, out = forge_is(script, plonk)
++        check(f"{mode}: forge present but not runnable ({name}): exit {rc} (want 2), says UNVERIFIABLE",
++              rc == 2 and "UNVERIFIABLE" in out)
++    # pipavlo82, #94 at 67f2039: the malformed-record paths reproduce in Plonk mode too.
++    for name, out_json, want in [("test_verify record is a string", suite({"test_verify()": "Failure"}), 2),
++                                 ("setUp record is a string", suite({"setUp()": "Failure"}), 2),
++                                 ("genuine rejection", suite({"test_verify()": res("Failure", "RK_REJECT:0x08c379a0")}), 1),
++                                 ("success", suite({"test_verify()": res("Success")}), 0)]:
++        rc = forge_says(out_json, None, plonk)
++        check(f"{mode}: stand-in forge, {name}: exit {rc} (want {want})", rc == want)
++
++# Every exit 1 must carry the tool's own VERIFIED-BAD line, so a caller (the MCP wrapper) can tell a
++# verdict from a crash. Re-run the genuine rejection and check the line is there.
++rc, out = forge_is(("#!/bin/sh\n/bin/cat <<'JSON'\n" + suite({"test_verify()": res("Failure", "RK_REJECT:0x7fcdd1f4")}) + "\nJSON\nexit 1\n").encode())
++check("genuine rejection prints the VERIFIED-BAD line", rc == 1 and "✗ VERIFIED-BAD" in out)
++terminal = [ln for ln in out.splitlines() if ln.startswith(("✓ VERIFIED-GOOD", "✗ VERIFIED-BAD", "⊘ UNVERIFIABLE"))]
++check("the tool prints exactly one terminal verdict line", len(terminal) == 1)
++
++# The MCP wrapper's mapping, without the mcp package: an exit code only counts as a verdict when the
++# tool printed the matching verdict line; anything else (a crash, a timeout) is unverifiable.
++import ast
++src = (ROOT / "mcp" / "server.py").read_text()
++fn = next(n for n in ast.parse(src).body if isinstance(n, ast.FunctionDef) and n.name == "_sp1_rc")
++ns = {}; exec(compile(ast.Module([fn], []), "server.py:_sp1_rc", "exec"), ns); sp1_rc = ns["_sp1_rc"]
++for name, rc, out, want in [
++    ("exit 1 with VERIFIED-BAD line", 1, "✗ VERIFIED-BAD — the official verifier rejects", 1),
++    ("exit 1 from a traceback", 1, "mode sp1-groth16.v0 …\n", 2),
++    ("exit 0 with VERIFIED-GOOD line", 0, "✓ VERIFIED-GOOD", 0),
++    ("exit 0 without the line", 0, "", 2),
++    ("exit 2", 2, "⊘ UNVERIFIABLE — forge timed out", 2),
++    ("timeout (no exit code)", None, "", 2),
++    # both verdict lines, or a verdict line beside UNVERIFIABLE: ambiguous, whatever the exit code
++    ("exit 1 with both verdict lines", 1, "✓ VERIFIED-GOOD\n✗ VERIFIED-BAD — x", 2),
++    ("exit 0 with both verdict lines", 0, "✗ VERIFIED-BAD — x\n✓ VERIFIED-GOOD", 2),
++    ("exit 1 with VERIFIED-BAD and UNVERIFIABLE", 1, "⊘ UNVERIFIABLE — y\n✗ VERIFIED-BAD — x", 2),
++    ("exit 0 with VERIFIED-GOOD and UNVERIFIABLE", 0, "⊘ UNVERIFIABLE — y\n✓ VERIFIED-GOOD", 2),
++    # pipavlo82, #93 at 5e815f8: the tool prints its terminal verdict once and exits, so a repeated
++    # identical verdict line is not one clean run either.
++    ("exit 0 with VERIFIED-GOOD twice", 0, "✓ VERIFIED-GOOD\n✓ VERIFIED-GOOD", 2),
++    ("exit 1 with VERIFIED-BAD twice", 1, "✗ VERIFIED-BAD — x\n✗ VERIFIED-BAD — x", 2),
++    ("exit 2 with UNVERIFIABLE twice", 2, "⊘ UNVERIFIABLE — y\n⊘ UNVERIFIABLE — y", 2),
++    # a verdict word inside a non-terminal line does not count as a verdict line
++    ("exit 0, one GOOD line plus prose mentioning VERIFIED-BAD", 0, "note: a VERIFIED-BAD would mean x\n✓ VERIFIED-GOOD", 0),
++]:
++    got = sp1_rc(rc, out); check(f"MCP mapping, {name}: {got} (want {want})", got == want)
++print(f"{'FAIL' if fails else 'OK'}: {fails} failing check(s)")
++sys.exit(1 if fails else 0)
+diff --git a/tools/test_recompute_step_8263_digest_mismatch.py b/tools/test_recompute_step_8263_digest_mismatch.py
+new file mode 100644
+index 0000000..6d3c752
+--- /dev/null
++++ b/tools/test_recompute_step_8263_digest_mismatch.py
+@@ -0,0 +1,166 @@
++#!/usr/bin/env python3
++"""8263/precedence must classify a digest the .ots proof does not commit to as VERIFIED-BAD.
++
++Before the fix the OTS client's "Digest provided does not match digest in timestamp" fell through
++to the anchor regex and came back as UNVERIFIABLE (exit 2, "pending, or node unreachable"). It
++never passed, but it answered "couldn't check" to a question that had been checked and answered
++no. Found recomputing ERC-8299 ledger entry 38 with one nibble of the digest flipped.
++
++Offline by construction: a stand-in `ots` on PATH prints what the real client prints, so neither
++network nor the OpenTimestamps client is needed. Three cases, so the fix cannot pass by
++reclassifying everything:
++  mismatch  -> exit 1, VERIFIED-BAD     (the fix)
++  pending   -> exit 2, UNVERIFIABLE     (genuinely couldn't check: must stay 2)
++  no output -> exit 2, UNVERIFIABLE     (the regex miss path is untouched)
++
++Plus two filename cases (pipavlo82, PR #90 review): the client echoes the proof's filename in other
++errors, so a proof named "...does not match digest in timestamp.ots" must not read as a mismatch.
++The proof is never read in either, so both must stay exit 2, UNVERIFIABLE:
++  missing file   -> argparse "can't open '<name>'" (client exits 2)
++  invalid file   -> "Invalid timestamp file '<name>'" (client exits 1)
++  not a proof    -> "Error! '<name>' is not a timestamp file." (client exits 1)
++
++Plus malformed mismatch lines (pipavlo82, second review): the line is only a verdict when its digest
++is lowercase hex of the length the named file-hash op produces, and the op is one of sha1,
++ripemd160, sha256, keccak256. Anything else stays exit 2, UNVERIFIABLE:
++  digest "f"            (sha256)    -> too short
++  64 hex, "unknown9"                -> unknown algorithm
++  40 hex                (sha256)    -> wrong length for the algorithm
++A well-formed sha1 line stays VERIFIED-BAD, so the check is per algorithm, not sha256-only.
++
++Plus inconsistent diagnostics (pipavlo82, follow-up at 92f4e0d): the client prints the mismatch line
++once and exits, so the line is a negative result only as the client's single, self-consistent answer.
++Each of these stays exit 2, UNVERIFIABLE:
++  a mismatch line naming the digest that was supplied (it contradicts itself)
++  two different mismatch lines, or the same line twice
++  a mismatch line beside a "Success!" line, or beside a "Bitcoin block N has merkleroot" line
++Plus (follow-up at 725ca52) a mismatch beside "Pending confirmation", in either order, or beside any
++other line: the real client's mismatch output is that one stderr line and nothing on stdout.
++"""
++import os
++import stat
++import subprocess
++import sys
++import tempfile
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parent.parent
++STEP = ROOT / "bin" / "recompute-step"
++DIGEST = "a42205d7e39c684f0aa43f80fe7ea1aa8e180df93ff46e82b5bff95b70c663e8"
++
++TRAP = "does not match digest in timestamp.ots"   # a proof filename that contains the diagnostic
++# (name, client stderr, client exit code, proof filename, proof exists, want rc, want marker)
++# "{proof}" in the stderr is replaced with the proof's full path, as the real client echoes it.
++CASES = [
++    ("mismatch",
++     "Digest provided does not match digest in timestamp, "
++     "a42205d7e39c684f0aa43f80fe7ea1aa8e180df93ff46e82b5bff95b70c663e9 (sha256)",
++     1, "p.ots", True, 1, "VERIFIED-BAD"),
++    ("mismatch-sha1",
++     "Digest provided does not match digest in timestamp, "
++     "a42205d7e39c684f0aa43f80fe7ea1aa8e180df9 (sha1)",
++     1, "p.ots", True, 1, "VERIFIED-BAD"),
++    ("malformed-short-digest",
++     "Digest provided does not match digest in timestamp, f (sha256)",
++     1, "p.ots", True, 2, "UNVERIFIABLE"),
++    ("malformed-unknown-algorithm",
++     "Digest provided does not match digest in timestamp, "
++     "a42205d7e39c684f0aa43f80fe7ea1aa8e180df93ff46e82b5bff95b70c663e9 (unknown9)",
++     1, "p.ots", True, 2, "UNVERIFIABLE"),
++    ("malformed-length-for-algorithm",
++     "Digest provided does not match digest in timestamp, "
++     "a42205d7e39c684f0aa43f80fe7ea1aa8e180df9 (sha256)",
++     1, "p.ots", True, 2, "UNVERIFIABLE"),
++    # Inconsistent diagnostics (pipavlo82, follow-up at 92f4e0d): the line is only a negative result
++    # when it is the client's single, self-consistent answer. The real client prints it once and exits.
++    ("mismatch-echoes-supplied-digest",
++     f"Digest provided does not match digest in timestamp, {DIGEST} (sha256)",
++     1, "p.ots", True, 2, "UNVERIFIABLE"),
++    ("conflicting-two-mismatch-lines",
++     "Digest provided does not match digest in timestamp, "
++     "a42205d7e39c684f0aa43f80fe7ea1aa8e180df93ff46e82b5bff95b70c663e9 (sha256)\n"
++     "Digest provided does not match digest in timestamp, "
++     "b42205d7e39c684f0aa43f80fe7ea1aa8e180df93ff46e82b5bff95b70c663e9 (sha256)",
++     1, "p.ots", True, 2, "UNVERIFIABLE"),
++    ("repeated-mismatch-line",
++     "Digest provided does not match digest in timestamp, "
++     "a42205d7e39c684f0aa43f80fe7ea1aa8e180df93ff46e82b5bff95b70c663e9 (sha256)\n"
++     "Digest provided does not match digest in timestamp, "
++     "a42205d7e39c684f0aa43f80fe7ea1aa8e180df93ff46e82b5bff95b70c663e9 (sha256)",
++     1, "p.ots", True, 2, "UNVERIFIABLE"),
++    ("mismatch-plus-success",
++     "Digest provided does not match digest in timestamp, "
++     "a42205d7e39c684f0aa43f80fe7ea1aa8e180df93ff46e82b5bff95b70c663e9 (sha256)\n"
++     "Success! Bitcoin block 840000 attests existence as of 2024-04-20 CEST",
++     1, "p.ots", True, 2, "UNVERIFIABLE"),
++    ("mismatch-plus-anchor",
++     "Digest provided does not match digest in timestamp, "
++     "a42205d7e39c684f0aa43f80fe7ea1aa8e180df93ff46e82b5bff95b70c663e9 (sha256)\n"
++     "Bitcoin block 840000 has merkleroot "
++     "031b417c3a1828ddf3d6527fc210daafcc9218e81f98257f88d4d43bd7a5894f",
++     1, "p.ots", True, 2, "UNVERIFIABLE"),
++    # pipavlo82, follow-up at 725ca52: a mismatch beside a pending-confirmation message is not a single
++    # answer either. The real client prints the mismatch line alone (one stderr line, empty stdout), so
++    # any other output line, known or not, keeps the result UNVERIFIABLE.
++    ("mismatch-plus-pending",
++     "Digest provided does not match digest in timestamp, "
++     "a42205d7e39c684f0aa43f80fe7ea1aa8e180df93ff46e82b5bff95b70c663e9 (sha256)\n"
++     "Pending confirmation in Bitcoin blockchain",
++     1, "p.ots", True, 2, "UNVERIFIABLE"),
++    ("pending-plus-mismatch",
++     "Pending confirmation in Bitcoin blockchain\n"
++     "Digest provided does not match digest in timestamp, "
++     "a42205d7e39c684f0aa43f80fe7ea1aa8e180df93ff46e82b5bff95b70c663e9 (sha256)",
++     1, "p.ots", True, 2, "UNVERIFIABLE"),
++    ("mismatch-plus-unknown-line",
++     "Digest provided does not match digest in timestamp, "
++     "a42205d7e39c684f0aa43f80fe7ea1aa8e180df93ff46e82b5bff95b70c663e9 (sha256)\n"
++     "Calendar https://alice.btc.calendar.opentimestamps.org: some new status",
++     1, "p.ots", True, 2, "UNVERIFIABLE"),
++    ("pending", "Pending confirmation in Bitcoin blockchain", 1, "p.ots", True, 2, "UNVERIFIABLE"),
++    ("no-output", "", 1, "p.ots", True, 2, "UNVERIFIABLE"),
++    ("filename-missing",
++     "usage: ots verify [-h] [-f TARGET | -d DIGEST] TIMESTAMP\n"
++     "ots verify: error: argument TIMESTAMP: can't open '{proof}': "
++     "[Errno 2] No such file or directory: '{proof}'",
++     2, TRAP, False, 2, "UNVERIFIABLE"),
++    ("filename-invalid",
++     "Invalid timestamp file '{proof}': Expected magic bytes",
++     1, TRAP, True, 2, "UNVERIFIABLE"),
++    ("filename-not-a-proof",
++     "Error! '{proof}' is not a timestamp file.",
++     1, TRAP, True, 2, "UNVERIFIABLE"),
++]
++
++
++def run(stub_stderr: str, stub_rc: int, proof_name: str, proof_exists: bool) -> subprocess.CompletedProcess:
++    with tempfile.TemporaryDirectory() as d:
++        proof = Path(d) / proof_name
++        if proof_exists:
++            proof.write_bytes(b"\x00")
++        msg = Path(d) / "stderr.txt"
++        msg.write_text(stub_stderr.replace("{proof}", str(proof)) + "\n" if stub_stderr else "")
++        stub = Path(d) / "ots"
++        stub.write_text(f"#!/bin/sh\ncat '{msg}' >&2\nexit {stub_rc}\n")
++        stub.chmod(stub.stat().st_mode | stat.S_IEXEC)
++        env = dict(os.environ, PATH=f"{d}:{os.environ.get('PATH', '')}")
++        return subprocess.run(["bash", str(STEP), "8263/precedence", DIGEST, str(proof)],
++                              capture_output=True, text=True, env=env, timeout=60)
++
++
++def main() -> int:
++    failed = 0
++    for name, stderr, stub_rc, proof_name, exists, want_rc, want_marker in CASES:
++        r = run(stderr, stub_rc, proof_name, exists)
++        out = r.stdout + r.stderr
++        ok = r.returncode == want_rc and want_marker in out
++        print(f"{'ok  ' if ok else 'FAIL'} {name}: rc={r.returncode} (want {want_rc}), "
++              f"marker {want_marker!r} {'present' if want_marker in out else 'ABSENT'}")
++        if not ok:
++            print(out[-400:])
++            failed += 1
++    return 1 if failed else 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/tools/test_recompute_step_precedence_outcome_usage.py b/tools/test_recompute_step_precedence_outcome_usage.py
+new file mode 100755
+index 0000000..68b5715
+--- /dev/null
++++ b/tools/test_recompute_step_precedence_outcome_usage.py
+@@ -0,0 +1,467 @@
++#!/usr/bin/env python3
++"""8263/precedence and eas/precedence outcome_timestamp range & exit-1 verdict contract (#95 / #96 follow-up).
++
++Supported `outcome_timestamp` range for both recipes:
++  `0 .. 18446744073709551615` (`uint64` Unix seconds, 1..20 ASCII decimal digits).
++
++Why both layers matter (pipavlo82, #96 post-merge follow-up on 69c67d5):
++  1. On Python 3.12+ with the default 4,300-digit integer string conversion limit, a 4,301-digit
++     decimal matched `^[0-9]+$`, let both recipes start reading evidence, and then raised
++     `ValueError` at `int(outcome)` — exiting 1 without a verdict marker on the CLI and reporting
++     `verified-bad / deny` through the public MCP `recompute_step` tool.
++  2. More generally, any `exit 1` without a single verifier rejection verdict line is a failure to
++     run the check, never a refutation, across BOTH public interfaces (`bin/recompute-step` CLI and
++     `mcp/server.py` `recompute_step`).
++
++Controls (fully offline — stand-in `ots` and `cast` on PATH, local HTTP server for 8263 explorer
++simulation on a disposable copy, closed localhost proxy otherwise, stdlib AST loader for
++`mcp/server.py` so CI needs no `mcp` / `starlette` / `pycryptodome` install):
++  1. Malformed and out-of-range `outcome_timestamp` inputs (including `2^64`, 21-digit, 4,301-digit
++     `"9"*4301`, `"0"*4301`, negative, `-0`, `+42`, float, underscore, hex, whitespace, non-ASCII
++     digits, trailing `""`) on BOTH recipes through BOTH public interfaces (CLI + MCP):
++       - CLI exits 64 before any `ots`, `cast`, or HTTP work, prints `usage:` naming `0..2^64-1`,
++         emits no `Traceback` and no verdict marker;
++       - MCP `recompute_step` returns `verdict == "error"`, `gate == "error"`, never `verified-bad`.
++  2. Supported boundary values (`0`, `1000`, `2000`, `2^64 - 1 = 18446744073709551615`, omitted,
++     and `eas/precedence <uid> "" <rpc>`) reach the precedence comparison on BOTH recipes and BOTH
++     public interfaces (`VERIFIED-GOOD` / `verified-good` vs genuine `VERIFIED-BAD` / `verified-bad`).
++  3. Exit-1-without-verdict defense through BOTH public interfaces:
++       - CLI: unexpected upstream output shapes (`cast` returning malformed tuple; explorer JSON
++         missing `merkle_root`/`timestamp`) exit 2 (`⊘ UNVERIFIABLE`), never 1;
++       - MCP: `recompute_step` called against an `exit 1` with no verdict line (e.g. a Python
++         `ValueError` traceback, shell failure, repeated verdict lines, or conflicting verdict
++         lines) returns `verdict == "unverifiable"` (`fail-closed (defer/deny)` / `annotate`),
++         NEVER `verified-bad`.
++  4. Load-bearing removal controls on disposable copies:
++       - restoring the `69c67d5` unbounded regex + post-evidence `int(outcome)` reproduces the
++         4,301-digit failure;
++       - bypassing `_step_rc` in `mcp/server.py` reproduces the pre-fix `exit 1 -> verified-bad`
++         misclassification on a verdictless crash.
++"""
++from __future__ import annotations
++
++import ast
++import copy
++import http.server
++import json
++import os
++from pathlib import Path
++import shutil
++import stat
++import subprocess
++import sys
++import tempfile
++import threading
++from typing import Any
++import unittest
++
++ROOT = Path(__file__).resolve().parent.parent
++STEP = ROOT / "bin" / "recompute-step"
++MCP_SERVER = ROOT / "mcp" / "server.py"
++
++MAX_UINT64 = (1 << 64) - 1  # 18446744073709551615
++GUARD = 'if not re.fullmatch(r"[0-9]{1,20}", outcome) or int(outcome) > MAX_OUTCOME_TS:'
++
++DIGEST = "a42205d7e39c684f0aa43f80fe7ea1aa8e180df93ff46e82b5bff95b70c663e9"
++MERKLE_ROOT = "0b7c456e" + "ab" * 28
++UID = "0x" + "11" * 32
++
++BAD_OUTCOMES = (
++    "not-a-timestamp",
++    "https://mainnet.base.org",
++    "-1",
++    "-0",
++    "+42",
++    "1790000000.5",
++    "1_790_000_000",
++    "0x6ab0aad0",
++    " 1790000000",
++    "1790000000 ",
++    "   ",
++    "١٢٣٤٥",
++    "",
++    str(MAX_UINT64 + 1),   # 18446744073709551616 (2^64, 20 digits, 1 over max)
++    "1" * 21,              # 21 digits
++    "9" * 4301,            # exceeds Python 3.12 default 4,300-digit int() conversion limit
++    "0" * 4301,            # 4,301 leading zeros (also > 4,300 chars)
++)
++
++EAS_TUPLE = (
++    "("
++    + UID + ", "
++    + "0x" + "22" * 32 + ", "
++    + "1000, "
++    + "0, "
++    + "false, "
++    + "0x" + "00" * 32 + ", "
++    + "0x0000000000000000000000000000000000000001, "
++    + "0x0000000000000000000000000000000000000002, "
++    + "true, "
++    + "0x"
++    + ")"
++)
++
++
++def _write_exec(path: Path, body: str) -> None:
++    path.write_text(body, encoding="utf-8")
++    path.chmod(path.stat().st_mode | stat.S_IEXEC)
++
++
++def _load_mcp_surface(bin_dir: Path, env: dict[str, str]) -> dict[str, Any]:
++    """Load the exact MCP helper + recompute_step functions from mcp/server.py using stdlib AST
++    (CI does not install fastmcp / starlette / pycryptodome)."""
++    src = MCP_SERVER.read_text(encoding="utf-8")
++    mod = ast.parse(src, filename=str(MCP_SERVER))
++    wanted_fns = {"_run", "_tail", "_verdict", "_step_compute_only", "_step_rc", "recompute_step"}
++    wanted_assigns = {"_STEP_GOOD", "_STEP_BAD", "_STEP_UNV"}
++    nodes: list[ast.stmt] = []
++    for node in mod.body:
++        if isinstance(node, ast.Assign):
++            if any(isinstance(t, ast.Name) and t.id in wanted_assigns for t in node.targets):
++                nodes.append(copy.deepcopy(node))
++        elif isinstance(node, ast.FunctionDef) and node.name in wanted_fns:
++            fn = copy.deepcopy(node)
++            fn.decorator_list = []
++            nodes.append(fn)
++    ns: dict[str, Any] = {
++        "__builtins__": __builtins__,
++        "os": os,
++        "re": __import__("re"),
++        "subprocess": subprocess,
++        "Path": Path,
++        "BIN": bin_dir,
++        "ENV": env,
++    }
++    compiled = compile(ast.Module(body=nodes, type_ignores=[]), str(MCP_SERVER), "exec")
++    exec(compiled, ns)
++    return ns
++
++
++class _BlockstreamHandler(http.server.BaseHTTPRequestHandler):
++    block_payload: bytes = b""
++
++    def do_GET(self) -> None:  # noqa: N802
++        if self.path.startswith("/api/block-height/"):
++            body = b"00000000000000000001blockhash"
++        elif self.path.startswith("/api/block/"):
++            body = self.block_payload
++        else:
++            self.send_response(404)
++            self.end_headers()
++            return
++        self.send_response(200)
++        self.send_header("Content-Type", "application/json")
++        self.send_header("Content-Length", str(len(body)))
++        self.end_headers()
++        self.wfile.write(body)
++
++    def log_message(self, format: str, *args: Any) -> None:
++        return
++
++
++class PrecedenceOutcomeUsageTests(unittest.TestCase):
++    def setUp(self) -> None:
++        self.tmp = Path(tempfile.mkdtemp())
++        self.bin_dir = self.tmp / "bin"
++        self.bin_dir.mkdir()
++        shutil.copy2(STEP, self.bin_dir / "recompute-step")
++
++        self.ots_called = self.tmp / "ots.called"
++        self.cast_called = self.tmp / "cast.called"
++        self.rpc_seen = self.tmp / "cast.rpc"
++        self.proof = self.tmp / "sample.ots"
++        self.proof.write_bytes(b"\x00")
++
++        self._set_ots_pending()
++        self._set_cast_tuple(EAS_TUPLE)
++
++    def tearDown(self) -> None:
++        shutil.rmtree(self.tmp)
++
++    def _set_ots_pending(self) -> None:
++        _write_exec(
++            self.tmp / "ots",
++            f"#!/bin/sh\necho 1 > '{self.ots_called}'\n"
++            "echo 'Pending confirmation in Bitcoin blockchain' >&2\nexit 1\n",
++        )
++
++    def _set_ots_anchored(self, root: str = MERKLE_ROOT) -> None:
++        _write_exec(
++            self.tmp / "ots",
++            f"#!/bin/sh\necho 1 > '{self.ots_called}'\n"
++            f"echo 'Success! Bitcoin block 955810 has merkleroot {root}' >&2\nexit 0\n",
++        )
++
++    def _set_cast_tuple(self, payload: str) -> None:
++        _write_exec(
++            self.tmp / "cast",
++            f"#!/bin/sh\necho 1 > '{self.cast_called}'\n"
++            f"printf '%s\\n' \"$*\" > '{self.rpc_seen}'\n"
++            f"printf '%s\\n' '{payload}'\nexit 0\n",
++        )
++
++    def _env(self, *, block_proxy: bool = True) -> dict[str, str]:
++        env = dict(os.environ, PATH=f"{self.tmp}:{os.environ.get('PATH', '')}")
++        if block_proxy:
++            env["HTTPS_PROXY"] = "http://127.0.0.1:1"
++            env["HTTP_PROXY"] = "http://127.0.0.1:1"
++        else:
++            env.pop("HTTPS_PROXY", None)
++            env.pop("HTTP_PROXY", None)
++            env["NO_PROXY"] = "127.0.0.1,localhost"
++        return env
++
++    def _reset_canaries(self) -> None:
++        self.ots_called.unlink(missing_ok=True)
++        self.cast_called.unlink(missing_ok=True)
++        self.rpc_seen.unlink(missing_ok=True)
++
++    def _run_cli(
++        self, *args: str, step_bin: Path | None = None, block_proxy: bool = True
++    ) -> subprocess.CompletedProcess[str]:
++        self._reset_canaries()
++        target = step_bin or (self.bin_dir / "recompute-step")
++        return subprocess.run(
++            ["bash", str(target), *args],
++            capture_output=True,
++            text=True,
++            env=self._env(block_proxy=block_proxy),
++            timeout=30,
++        )
++
++    def _run_mcp(
++        self,
++        recipe: str,
++        args: list[str],
++        *,
++        reversible: bool = False,
++        bin_dir: Path | None = None,
++        block_proxy: bool = True,
++    ) -> dict[str, Any]:
++        self._reset_canaries()
++        ns = _load_mcp_surface(bin_dir or self.bin_dir, self._env(block_proxy=block_proxy))
++        res: dict[str, Any] = ns["recompute_step"](recipe=recipe, args=args, reversible=reversible)
++        return res
++
++    def _assert_cli_usage_rejected(
++        self, proc: subprocess.CompletedProcess[str], canary: Path, label: str
++    ) -> None:
++        combined = proc.stdout + proc.stderr
++        self.assertEqual(proc.returncode, 64, f"{label}: want rc=64, got {proc.returncode}:\n{combined}")
++        self.assertFalse(canary.exists(), f"{label}: external tool ran before outcome validation")
++        self.assertIn("usage:", proc.stderr, f"{label}: missing usage diagnostic on stderr")
++        self.assertIn(str(MAX_UINT64), proc.stderr, f"{label}: usage did not state supported range")
++        self.assertNotIn("Traceback", combined, f"{label}: leaked Python traceback")
++        for marker in ("VERIFIED-BAD", "VERIFIED-GOOD", "UNVERIFIABLE"):
++            self.assertNotIn(marker, combined, f"{label}: bad usage emitted verdict marker {marker}")
++
++    def test_1_bad_and_out_of_range_outcomes_rejected_across_cli_and_mcp(self) -> None:
++        for bad in BAD_OUTCOMES:
++            with self.subTest(recipe="8263/precedence", outcome=bad[:24]):
++                p = self._run_cli("8263/precedence", DIGEST, "http://127.0.0.1:1/never-fetched.ots", bad)
++                self._assert_cli_usage_rejected(p, self.ots_called, f"CLI 8263 {bad[:24]!r}")
++
++                m = self._run_mcp("8263/precedence", [DIGEST, "http://127.0.0.1:1/never-fetched.ots", bad])
++                self.assertEqual((m["verdict"], m["pass"], m["gate"]), ("error", False, "error"), m)
++                self.assertFalse(self.ots_called.exists())
++
++            with self.subTest(recipe="eas/precedence", outcome=bad[:24]):
++                p = self._run_cli("eas/precedence", UID, bad)
++                self._assert_cli_usage_rejected(p, self.cast_called, f"CLI eas {bad[:24]!r}")
++
++                m = self._run_mcp("eas/precedence", [UID, bad])
++                self.assertEqual((m["verdict"], m["pass"], m["gate"]), ("error", False, "error"), m)
++                self.assertFalse(self.cast_called.exists())
++
++    def test_2_supported_range_boundaries_work_across_cli_and_mcp(self) -> None:
++        # eas/precedence with anchor_time = 1000:
++        #   omitted, ""+<rpc>, "2000", and "2^64-1" -> VERIFIED-GOOD / verified-good
++        #   "1000" (same block) and "0" (< 1000)    -> VERIFIED-BAD  / verified-bad
++        for args, want_rc, want_verdict in (
++            ([UID], 0, "verified-good"),
++            ([UID, "", "http://127.0.0.1:8545"], 0, "verified-good"),
++            ([UID, "2000"], 0, "verified-good"),
++            ([UID, str(MAX_UINT64)], 0, "verified-good"),
++            ([UID, "1000"], 1, "verified-bad"),
++            ([UID, "0"], 1, "verified-bad"),
++        ):
++            p = self._run_cli("eas/precedence", *args)
++            self.assertEqual(p.returncode, want_rc, p.stdout + p.stderr)
++            self.assertTrue(self.cast_called.exists())
++
++            m = self._run_mcp("eas/precedence", args)
++            self.assertEqual(m["verdict"], want_verdict, m)
++            self.assertEqual(m["pass"], want_rc == 0)
++
++        # 8263/precedence against a local HTTP stand-in explorer on a disposable copy:
++        #   outcome = 2^64-1 -> VERIFIED-GOOD / verified-good
++        #   outcome = 1000   -> VERIFIED-BAD  / verified-bad (same block_time = 1000)
++        #   outcome = 0      -> VERIFIED-BAD  / verified-bad
++        self._set_ots_anchored()
++        _BlockstreamHandler.block_payload = json.dumps(
++            {"merkle_root": MERKLE_ROOT, "timestamp": 1000}
++        ).encode("utf-8")
++        srv = http.server.HTTPServer(("127.0.0.1", 0), _BlockstreamHandler)
++        port = srv.server_port
++        t = threading.Thread(target=srv.serve_forever, daemon=True)
++        t.start()
++        try:
++            local_bin = self.tmp / "bin_local_explorer"
++            local_bin.mkdir()
++            patched = STEP.read_text(encoding="utf-8").replace(
++                "https://blockstream.info/api", f"http://127.0.0.1:{port}/api"
++            )
++            _write_exec(local_bin / "recompute-step", patched)
++
++            for outcome_arg, want_rc, want_verdict in (
++                (str(MAX_UINT64), 0, "verified-good"),
++                ("1000", 1, "verified-bad"),
++                ("0", 1, "verified-bad"),
++            ):
++                p = self._run_cli(
++                    "8263/precedence", DIGEST, str(self.proof), outcome_arg,
++                    step_bin=local_bin / "recompute-step", block_proxy=False,
++                )
++                self.assertEqual(p.returncode, want_rc, p.stdout + p.stderr)
++                m = self._run_mcp(
++                    "8263/precedence", [DIGEST, str(self.proof), outcome_arg],
++                    bin_dir=local_bin, block_proxy=False,
++                )
++                self.assertEqual(m["verdict"], want_verdict, m)
++        finally:
++            srv.shutdown()
++            srv.server_close()
++
++    def test_3_exit_1_without_verifier_verdict_cannot_become_verified_bad(self) -> None:
++        # A. CLI interface: malformed dependency payloads after the call must exit 2 (UNVERIFIABLE),
++        #    never exit 1 with a traceback.
++        self._set_cast_tuple("(0x00)")  # fewer than 8 fields -> previously IndexError exit 1
++        p_eas = self._run_cli("eas/precedence", UID, "2000")
++        self.assertEqual(p_eas.returncode, 2, p_eas.stdout + p_eas.stderr)
++        self.assertIn("UNVERIFIABLE", p_eas.stdout)
++        self.assertNotIn("VERIFIED-BAD", p_eas.stdout + p_eas.stderr)
++        m_eas = self._run_mcp("eas/precedence", [UID, "2000"])
++        self.assertEqual(m_eas["verdict"], "unverifiable", m_eas)
++
++        # 8263/precedence with explorer returning {} (missing merkle_root/timestamp) -> exit 2, never 1
++        self._set_ots_anchored()
++        _BlockstreamHandler.block_payload = b"{}"
++        srv = http.server.HTTPServer(("127.0.0.1", 0), _BlockstreamHandler)
++        port = srv.server_port
++        t = threading.Thread(target=srv.serve_forever, daemon=True)
++        t.start()
++        try:
++            local_bin = self.tmp / "bin_bad_explorer"
++            local_bin.mkdir()
++            patched = STEP.read_text(encoding="utf-8").replace(
++                "https://blockstream.info/api", f"http://127.0.0.1:{port}/api"
++            )
++            _write_exec(local_bin / "recompute-step", patched)
++            p_ots = self._run_cli(
++                "8263/precedence", DIGEST, str(self.proof), "2000",
++                step_bin=local_bin / "recompute-step", block_proxy=False,
++            )
++            self.assertEqual(p_ots.returncode, 2, p_ots.stdout + p_ots.stderr)
++            self.assertIn("UNVERIFIABLE", p_ots.stdout)
++            m_ots = self._run_mcp(
++                "8263/precedence", [DIGEST, str(self.proof), "2000"],
++                bin_dir=local_bin, block_proxy=False,
++            )
++            self.assertEqual(m_ots["verdict"], "unverifiable", m_ots)
++        finally:
++            srv.shutdown()
++            srv.server_close()
++
++        # B. Public MCP interface: even if `bin/recompute-step` itself exits 1 WITHOUT a verifier
++        #    verdict marker (simulated Python ValueError traceback, empty crash, repeated/conflicting
++        #    verdict lines), `recompute_step` MUST report `unverifiable`, NEVER `verified-bad`.
++        crash_bin = self.tmp / "bin_crash"
++        crash_bin.mkdir()
++        _write_exec(
++            crash_bin / "recompute-step",
++            "#!/usr/bin/env python3\n"
++            "import sys\n"
++            "print('→ 8263/precedence: started reading evidence...')\n"
++            "raise ValueError('Exceeds the limit (4300 digits) for integer string conversion')\n",
++        )
++        for recipe, args in (
++            ("8263/precedence", [DIGEST, str(self.proof), "9" * 4301]),
++            ("eas/precedence", [UID, "9" * 4301]),
++        ):
++            res_strict = self._run_mcp(recipe, args, bin_dir=crash_bin)
++            self.assertEqual(
++                (res_strict["verdict"], res_strict["pass"], res_strict["gate"]),
++                ("unverifiable", False, "fail-closed (defer/deny)"),
++                res_strict,
++            )
++            res_rev = self._run_mcp(recipe, args, reversible=True, bin_dir=crash_bin)
++            self.assertEqual(
++                (res_rev["verdict"], res_rev["pass"], res_rev["gate"]),
++                ("unverifiable", False, "annotate"),
++                res_rev,
++            )
++
++        # Direct unit table on _step_rc (ambiguous / repeated / missing / compute-only / genuine):
++        ns = _load_mcp_surface(self.bin_dir, self._env())
++        step_rc = ns["_step_rc"]
++        assert callable(step_rc)
++        for label, rc, out, recipe, rargs, want in (
++            ("genuine VERIFIED-BAD", 1, "✗ VERIFIED-BAD — anchor not strictly before", "8263/precedence", [DIGEST, "p", "10"], 1),
++            ("genuine MISMATCH", 1, "✗ MISMATCH — recomputed ≠ expected", "wyriwe/raw", ["0x00", "0x01"], 1),
++            ("exit 1 from traceback (no verdict)", 1, "→ eas/precedence\n", "eas/precedence", [UID, "9" * 4301], 2),
++            ("exit 1 mentioning VERIFIED-BAD mid-line", 1, "note: VERIFIED-BAD means x\n", "eas/precedence", [UID], 2),
++            ("exit 1 with repeated VERIFIED-BAD", 1, "✗ VERIFIED-BAD — a\n✗ VERIFIED-BAD — b", "eas/precedence", [UID], 2),
++            ("exit 1 with GOOD + BAD", 1, "✓ VERIFIED-GOOD — a\n✗ VERIFIED-BAD — b", "eas/precedence", [UID], 2),
++            ("exit 0 with VERIFIED-GOOD", 0, "✓ VERIFIED-GOOD — ok", "eas/precedence", [UID], 0),
++            ("exit 0 without verdict on precedence", 0, "→ eas/precedence\n", "eas/precedence", [UID], 2),
++            ("exit 0 compute-only 8004/agent-id", 0, "agentId: 0x00", "8004/agent-id", ["860"], 0),
++            ("exit 64 usage stays 64", 64, "", "8263/precedence", [DIGEST, "p", "bad"], 64),
++            ("exit 64 with stray verdict becomes 2", 64, "✗ VERIFIED-BAD — stray", "8263/precedence", [DIGEST, "p", "bad"], 2),
++            ("timeout None becomes 2", None, "", "8263/precedence", [DIGEST, "p"], 2),
++        ):
++            with self.subTest(case=label):
++                self.assertEqual(step_rc(rc, out, recipe, rargs), want)
++
++    def test_4_both_guards_are_load_bearing(self) -> None:
++        self._set_ots_pending()
++        self._set_cast_tuple(EAS_TUPLE)
++
++        # 1. Removing the 1..20-digit uint64 guard + post-entry int(outcome) reproduces the 4,301-digit bug:
++        src = STEP.read_text(encoding="utf-8")
++        self.assertEqual(src.count(GUARD), 2, "expected exact range guard in both precedence recipes")
++        sabotaged_dir = self.tmp / "bin_sabotaged"
++        sabotaged_dir.mkdir()
++        sabotaged_src = (
++            src.replace(GUARD, 'if not re.fullmatch(r"[0-9]+", outcome):')
++            .replace("    outcome_ts = int(outcome)", "    outcome_ts = 1")
++            .replace("strict = anchor_time < outcome_ts", "strict = anchor_time < int(outcome)")
++            .replace("except BaseException as e:\n    unverifiable", "except () as e:\n    unverifiable")
++        )
++        _write_exec(sabotaged_dir / "recompute-step", sabotaged_src)
++
++        # On Python with 4,300-digit int_max_str_digits, 4,301 digits crashes after calling `cast`!
++        env = self._env()
++        env["PYTHONINTMAXSTRDIGITS"] = "4300"
++        p = subprocess.run(
++            ["bash", str(sabotaged_dir / "recompute-step"), "eas/precedence", UID, "9" * 4301],
++            capture_output=True, text=True, env=env, timeout=30,
++        )
++        self.assertEqual(p.returncode, 1)
++        self.assertTrue(self.cast_called.exists())
++        self.assertIn("ValueError", p.stderr)
++
++        # Still: through the fixed MCP wrapper, even that sabotaged CLI exit 1 CANNOT become verified-bad!
++        m_guarded = self._run_mcp("eas/precedence", [UID, "9" * 4301], bin_dir=sabotaged_dir)
++        self.assertEqual(m_guarded["verdict"], "unverifiable", m_guarded)
++
++        # 2. And if `_step_rc` in mcp/server.py is bypassed, that crash DOES misclassify as verified-bad:
++        ns = _load_mcp_surface(sabotaged_dir, env)
++        ns["_step_rc"] = lambda rc, out, recipe="", args=(): rc  # bypass _step_rc
++        fn = ns["recompute_step"]
++        assert callable(fn)
++        m_unguarded = fn(recipe="eas/precedence", args=[UID, "9" * 4301], reversible=False)
++        self.assertEqual((m_unguarded["verdict"], m_unguarded["gate"]), ("verified-bad", "deny"))
++
++
++if __name__ == "__main__":
++    unittest.main()

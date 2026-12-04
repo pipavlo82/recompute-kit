@@ -1,0 +1,26 @@
+{
+  "initial_full": {
+    "exit": 2,
+    "pass": 44,
+    "not_run": 6,
+    "skipped": 2,
+    "missing_runtime": 2
+  },
+  "corrected_full": {
+    "exit": 0,
+    "pass": 46,
+    "not_run": 6,
+    "skipped": 2
+  },
+  "base_full": {
+    "exit": 0,
+    "pass": 46,
+    "not_run": 6,
+    "skipped": 2
+  },
+  "mcp_allowlist": {
+    "exit": 0,
+    "ok_lines": 176
+  },
+  "closing_heads_unchanged": true
+}

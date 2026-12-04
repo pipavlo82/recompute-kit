@@ -1,0 +1,39 @@
+[
+  {
+    "id": "81-membership",
+    "status": "CONFIRMED",
+    "verdict": "ITERATE",
+    "detail": "Latest #81 accepts unused note after digest repin; #100 rejects. Healthy controls pass."
+  },
+  {
+    "id": "100-token-repair",
+    "status": "CONFIRMED",
+    "verdict": "APPROVE_SCOPED",
+    "detail": "Full, bare, uppercase, prefix/suffix/middle, multiple occurrences and nonhex boundaries tested; 24/24 observations in normal/repeat/-O."
+  },
+  {
+    "id": "100-attribution-limit",
+    "status": "CONFIRMED",
+    "detail": "Membership-only, whole-file digest, other field same token and unrelated exception can PIN. Disclosed sensitivity limit, not field-level enforcement or new regression."
+  },
+  {
+    "id": "mutation-survivor",
+    "status": "SURVIVED",
+    "detail": "Selection-only substring reversion survives final-output controls because replacement retains boundary guard. Not a kill; no global equivalence claim."
+  },
+  {
+    "id": "public-wording",
+    "status": "PARTIALLY_CONFIRMED",
+    "detail": "Code docstring and success output narrow claim correctly; PR body and some negative diagnostics still use compares/enforcement language. Clarification proposed, not posted."
+  },
+  {
+    "id": "five-real-hashes",
+    "status": "NOT_ESTABLISHED",
+    "detail": "Own exact historical six inputs yield three PINNED, two calldata prefixes rejected, aggregate not pinned. Author exact five inputs unknown; historical exploration not silently rewritten."
+  },
+  {
+    "id": "stack-integration",
+    "status": "CONFIRMED_SCOPED",
+    "detail": "Only checker differs from current #81. Both 46/54 PASS,6 NOT RUN,2 SKIPPED. Runner/MCP/authorization files byte-identical across stack. 176 existing allowlist checks pass."
+  }
+]

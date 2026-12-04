@@ -1,0 +1,5 @@
+{
+  "pairs": 65536,
+  "mismatches": [],
+  "scope": "lexical boundary property, not semantic checker executions"
+}

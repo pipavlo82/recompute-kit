@@ -1,0 +1,12 @@
+{
+  "cases": 9,
+  "matches": 9,
+  "mutation_kills": 5,
+  "mutations": 5,
+  "documented_accounts": {
+    "DERIVED": 2,
+    "PINNED": 0,
+    "OUTSIDE_CI": 1,
+    "ONCHAIN": 3
+  }
+}

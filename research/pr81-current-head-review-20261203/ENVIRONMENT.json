@@ -1,0 +1,25 @@
+{
+  "python": "Python 3.12.3",
+  "bun": "1.4.4",
+  "pip_freeze": [
+    "attrs==26.1.0",
+    "gitdb==4.0.12",
+    "GitPython==3.2.1",
+    "jsonschema==4.26.0",
+    "jsonschema-specifications==2025.9.1",
+    "opentimestamps==0.5.0",
+    "opentimestamps-client==0.8.0",
+    "platformdirs==4.14.9",
+    "pycryptodome==4.6.0",
+    "pycryptodomex==3.24.2",
+    "PySocks==1.7.1",
+    "python-bitcoinlib==0.12.2",
+    "PyYAML==6.0.4",
+    "referencing==0.37.0",
+    "rfc8785==0.1.4",
+    "rpds-py==2026.9.1",
+    "smmap==5.0.3",
+    "typing_extensions==4.16.0"
+  ],
+  "ethers": "6.17.0"
+}

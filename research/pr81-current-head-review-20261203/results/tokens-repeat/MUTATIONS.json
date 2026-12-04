@@ -1,0 +1,46 @@
+[
+  {
+    "name": "substring_substitution",
+    "status": "KILLED",
+    "checks": [
+      {
+        "case": "full-compared",
+        "pinned": true,
+        "detail": "conformance/full-compared/vectors.json \u00b7 full-compared refutes with 0x34343434\u2026 replaced by 0x45454545\u2026"
+      },
+      {
+        "case": "prefix-note-Federico",
+        "pinned": true,
+        "detail": "conformance/prefix-note-Federico/vectors.json \u00b7 prefix-note-Federico refutes with 0x34343434\u2026 replaced by 0x45454545\u2026"
+      },
+      {
+        "case": "long-only-no-note",
+        "pinned": false,
+        "detail": "in no enforced vectors file"
+      }
+    ],
+    "scope": "end-to-end PINNED output, not just file-selection trace"
+  },
+  {
+    "name": "substring_selection",
+    "status": "SURVIVED",
+    "checks": [
+      {
+        "case": "full-compared",
+        "pinned": true,
+        "detail": "conformance/full-compared/vectors.json \u00b7 full-compared refutes with 0x34343434\u2026 replaced by 0x45454545\u2026"
+      },
+      {
+        "case": "prefix-note-Federico",
+        "pinned": false,
+        "detail": "conformance/prefix-note-Federico/vectors.json: after substitution: prefix-note-Federico: pass \u2014 no comparison is shown to read this hash"
+      },
+      {
+        "case": "long-only-no-note",
+        "pinned": false,
+        "detail": "conformance/long-only-no-note/vectors.json: conformance/long-only-no-note/vectors.json does not carry the hash as a whole token"
+      }
+    ],
+    "scope": "end-to-end PINNED output, not just file-selection trace"
+  }
+]

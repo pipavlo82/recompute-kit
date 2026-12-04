@@ -1,0 +1,28 @@
+{
+  "token_cases": 12,
+  "token_matches": 12,
+  "end_to_end_cases": 24,
+  "matches": 24,
+  "accounts_old": {
+    "DERIVED": 2,
+    "PINNED": 0,
+    "OUTSIDE_CI": 1,
+    "ONCHAIN": 3
+  },
+  "accounts_current": {
+    "DERIVED": 2,
+    "PINNED": 0,
+    "OUTSIDE_CI": 1,
+    "ONCHAIN": 3
+  },
+  "physical_mutations": [
+    {
+      "name": "substring_substitution",
+      "status": "KILLED"
+    },
+    {
+      "name": "substring_selection",
+      "status": "SURVIVED"
+    }
+  ]
+}

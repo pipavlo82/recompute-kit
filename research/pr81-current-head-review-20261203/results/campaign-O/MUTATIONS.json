@@ -1,0 +1,187 @@
+[
+  {
+    "name": "membership_only",
+    "status": "KILLED",
+    "runtime_error": false,
+    "checks": [
+      {
+        "case": "compares-target",
+        "expected": true,
+        "actual": true,
+        "detail": "conformance/compares-target/vectors.json \u00b7 compares-target refutes with 0x12121212\u2026 replaced by 0x23232323\u2026"
+      },
+      {
+        "case": "unused-note",
+        "expected": false,
+        "actual": true,
+        "detail": "conformance/unused-note/vectors.json \u00b7 after substitution: unused-note: pass \u2014 no comparison is shown to read this hash"
+      },
+      {
+        "case": "baseline-red",
+        "expected": false,
+        "actual": true,
+        "detail": "conformance/baseline-red/vectors.json \u00b7 the declaring check does not pass unmodified (baseline-red: SUITE), so a red after substitution would prove nothing"
+      },
+      {
+        "case": "DRIFT-not-refutation",
+        "expected": false,
+        "actual": false,
+        "detail": "after substitution: unused-note: DRIFT \u2014 no comparison is shown to read this hash"
+      },
+      {
+        "case": "RUNNER-not-refutation",
+        "expected": false,
+        "actual": true,
+        "detail": "conformance/compares-target/vectors.json \u00b7 after substitution: compares-target: UNVERIFIABLE \u2014 no comparison is shown to read this hash"
+      }
+    ]
+  },
+  {
+    "name": "repin_removed",
+    "status": "KILLED",
+    "runtime_error": false,
+    "checks": [
+      {
+        "case": "compares-target",
+        "expected": true,
+        "actual": false,
+        "detail": "conformance/compares-target/vectors.json: after substitution: compares-target: DRIFT \u2014 no comparison is shown to read this hash"
+      },
+      {
+        "case": "unused-note",
+        "expected": false,
+        "actual": false,
+        "detail": "conformance/unused-note/vectors.json: after substitution: unused-note: DRIFT \u2014 no comparison is shown to read this hash"
+      },
+      {
+        "case": "baseline-red",
+        "expected": false,
+        "actual": false,
+        "detail": "conformance/baseline-red/vectors.json: the declaring check does not pass unmodified (baseline-red: SUITE), so a red after substitution would prove nothing"
+      },
+      {
+        "case": "DRIFT-not-refutation",
+        "expected": false,
+        "actual": false,
+        "detail": "after substitution: unused-note: DRIFT \u2014 no comparison is shown to read this hash"
+      },
+      {
+        "case": "RUNNER-not-refutation",
+        "expected": false,
+        "actual": false,
+        "detail": "conformance/compares-target/vectors.json: after substitution: compares-target: DRIFT \u2014 no comparison is shown to read this hash"
+      }
+    ]
+  },
+  {
+    "name": "drift_counts",
+    "status": "KILLED",
+    "runtime_error": false,
+    "checks": [
+      {
+        "case": "compares-target",
+        "expected": true,
+        "actual": true,
+        "detail": "conformance/compares-target/vectors.json \u00b7 compares-target refutes with 0x12121212\u2026 replaced by 0x23232323\u2026"
+      },
+      {
+        "case": "unused-note",
+        "expected": false,
+        "actual": false,
+        "detail": "conformance/unused-note/vectors.json: after substitution: unused-note: pass \u2014 no comparison is shown to read this hash"
+      },
+      {
+        "case": "baseline-red",
+        "expected": false,
+        "actual": false,
+        "detail": "conformance/baseline-red/vectors.json: the declaring check does not pass unmodified (baseline-red: SUITE), so a red after substitution would prove nothing"
+      },
+      {
+        "case": "DRIFT-not-refutation",
+        "expected": false,
+        "actual": true,
+        "detail": "unused-note refutes with 0x12121212\u2026 replaced by 0x23232323\u2026"
+      },
+      {
+        "case": "RUNNER-not-refutation",
+        "expected": false,
+        "actual": false,
+        "detail": "conformance/compares-target/vectors.json: after substitution: compares-target: UNVERIFIABLE \u2014 no comparison is shown to read this hash"
+      }
+    ]
+  },
+  {
+    "name": "baseline_not_required",
+    "status": "KILLED",
+    "runtime_error": false,
+    "checks": [
+      {
+        "case": "compares-target",
+        "expected": true,
+        "actual": true,
+        "detail": "conformance/compares-target/vectors.json \u00b7 compares-target refutes with 0x12121212\u2026 replaced by 0x23232323\u2026"
+      },
+      {
+        "case": "unused-note",
+        "expected": false,
+        "actual": false,
+        "detail": "conformance/unused-note/vectors.json: after substitution: unused-note: pass \u2014 no comparison is shown to read this hash"
+      },
+      {
+        "case": "baseline-red",
+        "expected": false,
+        "actual": true,
+        "detail": "conformance/baseline-red/vectors.json \u00b7 baseline-red refutes with 0x12121212\u2026 replaced by 0x23232323\u2026"
+      },
+      {
+        "case": "DRIFT-not-refutation",
+        "expected": false,
+        "actual": false,
+        "detail": "after substitution: unused-note: DRIFT \u2014 no comparison is shown to read this hash"
+      },
+      {
+        "case": "RUNNER-not-refutation",
+        "expected": false,
+        "actual": false,
+        "detail": "conformance/compares-target/vectors.json: after substitution: compares-target: UNVERIFIABLE \u2014 no comparison is shown to read this hash"
+      }
+    ]
+  },
+  {
+    "name": "any_failure_counts",
+    "status": "KILLED",
+    "runtime_error": false,
+    "checks": [
+      {
+        "case": "compares-target",
+        "expected": true,
+        "actual": true,
+        "detail": "conformance/compares-target/vectors.json \u00b7 compares-target refutes with 0x12121212\u2026 replaced by 0x23232323\u2026"
+      },
+      {
+        "case": "unused-note",
+        "expected": false,
+        "actual": false,
+        "detail": "conformance/unused-note/vectors.json: after substitution: unused-note: pass \u2014 no comparison is shown to read this hash"
+      },
+      {
+        "case": "baseline-red",
+        "expected": false,
+        "actual": false,
+        "detail": "conformance/baseline-red/vectors.json: the declaring check does not pass unmodified (baseline-red: SUITE), so a red after substitution would prove nothing"
+      },
+      {
+        "case": "DRIFT-not-refutation",
+        "expected": false,
+        "actual": true,
+        "detail": "unused-note refutes with 0x12121212\u2026 replaced by 0x23232323\u2026"
+      },
+      {
+        "case": "RUNNER-not-refutation",
+        "expected": false,
+        "actual": true,
+        "detail": "conformance/compares-target/vectors.json \u00b7 compares-target refutes with 0x12121212\u2026 replaced by 0x23232323\u2026"
+      }
+    ]
+  }
+]

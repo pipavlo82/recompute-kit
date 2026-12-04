@@ -1,0 +1,10 @@
+[
+  {
+    "case": "base-full",
+    "exit": 0
+  },
+  {
+    "case": "current-repeat",
+    "exit": 0
+  }
+]
