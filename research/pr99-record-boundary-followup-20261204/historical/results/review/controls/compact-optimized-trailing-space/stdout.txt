@@ -1,0 +1,7 @@
+mutation                                     class   verdict   guards
+------------------------------------------------------------------------------
+trailing-space                               guard   KILLED    
+------------------------------------------------------------------------------
+killed 1 / survived 0 / crashed 0 / applied 1
+VERDICT: verified-good
+REF: none (not a git tree: nobody else can re-derive this run)

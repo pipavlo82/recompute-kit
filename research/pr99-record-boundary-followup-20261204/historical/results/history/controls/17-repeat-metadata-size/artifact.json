@@ -1,0 +1,15 @@
+{
+  "dir": "/tmp/pr99-dec4-history/controls/17-repeat-metadata-size/fixture",
+  "mutations_sha256": "30761d1e75b8be0d590f949cf71c276e2a2b1d43440f4558d1fe183d59c09286",
+  "results": [
+    {
+      "class": "guard",
+      "label": "metadata-size",
+      "must": "",
+      "verdict": "SURVIVED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "/tmp/pr99-dec4-venv/bin/python -B check.py",
+  "verdict": "verified-bad"
+}

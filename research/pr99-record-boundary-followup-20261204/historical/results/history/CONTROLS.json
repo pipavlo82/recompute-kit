@@ -1,0 +1,4124 @@
+[
+  {
+    "pr": 17,
+    "case": "plain-intended",
+    "mode": "normal",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387309642088386
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "plain-unrelated",
+    "mode": "normal",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387309762096550
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "stdout-witness-unrelated",
+    "mode": "normal",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387309882104714
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "different-assertion-plain",
+    "mode": "normal",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387309992112198
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "crash-no-witness",
+    "mode": "normal",
+    "verdict": "CRASHED",
+    "exit": 2,
+    "expected": "CRASHED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387310102119776
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "decorative",
+    "mode": "normal",
+    "verdict": "SURVIVED",
+    "exit": 1,
+    "expected": "SURVIVED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387310212127373
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "metadata-size",
+    "mode": "normal",
+    "verdict": "SURVIVED",
+    "exit": 1,
+    "expected": "SURVIVED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387310342136352
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "metadata-mtime",
+    "mode": "normal",
+    "verdict": "CRASHED",
+    "exit": 2,
+    "expected": "CRASHED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387310452143949
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "wrong-file",
+    "mode": "normal",
+    "verdict": "SURVIVED",
+    "exit": 1,
+    "expected": "SURVIVED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387310562151547
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "correct-semantic-token",
+    "mode": "normal",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387310682159835
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "missing-nonce-token",
+    "mode": "normal",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387310812168814
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "wrong-nonce-token",
+    "mode": "normal",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387310922176412
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "unrelated-current-token",
+    "mode": "normal",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387311042184727
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "wrong-assertion-current-token",
+    "mode": "normal",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387311152192424
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "stdout-current-token-crash",
+    "mode": "normal",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387311262200121
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "read-without-execution",
+    "mode": "normal",
+    "verdict": "SURVIVED",
+    "exit": 1,
+    "expected": "SURVIVED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387311382208518
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "different-version-executed",
+    "mode": "normal",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387311492216215
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "plain-intended",
+    "mode": "repeat",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387311612224611
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "plain-unrelated",
+    "mode": "repeat",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387311722232308
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "stdout-witness-unrelated",
+    "mode": "repeat",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387311832240005
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "different-assertion-plain",
+    "mode": "repeat",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387311952248402
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "crash-no-witness",
+    "mode": "repeat",
+    "verdict": "CRASHED",
+    "exit": 2,
+    "expected": "CRASHED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387312072256846
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "decorative",
+    "mode": "repeat",
+    "verdict": "SURVIVED",
+    "exit": 1,
+    "expected": "SURVIVED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387312182264630
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "metadata-size",
+    "mode": "repeat",
+    "verdict": "SURVIVED",
+    "exit": 1,
+    "expected": "SURVIVED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387312292272414
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "metadata-mtime",
+    "mode": "repeat",
+    "verdict": "CRASHED",
+    "exit": 2,
+    "expected": "CRASHED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387312402280197
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "wrong-file",
+    "mode": "repeat",
+    "verdict": "SURVIVED",
+    "exit": 1,
+    "expected": "SURVIVED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387312502287231
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "correct-semantic-token",
+    "mode": "repeat",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387312602294075
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "missing-nonce-token",
+    "mode": "repeat",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387312692300233
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "wrong-nonce-token",
+    "mode": "repeat",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387312802307761
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "unrelated-current-token",
+    "mode": "repeat",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387312902314604
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "wrong-assertion-current-token",
+    "mode": "repeat",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387312992320763
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "stdout-current-token-crash",
+    "mode": "repeat",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387313102328353
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "read-without-execution",
+    "mode": "repeat",
+    "verdict": "SURVIVED",
+    "exit": 1,
+    "expected": "SURVIVED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387313202335265
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "different-version-executed",
+    "mode": "repeat",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387313302342178
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "plain-intended",
+    "mode": "optimized",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387313632364988
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "plain-unrelated",
+    "mode": "optimized",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387314032392650
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "stdout-witness-unrelated",
+    "mode": "optimized",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387314442421239
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "different-assertion-plain",
+    "mode": "optimized",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387314862450525
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "crash-no-witness",
+    "mode": "optimized",
+    "verdict": "CRASHED",
+    "exit": 2,
+    "expected": "CRASHED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387315282479954
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "decorative",
+    "mode": "optimized",
+    "verdict": "SURVIVED",
+    "exit": 1,
+    "expected": "SURVIVED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387315702509462
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "metadata-size",
+    "mode": "optimized",
+    "verdict": "SURVIVED",
+    "exit": 1,
+    "expected": "SURVIVED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387316112538315
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "metadata-mtime",
+    "mode": "optimized",
+    "verdict": "CRASHED",
+    "exit": 2,
+    "expected": "CRASHED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387316542568725
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "wrong-file",
+    "mode": "optimized",
+    "verdict": "SURVIVED",
+    "exit": 1,
+    "expected": "SURVIVED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387316962598428
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "correct-semantic-token",
+    "mode": "optimized",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387317362626858
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "missing-nonce-token",
+    "mode": "optimized",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387317762655309
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "wrong-nonce-token",
+    "mode": "optimized",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387318182685243
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "unrelated-current-token",
+    "mode": "optimized",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387318612715979
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "wrong-assertion-current-token",
+    "mode": "optimized",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387319012744572
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "stdout-current-token-crash",
+    "mode": "optimized",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387319432774725
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "read-without-execution",
+    "mode": "optimized",
+    "verdict": "SURVIVED",
+    "exit": 1,
+    "expected": "SURVIVED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387319862805595
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 17,
+    "case": "different-version-executed",
+    "mode": "optimized",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387320282835821
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "plain-intended",
+    "mode": "normal",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387320482850234
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387320512852319
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "plain-unrelated",
+    "mode": "normal",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387320602858433
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387320632860471
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "stdout-witness-unrelated",
+    "mode": "normal",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387320732867264
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387320762869302
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "different-assertion-plain",
+    "mode": "normal",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387320862876094
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387320892878132
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "crash-no-witness",
+    "mode": "normal",
+    "verdict": "CRASHED",
+    "exit": 2,
+    "expected": "CRASHED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387320992884925
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387321022886966
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "decorative",
+    "mode": "normal",
+    "verdict": "SURVIVED",
+    "exit": 1,
+    "expected": "SURVIVED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387321122893782
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387321152895827
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "metadata-size",
+    "mode": "normal",
+    "verdict": "SURVIVED",
+    "exit": 1,
+    "expected": "SURVIVED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387321252902644
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387321272904007
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "metadata-mtime",
+    "mode": "normal",
+    "verdict": "CRASHED",
+    "exit": 2,
+    "expected": "CRASHED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387321372910824
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387321402912869
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "wrong-file",
+    "mode": "normal",
+    "verdict": "UNVERIFIABLE",
+    "exit": 2,
+    "expected": "UNVERIFIABLE",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387321502919685
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "correct-semantic-token",
+    "mode": "normal",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387321602926502
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387321632928547
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "missing-nonce-token",
+    "mode": "normal",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387321732935363
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387321762937408
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "wrong-nonce-token",
+    "mode": "normal",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387321862944225
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387321892946270
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "unrelated-current-token",
+    "mode": "normal",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387321992953087
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387322012954450
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "wrong-assertion-current-token",
+    "mode": "normal",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387322122961971
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387322152964023
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "stdout-current-token-crash",
+    "mode": "normal",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387322253064672
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387322283066767
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "read-without-execution",
+    "mode": "normal",
+    "verdict": "SURVIVED",
+    "exit": 1,
+    "expected": "SURVIVED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387322403075146
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387322443077940
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "different-version-executed",
+    "mode": "normal",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387322553085621
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387322583087716
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "plain-intended",
+    "mode": "repeat",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387322693095397
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387322733098190
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "plain-unrelated",
+    "mode": "repeat",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387322833105173
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387322863107268
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "stdout-witness-unrelated",
+    "mode": "repeat",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387322973114949
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387323003117878
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "different-assertion-plain",
+    "mode": "repeat",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387323103114006
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387323133112845
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "crash-no-witness",
+    "mode": "repeat",
+    "verdict": "CRASHED",
+    "exit": 2,
+    "expected": "CRASHED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387323243108587
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387323283107039
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "decorative",
+    "mode": "repeat",
+    "verdict": "SURVIVED",
+    "exit": 1,
+    "expected": "SURVIVED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387323403102393
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387323443100845
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "metadata-size",
+    "mode": "repeat",
+    "verdict": "SURVIVED",
+    "exit": 1,
+    "expected": "SURVIVED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387323563096200
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387323593095038
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "metadata-mtime",
+    "mode": "repeat",
+    "verdict": "CRASHED",
+    "exit": 2,
+    "expected": "CRASHED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387323703090780
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387323733089619
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "wrong-file",
+    "mode": "repeat",
+    "verdict": "UNVERIFIABLE",
+    "exit": 2,
+    "expected": "UNVERIFIABLE",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387323853084974
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "correct-semantic-token",
+    "mode": "repeat",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387323963080715
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387323993079554
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "missing-nonce-token",
+    "mode": "repeat",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387324093076799
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387324123076045
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "wrong-nonce-token",
+    "mode": "repeat",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387324233073279
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387324263072525
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "unrelated-current-token",
+    "mode": "repeat",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387324373069759
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387324413068754
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "wrong-assertion-current-token",
+    "mode": "repeat",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387324513066239
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387324543065485
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "stdout-current-token-crash",
+    "mode": "repeat",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387324643062971
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387324673062216
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "read-without-execution",
+    "mode": "repeat",
+    "verdict": "SURVIVED",
+    "exit": 1,
+    "expected": "SURVIVED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387324783059451
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387324803058948
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "different-version-executed",
+    "mode": "repeat",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387324903056434
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387324933055679
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "plain-intended",
+    "mode": "optimized",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387325263050377
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387325393048652
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "plain-unrelated",
+    "mode": "optimized",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387325833042813
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387325953041220
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "stdout-witness-unrelated",
+    "mode": "optimized",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387326403039322
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387326553038890
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "different-assertion-plain",
+    "mode": "optimized",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387327013037584
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387327143038390
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "crash-no-witness",
+    "mode": "optimized",
+    "verdict": "CRASHED",
+    "exit": 2,
+    "expected": "CRASHED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387327583041121
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387327713041927
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "decorative",
+    "mode": "optimized",
+    "verdict": "SURVIVED",
+    "exit": 1,
+    "expected": "SURVIVED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387328143045647
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387328263047346
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "metadata-size",
+    "mode": "optimized",
+    "verdict": "SURVIVED",
+    "exit": 1,
+    "expected": "SURVIVED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387328743055149
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387328863057354
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "metadata-mtime",
+    "mode": "optimized",
+    "verdict": "CRASHED",
+    "exit": 2,
+    "expected": "CRASHED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387329283066966
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387329393069753
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "wrong-file",
+    "mode": "optimized",
+    "verdict": "UNVERIFIABLE",
+    "exit": 2,
+    "expected": "UNVERIFIABLE",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387329813080393
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "correct-semantic-token",
+    "mode": "optimized",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387330243092702
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387330353096158
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "missing-nonce-token",
+    "mode": "optimized",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387330773109356
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387330893113127
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "wrong-nonce-token",
+    "mode": "optimized",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387331313127936
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387331443132713
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "unrelated-current-token",
+    "mode": "optimized",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387331853147781
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387331983152559
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "wrong-assertion-current-token",
+    "mode": "optimized",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387332483173137
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387332613178520
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "stdout-current-token-crash",
+    "mode": "optimized",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387333063197370
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387333183202829
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "read-without-execution",
+    "mode": "optimized",
+    "verdict": "SURVIVED",
+    "exit": 1,
+    "expected": "SURVIVED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387333593221481
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387333703226485
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 70,
+    "case": "different-version-executed",
+    "mode": "optimized",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": false,
+    "caller_not_inherited": false,
+    "observations": [
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 51,
+        "mtime": 1796387334133246484
+      },
+      {
+        "nonce": "caller-must-not-propagate",
+        "size": 6,
+        "mtime": 1796387334243251881
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "plain-intended",
+    "mode": "normal",
+    "verdict": "CRASHED",
+    "exit": 2,
+    "expected": "CRASHED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "1c4a2c396e68b034c06e974398d3d364",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "3ed0e97826694b80e1226c6ae7b713a6",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "ea0fc30f90144a236b997f97dfffdd21",
+        "size": 6,
+        "mtime": 1796387334463262674
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "plain-unrelated",
+    "mode": "normal",
+    "verdict": "CRASHED",
+    "exit": 2,
+    "expected": "CRASHED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "16376eb8f2859b146b049fbb5f7e6993",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "7e1bd46e71109c7c4d77bae3d2d260a7",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "426ef4d73e8b63ed371a3e71ecc12f8b",
+        "size": 6,
+        "mtime": 1796387334593269052
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "stdout-witness-unrelated",
+    "mode": "normal",
+    "verdict": "CRASHED",
+    "exit": 2,
+    "expected": "CRASHED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "34b0c47351ae7c6ca0c392b22c6e852e",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "06767131c0fa0c8ebc0cc8bcd9040714",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "806f85522d983a4b8c19b4e5fcc2d810",
+        "size": 6,
+        "mtime": 1796387334733275921
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "different-assertion-plain",
+    "mode": "normal",
+    "verdict": "CRASHED",
+    "exit": 2,
+    "expected": "CRASHED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "63c170365ff5415555be91c246e7492b",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "5bac0088ba25f4e42619169e1bd2e802",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "c6be6971a179e91f045c48999c5e976a",
+        "size": 6,
+        "mtime": 1796387334863282299
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "crash-no-witness",
+    "mode": "normal",
+    "verdict": "CRASHED",
+    "exit": 2,
+    "expected": "CRASHED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "7e49da5da121a1cc9299e89bd5896e63",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "58b6d9b3c8e68c0024de9b8084c3b399",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "5ba975151fdfca3eb40f639d5fd08e1a",
+        "size": 6,
+        "mtime": 1796387334993288677
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "decorative",
+    "mode": "normal",
+    "verdict": "SURVIVED",
+    "exit": 1,
+    "expected": "SURVIVED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "4ed8e130c1892193a56fd0d7e8b27370",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "cf67d4950aef6465f7327b929007cf82",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "27e03c2f20f1939e279224e6c738082b",
+        "size": 6,
+        "mtime": 1796387335123295407
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "metadata-size",
+    "mode": "normal",
+    "verdict": "UNVERIFIABLE",
+    "exit": 2,
+    "expected": "UNVERIFIABLE",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "a29eaa4fbb73170cfdb5548f0555c7c4",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "df95929cc24134a42bb9d11f9d97799a",
+        "size": 6,
+        "mtime": 1600000000123456789
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "metadata-mtime",
+    "mode": "normal",
+    "verdict": "UNVERIFIABLE",
+    "exit": 2,
+    "expected": "UNVERIFIABLE",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "0438a29aa02545a8a585e13497e6417a",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "d7dcaf7acbf331f4cb1b33d4e5bea2a4",
+        "size": 6,
+        "mtime": 1600000000123456789
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "wrong-file",
+    "mode": "normal",
+    "verdict": "UNVERIFIABLE",
+    "exit": 2,
+    "expected": "UNVERIFIABLE",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "bdd65e813cd5e124ec43ba82b1ca8f2d",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "17f5bb57d85369cbe890ecd7dea6f9fc",
+        "size": 6,
+        "mtime": 1600000000123456789
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "correct-semantic-token",
+    "mode": "normal",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "ebb59ae4bb834f2acfcf0293ec3427d9",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "43e7eaf597d607d00335aebe020147c5",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "8a11795906d9e2c878d6a82a593d9488",
+        "size": 6,
+        "mtime": 1796387335553317846
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "missing-nonce-token",
+    "mode": "normal",
+    "verdict": "CRASHED",
+    "exit": 2,
+    "expected": "CRASHED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "adb1d96d1bcfc1da52b2232412f9d86c",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "24089ee6d44cad639a68f6d9b7d66b36",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "da4bda6803b5c51178ec5a82022ebf01",
+        "size": 6,
+        "mtime": 1796387335683324630
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "wrong-nonce-token",
+    "mode": "normal",
+    "verdict": "CRASHED",
+    "exit": 2,
+    "expected": "CRASHED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "4f4a0dd8403a4454bd6bdd8a745b2d8d",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "c36e07b0055276fefa16dde1c9841b79",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "c72c8e5e486c124e9ef8c0770004030b",
+        "size": 6,
+        "mtime": 1796387335813331414
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "unrelated-current-token",
+    "mode": "normal",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "769cdd99ab9a967b29ad57e923a07080",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "7cc958f5031a954ac93058553309841f",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "38bab14866f99fb387f996429444cec5",
+        "size": 6,
+        "mtime": 1796387335943338198
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "wrong-assertion-current-token",
+    "mode": "normal",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "0252054311ebe323a7586d223a844b07",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "bc3c228e52b1d85d52d3a5e886229840",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "14632d028c2779021e0dfff4b9acff7c",
+        "size": 6,
+        "mtime": 1796387336073345153
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "stdout-current-token-crash",
+    "mode": "normal",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "9b486091625329f3acd77408d846170b",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "0821be82eb9abc5e98c9fe52396bc302",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "93f0a421369b9428799a833184525498",
+        "size": 6,
+        "mtime": 1796387336203352292
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "read-without-execution",
+    "mode": "normal",
+    "verdict": "SURVIVED",
+    "exit": 1,
+    "expected": "SURVIVED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "804cfb74ba8008beae86afb98c5f90fb",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "4a79ab98619ea7e4fa9a1746bab30def",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "066ccfe44ce353f405cbb44a75e08cb8",
+        "size": 6,
+        "mtime": 1796387336333359431
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "different-version-executed",
+    "mode": "normal",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "f62799863a7444db07e78ebdd223691e",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "106e890b58c87236d8e3219e614b7e3e",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "d95e379404d5f2770a154cc373b6e715",
+        "size": 6,
+        "mtime": 1796387336453366022
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "plain-intended",
+    "mode": "repeat",
+    "verdict": "CRASHED",
+    "exit": 2,
+    "expected": "CRASHED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "b4d3cb0309f9c015e40116b3428dbc6a",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "ba3a1a0eb7217103d68a2c2afdbc5fb5",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "df47ea05ee8256bbccae8c55bc57b9da",
+        "size": 6,
+        "mtime": 1796387336583373519
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "plain-unrelated",
+    "mode": "repeat",
+    "verdict": "CRASHED",
+    "exit": 2,
+    "expected": "CRASHED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "d3b8a67848989152cda940c5b5cf2d16",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "dbcbad25b68c22c85c2f9f34b6585955",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "9f2fd4f154143896525661d8a11e073a",
+        "size": 6,
+        "mtime": 1796387336723381938
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "stdout-witness-unrelated",
+    "mode": "repeat",
+    "verdict": "CRASHED",
+    "exit": 2,
+    "expected": "CRASHED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "0f3c6b495c13f6581d16fac0b67df7ed",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "3085c60fd2b3a2843aeda4c700617141",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "f10a039e53c44ee57f8aa1ec0e709d3f",
+        "size": 6,
+        "mtime": 1796387336863390357
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "different-assertion-plain",
+    "mode": "repeat",
+    "verdict": "CRASHED",
+    "exit": 2,
+    "expected": "CRASHED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "b2a07d918245a6c891a437287ed73a51",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "35c7f71d007c9342fac4ada6769814d9",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "f2d457def4aa1d5e9eb5c26a61d35283",
+        "size": 6,
+        "mtime": 1796387337003398759
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "crash-no-witness",
+    "mode": "repeat",
+    "verdict": "CRASHED",
+    "exit": 2,
+    "expected": "CRASHED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "a54c91c6057fd7134cb6df3912ccedac",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "e6062efc4fd96e8f6439cf3ddbde16d8",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "8cb515e2ce622c98ac882f90c6d78b01",
+        "size": 6,
+        "mtime": 1796387337133406888
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "decorative",
+    "mode": "repeat",
+    "verdict": "SURVIVED",
+    "exit": 1,
+    "expected": "SURVIVED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "b44443ad0f26228127f51dba0eaeb082",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "8ec1c5ed86e9bb353d37e145b4b840a2",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "3876fbc38a263153b0f62ce46ba799e4",
+        "size": 6,
+        "mtime": 1796387337263415016
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "metadata-size",
+    "mode": "repeat",
+    "verdict": "UNVERIFIABLE",
+    "exit": 2,
+    "expected": "UNVERIFIABLE",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "93a9695d3389b689f299ef14710addc7",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "4ed5a717977e8f84b4ff04b2577084a3",
+        "size": 6,
+        "mtime": 1600000000123456789
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "metadata-mtime",
+    "mode": "repeat",
+    "verdict": "UNVERIFIABLE",
+    "exit": 2,
+    "expected": "UNVERIFIABLE",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "3e40c7c0c6a6c84cf7ac1224b6c76dc7",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "f3e0ee946ad2474e053b9ec4b1d3059a",
+        "size": 6,
+        "mtime": 1600000000123456789
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "wrong-file",
+    "mode": "repeat",
+    "verdict": "UNVERIFIABLE",
+    "exit": 2,
+    "expected": "UNVERIFIABLE",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "e415a97afa8f962379307ad251adaf76",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "cbd0496c69be36ad8e1b19d247d179af",
+        "size": 6,
+        "mtime": 1600000000123456789
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "correct-semantic-token",
+    "mode": "repeat",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "9e08481bae8cf7f063dfa814c015a00b",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "0994546f4d8cf1766d787d0077adb9fc",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "8a4574946cc6639b2be0b9b6d9e99113",
+        "size": 6,
+        "mtime": 1796387337703442529
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "missing-nonce-token",
+    "mode": "repeat",
+    "verdict": "CRASHED",
+    "exit": 2,
+    "expected": "CRASHED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "4fd546667a18c567b1390328bcd49d69",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "af96a6709db194c833e5e32f2b20af0c",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "423b3a2b1367889cb92890908c84cd8e",
+        "size": 6,
+        "mtime": 1796387337833450658
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "wrong-nonce-token",
+    "mode": "repeat",
+    "verdict": "CRASHED",
+    "exit": 2,
+    "expected": "CRASHED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "f5be09d770e4be8669dbbeaca2e6bf8c",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "25bafe07a672f0d0c16e76874ed3dd41",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "4685fe745755a4d858aaefd836e9cfcf",
+        "size": 6,
+        "mtime": 1796387337963458787
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "unrelated-current-token",
+    "mode": "repeat",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "03e8ad572f015a628cd461857682a9be",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "72d55328809fffbb106d90e698fd7e97",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "a4dcb7f2c689b82f4b56a74685e6e8b9",
+        "size": 6,
+        "mtime": 1796387338093467088
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "wrong-assertion-current-token",
+    "mode": "repeat",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "0a14ee1d2ae4763ab2c9ad453ca8f7fe",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "4b37037e88e871e62d7c79f8e7882848",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "924b0f4c1736eabb9ff66182cca8d078",
+        "size": 6,
+        "mtime": 1796387338223475489
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "stdout-current-token-crash",
+    "mode": "repeat",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "258483a0c705b29f950004d6672d581e",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "8dd6aa072d3d22e08cdf03075a72f33d",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "d1e959c10d31f53f87c59e483a3b938d",
+        "size": 6,
+        "mtime": 1796387338373485182
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "read-without-execution",
+    "mode": "repeat",
+    "verdict": "SURVIVED",
+    "exit": 1,
+    "expected": "SURVIVED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "1d43bd1a89b9056a335c6d83bc21172e",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "86d9b20be6ea647a41e01be14ecf86a3",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "a007da436981ec2d9ac9e54a40b428a3",
+        "size": 6,
+        "mtime": 1796387338513494229
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "different-version-executed",
+    "mode": "repeat",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "5bde75ee9610900e21d22fc71f763f7b",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "115c153cf3b204bb0934ba5518abaee4",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "4fea1e462f3d288044a1d14a7f79775d",
+        "size": 6,
+        "mtime": 1796387338633501984
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "plain-intended",
+    "mode": "optimized",
+    "verdict": "CRASHED",
+    "exit": 2,
+    "expected": "CRASHED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "d3d80cc0500d50650f93fd5019905782",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "799f22af0403771e414ba6d7f66b21b3",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "f1f8ef35f2ab97564e1087d0c314d5da",
+        "size": 6,
+        "mtime": 1796387339073530532
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "plain-unrelated",
+    "mode": "optimized",
+    "verdict": "CRASHED",
+    "exit": 2,
+    "expected": "CRASHED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "715d4b82326f6880873d55dc91cbb125",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "b84addf927b714487eb6d676a026be4e",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "adf3ce87dc85f5d4feb92e6949e832f0",
+        "size": 6,
+        "mtime": 1796387339593565087
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "stdout-witness-unrelated",
+    "mode": "optimized",
+    "verdict": "CRASHED",
+    "exit": 2,
+    "expected": "CRASHED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "6627d2aec478ff4467633bae924a9e9e",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "ad934071ffc66b25dc5d0b7bbc6d7692",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "32221275ce97da6ea6e581b5eb3b3ec5",
+        "size": 6,
+        "mtime": 1796387340153602529
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "different-assertion-plain",
+    "mode": "optimized",
+    "verdict": "CRASHED",
+    "exit": 2,
+    "expected": "CRASHED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "264abe929f0a26c94b1fab7462c67ca9",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "66d7046338422dd51fc69e65cf8e7eba",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "f84abdf7b4871c61ad08bb8322975755",
+        "size": 6,
+        "mtime": 1796387340683638597
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "crash-no-witness",
+    "mode": "optimized",
+    "verdict": "CRASHED",
+    "exit": 2,
+    "expected": "CRASHED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "b91c44ef6846040f5ac6812836083846",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "70c7e5ff7abe0b0bc41beea64719a13c",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "f3e441887a657577a756b1c93a60fac3",
+        "size": 6,
+        "mtime": 1796387341223675645
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "decorative",
+    "mode": "optimized",
+    "verdict": "SURVIVED",
+    "exit": 1,
+    "expected": "SURVIVED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "5e8e5b56489563bab1bcae583fcff1dc",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "5a0345c04f7d6f76d361b855662cebe5",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "688ae0b97ae4d10879dc394f3567009c",
+        "size": 6,
+        "mtime": 1796387341753712456
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "metadata-size",
+    "mode": "optimized",
+    "verdict": "UNVERIFIABLE",
+    "exit": 2,
+    "expected": "UNVERIFIABLE",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "21bdae03063215175ed12dfcad294e4c",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "9ef473a1f4bd2000ab6f3287bbb470fc",
+        "size": 6,
+        "mtime": 1600000000123456789
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "metadata-mtime",
+    "mode": "optimized",
+    "verdict": "UNVERIFIABLE",
+    "exit": 2,
+    "expected": "UNVERIFIABLE",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "bb3969bc72c21aa8802745fbe6672cd1",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "fde4cd060f4e32fff8ec9ea671315b33",
+        "size": 6,
+        "mtime": 1600000000123456789
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "wrong-file",
+    "mode": "optimized",
+    "verdict": "UNVERIFIABLE",
+    "exit": 2,
+    "expected": "UNVERIFIABLE",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "e3b7f499984bfa1a92825186203cd261",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "055134a5108650700d6a03d2f5c72c8e",
+        "size": 6,
+        "mtime": 1600000000123456789
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "correct-semantic-token",
+    "mode": "optimized",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "70dab184309aaca1b5031b8a7cf6fdc4",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "de19c2ac315adc38e6dce87f2e4cb572",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "84286c7cec2bed95ccc65b244d26b972",
+        "size": 6,
+        "mtime": 1796387343633845691
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "missing-nonce-token",
+    "mode": "optimized",
+    "verdict": "CRASHED",
+    "exit": 2,
+    "expected": "CRASHED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "cb0e07a76bd6c9074f8fac05b144ee76",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "a87f58636e260f083c2e10beb8d2cb7a",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "3e8e88e6e99b170f40c29ea15a9050ba",
+        "size": 6,
+        "mtime": 1796387344203886773
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "wrong-nonce-token",
+    "mode": "optimized",
+    "verdict": "CRASHED",
+    "exit": 2,
+    "expected": "CRASHED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "ebbbd7f51c09a2de9731b047b4db6606",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "20e579814eb01430d1e7acc8b9f4c619",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "85ed89b812bc2452fb9e4bbf3dba8d49",
+        "size": 6,
+        "mtime": 1796387344763925568
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "unrelated-current-token",
+    "mode": "optimized",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "458ef003cda1f0df8e57582e050b32c2",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "5d6d7421fd75299611d8f106ab2d31d7",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "88da7b56faa33e73b8d17aaeb2ac2cd5",
+        "size": 6,
+        "mtime": 1796387345303960732
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "wrong-assertion-current-token",
+    "mode": "optimized",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "ea0ef21c7b3ab3a9f172a81456ce4c19",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "d2d066fcd2c67700e22c079afdc3f396",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "496686030662477118eabe657a460b55",
+        "size": 6,
+        "mtime": 1796387345833995443
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "stdout-current-token-crash",
+    "mode": "optimized",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "45319ae1e023a353fdd8ddf72f701d63",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "6688ffe4f7921b794869e7363fbeacab",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "cd412ebb53a05d3a9970066cce9191a2",
+        "size": 6,
+        "mtime": 1796387346344029084
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "read-without-execution",
+    "mode": "optimized",
+    "verdict": "SURVIVED",
+    "exit": 1,
+    "expected": "SURVIVED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "6973611cc746a20d61c2465d6a78fde1",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "bee21dbcad4a5042a2414feb287391d2",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "0953cbdcb2e58c7eb96d75b423e0d3f9",
+        "size": 6,
+        "mtime": 1796387346924067487
+      }
+    ],
+    "source_unchanged": true
+  },
+  {
+    "pr": 99,
+    "case": "different-version-executed",
+    "mode": "optimized",
+    "verdict": "KILLED",
+    "exit": 0,
+    "expected": "KILLED",
+    "match": true,
+    "nonce_unique": true,
+    "caller_not_inherited": true,
+    "observations": [
+      {
+        "nonce": "373d3f9b268dd154876bc15d4c02f37f",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "6f530e572b671f4aa82e501ce9b221ae",
+        "size": 6,
+        "mtime": 1600000000123456789
+      },
+      {
+        "nonce": "9e680cfe69b51381627894ef1d72c10a",
+        "size": 6,
+        "mtime": 1796387347454102859
+      }
+    ],
+    "source_unchanged": true
+  }
+]

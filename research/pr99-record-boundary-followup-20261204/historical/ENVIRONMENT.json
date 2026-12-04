@@ -1,0 +1,20 @@
+{
+  "python": "Python 3.12.3",
+  "pip_freeze": [
+    "attrs==26.1.0",
+    "iniconfig==2.3.1",
+    "jsonschema==4.26.0",
+    "jsonschema-specifications==2025.9.1",
+    "packaging==26.4",
+    "pluggy==1.7.0",
+    "pycryptodome==4.7.0",
+    "Pygments==2.21.0",
+    "pytest==9.0.3",
+    "referencing==0.37.0",
+    "rfc8785==0.1.4",
+    "rpds-py==2026.9.1",
+    "typing_extensions==4.16.0"
+  ],
+  "bun": "1.4.4",
+  "docker_image": "sha256:0a9f3dc82a91b5c7aa80ac53bda0908e01eb18bf5b4da4d931e773a8b82dd2b0"
+}

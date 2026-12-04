@@ -1,0 +1,15 @@
+{
+  "dir": "/tmp/pr99-dec4-history/controls/17-normal-wrong-file/fixture",
+  "mutations_sha256": "9a9c5749eb8cb79b04ff81a4eae4e1e194d4feb7438d96fc3812550341657333",
+  "results": [
+    {
+      "class": "guard",
+      "label": "wrong-file",
+      "must": "",
+      "verdict": "SURVIVED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "/tmp/pr99-dec4-venv/bin/python -B check.py",
+  "verdict": "verified-bad"
+}

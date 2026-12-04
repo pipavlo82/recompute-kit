@@ -1,0 +1,2189 @@
+[
+  {
+    "version": "compact",
+    "case": "exact",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "plain-python",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "pytest-frame",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "unittest-frame",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "tab-frame",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "witness-prefix",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "glued-prefix",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "colon-glued",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "trailing-text",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "trailing-space",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "trailing-tab",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "split-stream",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "wrong-nonce",
+    "mode": "normal",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "absent-nonce",
+    "mode": "normal",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "stale-nonce",
+    "mode": "normal",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "embedded_in_log",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "log-midline",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "unrelated-exception-tail",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "stdout-token-unrelated-stderr",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "exit-zero-token",
+    "mode": "normal",
+    "actual": "SURVIVED",
+    "expected": "SURVIVED",
+    "exit": 1,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "witness-LF",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "witness-CR",
+    "mode": "normal",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "record-CRLF",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "bare-CR-midline",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "multiple-CR",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "actual-pytest",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "actual-unittest",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "exact",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "plain-python",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "pytest-frame",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "unittest-frame",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "tab-frame",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "witness-prefix",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "glued-prefix",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "colon-glued",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "trailing-text",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "trailing-space",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "trailing-tab",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "split-stream",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "wrong-nonce",
+    "mode": "repeat",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "absent-nonce",
+    "mode": "repeat",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "stale-nonce",
+    "mode": "repeat",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "embedded_in_log",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "log-midline",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "unrelated-exception-tail",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "stdout-token-unrelated-stderr",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "exit-zero-token",
+    "mode": "repeat",
+    "actual": "SURVIVED",
+    "expected": "SURVIVED",
+    "exit": 1,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "witness-LF",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "witness-CR",
+    "mode": "repeat",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "record-CRLF",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "bare-CR-midline",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "multiple-CR",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "actual-pytest",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "actual-unittest",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "exact",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "plain-python",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "pytest-frame",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "unittest-frame",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "tab-frame",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "witness-prefix",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "glued-prefix",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "colon-glued",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "trailing-text",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "trailing-space",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "trailing-tab",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "split-stream",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "wrong-nonce",
+    "mode": "optimized",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "absent-nonce",
+    "mode": "optimized",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "stale-nonce",
+    "mode": "optimized",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "embedded_in_log",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "log-midline",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "unrelated-exception-tail",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "stdout-token-unrelated-stderr",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "exit-zero-token",
+    "mode": "optimized",
+    "actual": "SURVIVED",
+    "expected": "SURVIVED",
+    "exit": 1,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "witness-LF",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "witness-CR",
+    "mode": "optimized",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "record-CRLF",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "bare-CR-midline",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "multiple-CR",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "actual-pytest",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "compact",
+    "case": "actual-unittest",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "exact",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "plain-python",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "pytest-frame",
+    "mode": "normal",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "unittest-frame",
+    "mode": "normal",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "tab-frame",
+    "mode": "normal",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "witness-prefix",
+    "mode": "normal",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "glued-prefix",
+    "mode": "normal",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "colon-glued",
+    "mode": "normal",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "trailing-text",
+    "mode": "normal",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "trailing-space",
+    "mode": "normal",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "trailing-tab",
+    "mode": "normal",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "split-stream",
+    "mode": "normal",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "wrong-nonce",
+    "mode": "normal",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "absent-nonce",
+    "mode": "normal",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "stale-nonce",
+    "mode": "normal",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "embedded_in_log",
+    "mode": "normal",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "log-midline",
+    "mode": "normal",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "unrelated-exception-tail",
+    "mode": "normal",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "stdout-token-unrelated-stderr",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "exit-zero-token",
+    "mode": "normal",
+    "actual": "SURVIVED",
+    "expected": "SURVIVED",
+    "exit": 1,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "witness-LF",
+    "mode": "normal",
+    "actual": "UNVERIFIABLE",
+    "expected": "UNVERIFIABLE",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "witness-CR",
+    "mode": "normal",
+    "actual": "UNVERIFIABLE",
+    "expected": "UNVERIFIABLE",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "record-CRLF",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "bare-CR-midline",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "multiple-CR",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "actual-pytest",
+    "mode": "normal",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "actual-unittest",
+    "mode": "normal",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "exact",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "plain-python",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "pytest-frame",
+    "mode": "repeat",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "unittest-frame",
+    "mode": "repeat",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "tab-frame",
+    "mode": "repeat",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "witness-prefix",
+    "mode": "repeat",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "glued-prefix",
+    "mode": "repeat",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "colon-glued",
+    "mode": "repeat",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "trailing-text",
+    "mode": "repeat",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "trailing-space",
+    "mode": "repeat",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "trailing-tab",
+    "mode": "repeat",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "split-stream",
+    "mode": "repeat",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "wrong-nonce",
+    "mode": "repeat",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "absent-nonce",
+    "mode": "repeat",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "stale-nonce",
+    "mode": "repeat",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "embedded_in_log",
+    "mode": "repeat",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "log-midline",
+    "mode": "repeat",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "unrelated-exception-tail",
+    "mode": "repeat",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "stdout-token-unrelated-stderr",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "exit-zero-token",
+    "mode": "repeat",
+    "actual": "SURVIVED",
+    "expected": "SURVIVED",
+    "exit": 1,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "witness-LF",
+    "mode": "repeat",
+    "actual": "UNVERIFIABLE",
+    "expected": "UNVERIFIABLE",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "witness-CR",
+    "mode": "repeat",
+    "actual": "UNVERIFIABLE",
+    "expected": "UNVERIFIABLE",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "record-CRLF",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "bare-CR-midline",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "multiple-CR",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "actual-pytest",
+    "mode": "repeat",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "actual-unittest",
+    "mode": "repeat",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "exact",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "plain-python",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "pytest-frame",
+    "mode": "optimized",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "unittest-frame",
+    "mode": "optimized",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "tab-frame",
+    "mode": "optimized",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "witness-prefix",
+    "mode": "optimized",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "glued-prefix",
+    "mode": "optimized",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "colon-glued",
+    "mode": "optimized",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "trailing-text",
+    "mode": "optimized",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "trailing-space",
+    "mode": "optimized",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "trailing-tab",
+    "mode": "optimized",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "split-stream",
+    "mode": "optimized",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "wrong-nonce",
+    "mode": "optimized",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "absent-nonce",
+    "mode": "optimized",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "stale-nonce",
+    "mode": "optimized",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "embedded_in_log",
+    "mode": "optimized",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "log-midline",
+    "mode": "optimized",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "unrelated-exception-tail",
+    "mode": "optimized",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "stdout-token-unrelated-stderr",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "exit-zero-token",
+    "mode": "optimized",
+    "actual": "SURVIVED",
+    "expected": "SURVIVED",
+    "exit": 1,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "witness-LF",
+    "mode": "optimized",
+    "actual": "UNVERIFIABLE",
+    "expected": "UNVERIFIABLE",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "witness-CR",
+    "mode": "optimized",
+    "actual": "UNVERIFIABLE",
+    "expected": "UNVERIFIABLE",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "record-CRLF",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "bare-CR-midline",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "multiple-CR",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "actual-pytest",
+    "mode": "optimized",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "whole",
+    "case": "actual-unittest",
+    "mode": "optimized",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "exact",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "plain-python",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "pytest-frame",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "unittest-frame",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "tab-frame",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "witness-prefix",
+    "mode": "normal",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "glued-prefix",
+    "mode": "normal",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "colon-glued",
+    "mode": "normal",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "trailing-text",
+    "mode": "normal",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "trailing-space",
+    "mode": "normal",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "trailing-tab",
+    "mode": "normal",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "split-stream",
+    "mode": "normal",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "wrong-nonce",
+    "mode": "normal",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "absent-nonce",
+    "mode": "normal",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "stale-nonce",
+    "mode": "normal",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "embedded_in_log",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "log-midline",
+    "mode": "normal",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "unrelated-exception-tail",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "stdout-token-unrelated-stderr",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "exit-zero-token",
+    "mode": "normal",
+    "actual": "SURVIVED",
+    "expected": "SURVIVED",
+    "exit": 1,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "witness-LF",
+    "mode": "normal",
+    "actual": "UNVERIFIABLE",
+    "expected": "UNVERIFIABLE",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "witness-CR",
+    "mode": "normal",
+    "actual": "UNVERIFIABLE",
+    "expected": "UNVERIFIABLE",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "record-CRLF",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "bare-CR-midline",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "multiple-CR",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "actual-pytest",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "actual-unittest",
+    "mode": "normal",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "exact",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "plain-python",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "pytest-frame",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "unittest-frame",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "tab-frame",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "witness-prefix",
+    "mode": "repeat",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "glued-prefix",
+    "mode": "repeat",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "colon-glued",
+    "mode": "repeat",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "trailing-text",
+    "mode": "repeat",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "trailing-space",
+    "mode": "repeat",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "trailing-tab",
+    "mode": "repeat",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "split-stream",
+    "mode": "repeat",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "wrong-nonce",
+    "mode": "repeat",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "absent-nonce",
+    "mode": "repeat",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "stale-nonce",
+    "mode": "repeat",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "embedded_in_log",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "log-midline",
+    "mode": "repeat",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "unrelated-exception-tail",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "stdout-token-unrelated-stderr",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "exit-zero-token",
+    "mode": "repeat",
+    "actual": "SURVIVED",
+    "expected": "SURVIVED",
+    "exit": 1,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "witness-LF",
+    "mode": "repeat",
+    "actual": "UNVERIFIABLE",
+    "expected": "UNVERIFIABLE",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "witness-CR",
+    "mode": "repeat",
+    "actual": "UNVERIFIABLE",
+    "expected": "UNVERIFIABLE",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "record-CRLF",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "bare-CR-midline",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "multiple-CR",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "actual-pytest",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "actual-unittest",
+    "mode": "repeat",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "exact",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "plain-python",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "pytest-frame",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "unittest-frame",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "tab-frame",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "witness-prefix",
+    "mode": "optimized",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "glued-prefix",
+    "mode": "optimized",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "colon-glued",
+    "mode": "optimized",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "trailing-text",
+    "mode": "optimized",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "trailing-space",
+    "mode": "optimized",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "trailing-tab",
+    "mode": "optimized",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "split-stream",
+    "mode": "optimized",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "wrong-nonce",
+    "mode": "optimized",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "absent-nonce",
+    "mode": "optimized",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "stale-nonce",
+    "mode": "optimized",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "embedded_in_log",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "log-midline",
+    "mode": "optimized",
+    "actual": "CRASHED",
+    "expected": "CRASHED",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "unrelated-exception-tail",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "stdout-token-unrelated-stderr",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "exit-zero-token",
+    "mode": "optimized",
+    "actual": "SURVIVED",
+    "expected": "SURVIVED",
+    "exit": 1,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "witness-LF",
+    "mode": "optimized",
+    "actual": "UNVERIFIABLE",
+    "expected": "UNVERIFIABLE",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "witness-CR",
+    "mode": "optimized",
+    "actual": "UNVERIFIABLE",
+    "expected": "UNVERIFIABLE",
+    "exit": 2,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "record-CRLF",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "bare-CR-midline",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "multiple-CR",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "actual-pytest",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  },
+  {
+    "version": "current",
+    "case": "actual-unittest",
+    "mode": "optimized",
+    "actual": "KILLED",
+    "expected": "KILLED",
+    "exit": 0,
+    "match": true
+  }
+]

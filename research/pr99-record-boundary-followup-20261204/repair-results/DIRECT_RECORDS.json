@@ -1,0 +1,50 @@
+[
+  {
+    "variant": "original",
+    "suffix": "",
+    "expected": true,
+    "observed": true
+  },
+  {
+    "variant": "original",
+    "suffix": "\r",
+    "expected": true,
+    "observed": true
+  },
+  {
+    "variant": "original",
+    "suffix": "\r\r",
+    "expected": false,
+    "observed": true
+  },
+  {
+    "variant": "original",
+    "suffix": "\rtrailing",
+    "expected": false,
+    "observed": false
+  },
+  {
+    "variant": "candidate",
+    "suffix": "",
+    "expected": true,
+    "observed": true
+  },
+  {
+    "variant": "candidate",
+    "suffix": "\r",
+    "expected": true,
+    "observed": true
+  },
+  {
+    "variant": "candidate",
+    "suffix": "\r\r",
+    "expected": false,
+    "observed": false
+  },
+  {
+    "variant": "candidate",
+    "suffix": "\rtrailing",
+    "expected": false,
+    "observed": false
+  }
+]

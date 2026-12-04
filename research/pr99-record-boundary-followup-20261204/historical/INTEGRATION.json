@@ -1,0 +1,38 @@
+{
+  "base70_is_ancestor": true,
+  "files": [
+    {
+      "path": "mcp/server.py",
+      "hashes": {
+        "9f41eac": "488ceaf4be46c5e0ba02d395cc036e2a29ec51e76bee8b4f909ee45d4c8f6474",
+        "9fa9f99": "488ceaf4be46c5e0ba02d395cc036e2a29ec51e76bee8b4f909ee45d4c8f6474"
+      },
+      "unchanged": true
+    },
+    {
+      "path": "bin/recompute-repo",
+      "hashes": {
+        "9f41eac": "17efd476da588fc53fca81f3762f5efc61f4bcd84b88933af1824ae483fed541",
+        "9fa9f99": "17efd476da588fc53fca81f3762f5efc61f4bcd84b88933af1824ae483fed541"
+      },
+      "unchanged": true
+    },
+    {
+      "path": "tools/run_conformance.py",
+      "hashes": {
+        "9f41eac": "84041862cf1c250d55b0378d70de968bee21df768ba2d1f21ee5d8017b265080",
+        "9fa9f99": "84041862cf1c250d55b0378d70de968bee21df768ba2d1f21ee5d8017b265080"
+      },
+      "unchanged": true
+    },
+    {
+      "path": "tools/test_recompute_repo_allowlist.py",
+      "hashes": {
+        "9f41eac": "ba91461268bc998cfeac8a5250c84426195524773eacfc4ded29086d51ee6efe",
+        "9fa9f99": "ba91461268bc998cfeac8a5250c84426195524773eacfc4ded29086d51ee6efe"
+      },
+      "unchanged": true
+    }
+  ],
+  "mcp_probe_scope": "Actual SDK in network-none container; subprocess and DNS mocked; 11 controls, no arbitrary execution."
+}

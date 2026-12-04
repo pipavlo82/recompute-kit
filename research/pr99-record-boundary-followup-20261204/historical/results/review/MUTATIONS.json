@@ -1,0 +1,100 @@
+[
+  {
+    "name": "substring",
+    "status": "KILLED",
+    "observation": {
+      "version": "current",
+      "case": "witness-prefix",
+      "mode": "normal",
+      "actual": "KILLED",
+      "expected": "CRASHED",
+      "exit": 0,
+      "match": false
+    },
+    "harness_error": false
+  },
+  {
+    "name": "no-stream-separator",
+    "status": "KILLED",
+    "observation": {
+      "version": "current",
+      "case": "split-stream",
+      "mode": "normal",
+      "actual": "KILLED",
+      "expected": "CRASHED",
+      "exit": 0,
+      "match": false
+    },
+    "harness_error": false
+  },
+  {
+    "name": "exact-line-only",
+    "status": "KILLED",
+    "observation": {
+      "version": "current",
+      "case": "actual-unittest",
+      "mode": "normal",
+      "actual": "CRASHED",
+      "expected": "KILLED",
+      "exit": 2,
+      "match": false
+    },
+    "harness_error": false
+  },
+  {
+    "name": "hyphen-boundary",
+    "status": "KILLED",
+    "observation": {
+      "version": "current",
+      "case": "glued-prefix",
+      "mode": "normal",
+      "actual": "KILLED",
+      "expected": "CRASHED",
+      "exit": 0,
+      "match": false
+    },
+    "harness_error": false
+  },
+  {
+    "name": "multiline-precondition-removed",
+    "status": "KILLED",
+    "observation": {
+      "version": "current",
+      "case": "witness-LF",
+      "mode": "normal",
+      "actual": "CRASHED",
+      "expected": "UNVERIFIABLE",
+      "exit": 2,
+      "match": false
+    },
+    "harness_error": false
+  },
+  {
+    "name": "any-failure",
+    "status": "KILLED",
+    "observation": {
+      "version": "current",
+      "case": "wrong-nonce",
+      "mode": "normal",
+      "actual": "KILLED",
+      "expected": "CRASHED",
+      "exit": 0,
+      "match": false
+    },
+    "harness_error": false
+  },
+  {
+    "name": "exit-zero-token-kills",
+    "status": "KILLED",
+    "observation": {
+      "version": "current",
+      "case": "exit-zero-token",
+      "mode": "normal",
+      "actual": "KILLED",
+      "expected": "SURVIVED",
+      "exit": 0,
+      "match": false
+    },
+    "harness_error": false
+  }
+]

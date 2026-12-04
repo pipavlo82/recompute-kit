@@ -1,0 +1,11 @@
+{
+  "name": "cr-trailing",
+  "fixture": "fixtures/cr-trailing",
+  "class": "guard",
+  "expected_exit": 2,
+  "expected_verdict": "UNVERIFIABLE",
+  "expected_mutations": {
+    "bare-CR-midline": "CRASHED"
+  },
+  "note": "Candidate vector; copy fixture check.py as test.py if integrating with native check.py. No upstream modification."
+}

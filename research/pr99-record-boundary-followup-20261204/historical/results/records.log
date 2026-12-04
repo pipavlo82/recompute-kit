@@ -1,0 +1,47 @@
+[
+  {
+    "case": "LF",
+    "raw_stdout_hex": "5245434f4d505554452d4b494c4c3a6e6f6e63653a72756c652d410a",
+    "raw_exit": 1,
+    "captured_text_repr": "'RECOMPUTE-KILL:nonce:rule-A\\n\\n'",
+    "normative_raw_record_accept": true,
+    "actual_accept": true,
+    "match": true
+  },
+  {
+    "case": "CRLF",
+    "raw_stdout_hex": "5245434f4d505554452d4b494c4c3a6e6f6e63653a72756c652d410d0a",
+    "raw_exit": 1,
+    "captured_text_repr": "'RECOMPUTE-KILL:nonce:rule-A\\n\\n'",
+    "normative_raw_record_accept": true,
+    "actual_accept": true,
+    "match": true
+  },
+  {
+    "case": "bare-CR-followed-by-text",
+    "raw_stdout_hex": "5245434f4d505554452d4b494c4c3a6e6f6e63653a72756c652d410d747261696c696e67",
+    "raw_exit": 1,
+    "captured_text_repr": "'RECOMPUTE-KILL:nonce:rule-A\\ntrailing\\n'",
+    "normative_raw_record_accept": false,
+    "actual_accept": true,
+    "match": false
+  },
+  {
+    "case": "two-CR-LF",
+    "raw_stdout_hex": "5245434f4d505554452d4b494c4c3a6e6f6e63653a72756c652d410d0d0a",
+    "raw_exit": 1,
+    "captured_text_repr": "'RECOMPUTE-KILL:nonce:rule-A\\n\\n\\n'",
+    "normative_raw_record_accept": false,
+    "actual_accept": true,
+    "match": false
+  },
+  {
+    "case": "space-LF",
+    "raw_stdout_hex": "5245434f4d505554452d4b494c4c3a6e6f6e63653a72756c652d41200a",
+    "raw_exit": 1,
+    "captured_text_repr": "'RECOMPUTE-KILL:nonce:rule-A \\n\\n'",
+    "normative_raw_record_accept": false,
+    "actual_accept": false,
+    "match": true
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "dir": "/tmp/pr99-dec4-history/controls/70-optimized-plain-intended/fixture",
+  "dirty": null,
+  "mutations_sha256": "4de3fb5fac7eada779575662e82f0d1b2fc2116bf19adc152d2082d23c93ac8b",
+  "ref": null,
+  "results": [
+    {
+      "class": "guard",
+      "label": "plain-intended",
+      "must": "",
+      "verdict": "KILLED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "/tmp/pr99-dec4-venv/bin/python -B  -O check.py",
+  "verdict": "verified-good"
+}

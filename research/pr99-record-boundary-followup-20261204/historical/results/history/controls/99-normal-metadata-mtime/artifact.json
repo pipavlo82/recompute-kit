@@ -1,0 +1,18 @@
+{
+  "dir": "/tmp/pr99-dec4-history/controls/99-normal-metadata-mtime/fixture",
+  "dirty": null,
+  "mutations_sha256": "1ff351268a3fe2a3dcd521f0141dfb2f670185066911effccfde1c890c4e1325",
+  "ref": null,
+  "results": [
+    {
+      "class": "guard",
+      "label": "metadata-mtime",
+      "must": "",
+      "reason": "not_observed",
+      "verdict": "UNVERIFIABLE"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "/tmp/pr99-dec4-venv/bin/python -B check.py",
+  "verdict": "UNVERIFIABLE"
+}

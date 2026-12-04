@@ -1,0 +1,18 @@
+{
+  "dir": "/tmp/pr99-dec4-review/controls/compact-normal-embedded_in_log/fixture",
+  "dirty": null,
+  "mutations_sha256": "a2d8baf2c2dc4784d2db500e45dba0c26cafe98de83ebe1e6757058e63e4dfad",
+  "ref": null,
+  "results": [
+    {
+      "class": "guard",
+      "label": "embedded_in_log",
+      "must": "",
+      "mutation_sha256": "9d4a6776a6a164c1335ba62eab8bb00972799e0fff72714e1463cf14bdc44c36",
+      "verdict": "KILLED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "/tmp/pr99-dec4-venv/bin/python -B check.py",
+  "verdict": "verified-good"
+}

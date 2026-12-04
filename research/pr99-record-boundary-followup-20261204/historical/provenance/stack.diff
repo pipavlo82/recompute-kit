@@ -1,0 +1,1080 @@
+diff --git a/bin/recompute-mutation-survival b/bin/recompute-mutation-survival
+index dbc3511..06caa10 100755
+--- a/bin/recompute-mutation-survival
++++ b/bin/recompute-mutation-survival
+@@ -9,7 +9,9 @@ mutation catches it.
+ 
+ Method (the automated form of the house rule "prove the check can fail"): for each declared mutation
+ — a small semantic change to real source — apply it exactly once, run the suite, restore. A guard
+-mutation is KILLED only if the suite fails AND its declared kill_witness appears in the output;
++mutation is KILLED only if the suite fails AND an output line IS the attributed kill token
++RECOMPUTE-KILL:<nonce>:<kill_witness> (alone, or as the tail of the runner's frame), where <nonce> is
++fresh for that one mutant run;
+ SURVIVED if the suite stays green (a fault the tests cannot see); and CRASHED if it died without the
+ witness, which is not a kill. Probes are informational: their survivors are the coverage backlog.
+ 
+@@ -38,8 +40,14 @@ mutations.json: [ { "file", "find", "replace", "class", "label", "kill_witness",
+   file    path relative to --dir
+   find    exact substring that must occur EXACTLY ONCE in the current source (zero => not_applied,
+           more than one => ambiguous_application; both UNVERIFIABLE for a guard)
+-  kill_witness  REQUIRED on a guard — the substring that must appear in the suite's output for a
+-          failure to count as a KILL. Without it a mutant that merely crashed, failed to import or
++  kill_witness  REQUIRED on a guard, one line — names the intended assertion. A failure counts as a
++          KILL only if some output line is exactly RECOMPUTE-KILL:<nonce>:<kill_witness>, or ENDS with
++          it right after a space or tab (the runner's frame: "AssertionError: ", pytest's
++          "E       AssertionError: ", unittest's "... : "), with <nonce> read from the RECOMPUTE_KILL_NONCE env var
++          of THAT run (the intended assertion emits it in its message). A substring is not enough:
++          a token for a longer witness, a token inside a log line, or one split across stdout and
++          stderr is not this witness's token. The witness text alone is not enough either: an
++          unrelated exception can print it too. Without it a mutant that merely crashed, failed to import or
+           misused the harness would be scored as caught: a non-zero exit shows the harness stopped,
+           not that anything observed the fault. No inference from exit code or output shape.
+   replace the mutated substring
+@@ -49,7 +57,7 @@ mutations.json: [ { "file", "find", "replace", "class", "label", "kill_witness",
+           obligations are demonstrably load-bearing in the implementation, not merely declared: the
+           gate becomes a conformance property of the specification itself, not just of the code.
+ """
+-import sys, os, json, argparse, subprocess, hashlib, shutil, tempfile
++import sys, os, json, argparse, subprocess, hashlib, shutil, tempfile, secrets
+ 
+ # EXECUTION FRESHNESS. A mutant is only evidence if the bytes written are the bytes that ran. They
+ # are not, by default: CPython validates timestamp .pyc files on (source mtime seconds, source
+@@ -84,13 +92,39 @@ class Workspace:
+         shutil.rmtree(self.tmp, ignore_errors=True)
+         return False
+ 
+-def run(cmd, cwd):
++def run(cmd, cwd, nonce=None):
+     """-> (returncode, combined output). The output is REQUIRED: an exit code alone cannot tell a
+     semantic refutation from an execution failure, and treating the two alike is what made this
+     tool accept an unobserved death as proof (zexoverz, bin/...:73, 2026-08-26; independently
+     rediscovered by pipavlo82, 2026-10-09)."""
+-    r = subprocess.run(cmd, cwd=cwd, shell=True, capture_output=True, text=True)
+-    return r.returncode, (r.stdout or "") + (r.stderr or "")
++    env = dict(os.environ)
++    if nonce is not None:
++        env["RECOMPUTE_KILL_NONCE"] = nonce
++    else:
++        env.pop("RECOMPUTE_KILL_NONCE", None)   # never inherit a caller's nonce
++    r = subprocess.run(cmd, cwd=cwd, shell=True, capture_output=True, text=True, env=env)
++    # STREAM SEPARATOR. The kill token is matched per output LINE, so the two streams must not run
++    # together: stdout ending mid-token plus stderr carrying the rest joined into one exact token
++    # line nobody printed. (chugarchugarr, #99 follow-up, 2026-12-04.)
++    return r.returncode, (r.stdout or "") + "\n" + (r.stderr or "")
++
++KILL_FRAME_SEPS = (" ", "\t")
++
++def attributed_kill(out, token):
++    """True iff some output line IS the token, or ENDS with it right after a space or tab. The token
++    must be the whole tail of a record, never a substring: the token of a longer witness
++    (`...:odd-rejected-strict` for `odd-rejected`), a token with trailing text, a token glued to a
++    preceding word and one split across stdout and stderr all stay unattributed. (chugarchugarr, #99
++    follow-up, 2026-12-04.) The tail form is what the runners actually print for `assert cond, token`:
++    plain Python `AssertionError: <token>`, pytest `E       AssertionError: <token>` and
++    `FAILED t.py::f - AssertionError: <token>`, unittest `AssertionError: True is not false : <token>`.
++    An exact-frame list only matched the first, so a real attributed kill under pytest or a unittest
++    assert* scored CRASHED and the run UNVERIFIABLE. (babyblueviper1, #99 review at 3866514.)"""
++    for line in out.split("\n"):
++        line = line.rstrip("\r")
++        if line == token or (line.endswith(token) and line[:-len(token)][-1:] in KILL_FRAME_SEPS):
++            return True
++    return False
+ 
+ def source_ref(d):
+     """-> (commit, dirty) for the git tree --dir sits in, or (None, None) outside one. `dir` is a path
+@@ -142,7 +176,7 @@ def main():
+ 
+     # baseline MUST be green — a red baseline can't tell a kill from a pre-existing failure
+     with Workspace(a.dir) as w:
+-        base_rc, base_out = run(a.test_cmd, w)
++        base_rc, base_out = run(a.test_cmd, w, secrets.token_hex(16))
+     if base_rc != 0:
+         print("UNVERIFIABLE: baseline suite is not green (exit != 0) — cannot distinguish kills")
+         _write(a, {"status": "BASELINE_NOT_GREEN", "results": [], "verdict": "UNVERIFIABLE"})
+@@ -160,17 +194,30 @@ def main():
+     # than a coverage claim the evidence does not support.
+     #
+     # The payload is NUL bytes, which are invalid in Python source, JSON and Solidity alike, so the
+-    # control does not quietly assume the target is Python. A red for an unrelated reason reads as
+-    # "observed" and grading proceeds, which is the conservative direction.
+-    _OBSERVE_PAYLOAD = b"\x00 recompute-mutation-survival observation control \x00"
++    # control does not quietly assume the target is Python.
++    #
++    # METADATA-PRESERVING. The payload has the file's exact byte length and the file keeps its
++    # original mtime, so only a suite that reads the CONTENT can go red. With a fixed-length payload
++    # a test that merely stat()s the file (a size or mtime preflight) went red, the file counted as
++    # "observed", and a mutant on a file whose code never ran was graded SURVIVED, a false coverage
++    # gap claim. (chugarchugarr, #70 review, 2026-12-03.) This is safe against a stale .pyc only
++    # because every control runs in a fresh Workspace with caches excluded: no bytecode exists to be
++    # revalidated on (mtime, size). Residual, stated not hidden: a suite that hashes the file
++    # without executing it still reads as observed; binding observation to execution of the exact
++    # mutated subject needs an adapter (coverage/tracing), which this stdlib tool does not have.
+     observed = {}
+     for rel in dict.fromkeys(m["file"] for m in muts):
+         target = os.path.join(a.dir, rel)
+         if not os.path.exists(target):
+             continue                      # "file not found" is already its own UNVERIFIABLE below
+         with Workspace(a.dir) as w:
+-            open(os.path.join(w, rel), "wb").write(_OBSERVE_PAYLOAD)
+-            rc_obs, _ = run(a.test_cmd, w)
++            wp = os.path.join(w, rel)
++            st = os.stat(wp)
++            if st.st_size == 0:
++                continue                  # nothing to destroy; no `find` can match an empty file
++            open(wp, "wb").write(b"\x00" * st.st_size)
++            os.utime(wp, ns=(st.st_atime_ns, st.st_mtime_ns))
++            rc_obs, _ = run(a.test_cmd, w, secrets.token_hex(16))
+         observed[rel] = rc_obs != 0
+         if not observed[rel]:
+             print(f"NOT OBSERVED: {rel} — the suite stays green with this file destroyed, "
+@@ -210,6 +257,13 @@ def main():
+             results.append({**_lbl(m), "verdict": "UNVERIFIABLE", "reason": "no kill_witness declared"})
+             unverifiable = True
+             continue
++        # The token is matched as one whole output line, so a witness that spans lines can never be
++        # carried by a single record: it could only be "matched" by a looser relation than the one stated.
++        if witness and ("\n" in witness or "\r" in witness):
++            results.append({**_lbl(m), "verdict": "UNVERIFIABLE",
++                            "reason": "kill_witness spans more than one line, so no single output line can carry its token"})
++            if m.get("class") == "guard": unverifiable = True
++            continue
+         # A witness already present in the GREEN baseline proves nothing when it reappears.
+         if witness and witness in base_out:
+             results.append({**_lbl(m), "verdict": "UNVERIFIABLE",
+@@ -217,24 +271,41 @@ def main():
+             if m.get("class") == "guard": unverifiable = True
+             continue
+ 
++        nonce = secrets.token_hex(16)      # fresh per mutant run: no other run can carry it
+         with Workspace(a.dir) as w:
+             open(os.path.join(w, m["file"]), "w", encoding="utf-8").write(
+                 src.replace(m["find"], m["replace"], 1))
+-            rc, out = run(a.test_cmd, w)   # the real tree is never written to, so no restore
++            rc, out = run(a.test_cmd, w, nonce)   # the real tree is never written to, so no restore
+ 
+         # THE KILL RELATION. A kill requires a load-bearing semantic witness to have refuted the
+         # mutant. A non-zero exit on its own is only evidence that the harness stopped, which a
+         # crash, an import error or a usage error all satisfy without any assertion observing
+         # anything. CRASHED is therefore its own class and is NOT a kill.
++        #
++        # ATTRIBUTION. The witness TEXT appearing in the output is not enough either: an unrelated
++        # exception whose message happens to contain it produced KILLED / verified-good, exit 0, a
++        # false certification. (chugarchugarr, #17 review, 2026-12-03; reproduced independently.)
++        # So the kill must carry this run's nonce: only code that read RECOMPUTE_KILL_NONCE in THIS
++        # mutant run can emit the token. That is RUN attribution. Attribution to the intended
++        # assertion rests on the suite emitting the token only from that assertion, which is the
++        # suite author's declaration, not something output can prove. (pipavlo82, #99 review.)
++        # Unattributed witness text stays CRASHED. And the token must be a whole output line (see
++        # attributed_kill): a substring of a longer line is not this witness's token.
++        token = f"RECOMPUTE-KILL:{nonce}:{witness}" if witness else None
+         if rc == 0:
+             verdict, reason = "SURVIVED", None
+-        elif witness and witness in out:
++        elif token and attributed_kill(out, token):
+             verdict, reason = "KILLED", None
++        elif witness and witness in out:
++            verdict = "CRASHED"
++            reason = (f"exit {rc}: kill_witness {witness!r} appeared, but no output line is this run's "
++                      "attributed kill token, so no assertion is shown to have refuted the mutant")
+         else:
+             verdict = "CRASHED"
+             reason = (f"exit {rc} without the declared kill_witness {witness!r} — "
+                       "the mutant died unobserved, which is not a kill")
+-        row = {**_lbl(m), "verdict": verdict}
++        row = {**_lbl(m), "verdict": verdict,
++               "mutation_sha256": mutation_sha256(m)}
+         if reason: row["reason"] = reason
+         results.append(row)
+         if m.get("class") == "guard":
+@@ -275,6 +346,19 @@ def _write(a, body):
+            "mutations_sha256": hashlib.sha256(open(a.mutations, "rb").read()).hexdigest(), **body}
+     open(a.out, "w").write(json.dumps(art, indent=2, sort_keys=True) + "\n")
+ 
++def mutation_sha256(m):
++    """Lowercase hex sha256 over the UTF-8 bytes of the key-sorted JSON object {file, find, replace}
++    serialized with separators ", " and ": " and ASCII escaping (ensure_ascii=True), no indentation,
++    BOM or trailing newline. The spec states the escaping byte for byte.
++
++    This is the encoding runs at 658c6b1 already emitted, so it stays the v0 rule: a compact encoding
++    under the same schema id reproduced 0 of the 42 emitted rows, and a reader could not tell which
++    rule produced a row without the producing commit. (pipavlo82 and babyblueviper1, #99 review.)
++    A different encoding needs a new schema id."""
++    pre = json.dumps({k: m.get(k) for k in ("file", "find", "replace")},
++                     sort_keys=True, separators=(", ", ": "), ensure_ascii=True)
++    return hashlib.sha256(pre.encode("utf-8")).hexdigest()
++
+ def _lbl(m):
+     return {"label": m.get("label", f"{m['file']}: {m['find'][:30]}"),
+             "class": m.get("class", "probe"), "must": m.get("must", "")}
+diff --git a/conformance/mutation-survival-v0/check.py b/conformance/mutation-survival-v0/check.py
+index cdf82b0..2cdd2e1 100755
+--- a/conformance/mutation-survival-v0/check.py
++++ b/conformance/mutation-survival-v0/check.py
+@@ -90,6 +90,7 @@ for v in spec["vectors"]:
+     got_verdict = got_status = got_reason = None
+     got = {}
+     reasons = {}
++    digests = {}
+     got_ref = ("<absent>", "<absent>")
+     try:
+         a = json.load(open(art))
+@@ -98,6 +99,7 @@ for v in spec["vectors"]:
+         reasons = {r.get("label"): r.get("reason") for r in a.get("results", [])}
+         got_ref = (a.get("ref", "<absent>"), a.get("dirty", "<absent>"))
+         got = {r.get("label"): r.get("verdict") for r in a.get("results", [])}
++        digests = {r.get("label"): r.get("mutation_sha256") for r in a.get("results", [])}
+     except Exception as e:
+         print(f"NORUN {v['name']:18} tool exit {rc}, artifact unreadable: {e}"); norun = 1
+         continue
+@@ -127,10 +129,20 @@ for v in spec["vectors"]:
+     for label, exp in want.items():
+         if got.get(label) != exp:
+             bad.append(f"mutation {label!r} {got.get(label)!r} != {exp!r}")
++    # mutation_sha256 is an identity emitted rows already carry, so its encoding is pinned too: a
++    # serializer change must red here, not silently re-identify historical rows (#99 review).
++    for label, exp in (v.get("expected_mutation_sha256") or {}).items():
++        if digests.get(label) != exp:
++            bad.append(f"mutation_sha256 of {label!r} {digests.get(label)!r} != {exp!r}")
+     if v.get("expected_no_results") and got:
+         bad.append(f"expected no mutation results, got {sorted(got)}")
+     if bad:
+         print(f"FAIL {v['name']:18} " + "; ".join(bad)); fail = 1
++        # Attributed form for the self-application run (self-check): the outer tool counts a kill
++        # only with the nonce it gave THIS run, so the refuted vector names itself with it.
++        nonce = os.environ.get("RECOMPUTE_KILL_NONCE")
++        if nonce:
++            print(f"RECOMPUTE-KILL:{nonce}:FAIL {v['name']}")
+     else:
+         shown = ", ".join(f"{k}={vv}" for k, vv in sorted(got.items())) or "no mutants"
+         print(f"OK   {v['name']:18} exit {rc}, {got_verdict}, {shown}")
+diff --git a/conformance/mutation-survival-v0/fixtures/all-probe/mutations.json b/conformance/mutation-survival-v0/fixtures/all-probe/mutations.json
+index ed4dcee..08ea139 100644
+--- a/conformance/mutation-survival-v0/fixtures/all-probe/mutations.json
++++ b/conformance/mutation-survival-v0/fixtures/all-probe/mutations.json
+@@ -5,7 +5,7 @@
+     "replace": "n % 2 >= 0",
+     "class": "probe",
+     "label": "is_even always-true",
+-    "kill_witness": "AssertionError",
++    "kill_witness": "odd-rejected",
+     "must": "only a guard gates the verdict, so an inventory of probes alone certifies nothing — even with a decorative test and this probe surviving"
+   }
+ ]
+diff --git a/conformance/mutation-survival-v0/fixtures/crashing/mutations.json b/conformance/mutation-survival-v0/fixtures/crashing/mutations.json
+index 0d0d816..c7756a9 100644
+--- a/conformance/mutation-survival-v0/fixtures/crashing/mutations.json
++++ b/conformance/mutation-survival-v0/fixtures/crashing/mutations.json
+@@ -5,7 +5,7 @@
+     "replace": "undefined_helper(n)",
+     "class": "guard",
+     "label": "is_even replaced by an undefined name",
+-    "kill_witness": "AssertionError",
++    "kill_witness": "odd-rejected",
+     "must": "a mutant that dies unobserved is NOT a kill — regression control for bin/...:73"
+   }
+ ]
+diff --git a/conformance/mutation-survival-v0/fixtures/crashing/test.py b/conformance/mutation-survival-v0/fixtures/crashing/test.py
+index 01841a7..09a59f8 100644
+--- a/conformance/mutation-survival-v0/fixtures/crashing/test.py
++++ b/conformance/mutation-survival-v0/fixtures/crashing/test.py
+@@ -1,4 +1,5 @@
++import os
+ from mod import is_even
+ assert is_even(4)
+-assert not is_even(3)   # load-bearing: catches "always true" mutation
++assert not is_even(3), "RECOMPUTE-KILL:" + os.environ.get("RECOMPUTE_KILL_NONCE", "") + ":odd-rejected"   # load-bearing: catches "always true" mutation
+ print("ok")
+diff --git a/conformance/mutation-survival-v0/fixtures/decorative/mutations.json b/conformance/mutation-survival-v0/fixtures/decorative/mutations.json
+index 68d312e..3b8722c 100644
+--- a/conformance/mutation-survival-v0/fixtures/decorative/mutations.json
++++ b/conformance/mutation-survival-v0/fixtures/decorative/mutations.json
+@@ -5,6 +5,6 @@
+     "replace": "n % 2 >= 0",
+     "class": "guard",
+     "label": "is_even always-true",
+-    "kill_witness": "AssertionError"
++    "kill_witness": "odd-rejected"
+   }
+ ]
+diff --git a/conformance/mutation-survival-v0/fixtures/glued-prefix/mod.py b/conformance/mutation-survival-v0/fixtures/glued-prefix/mod.py
+new file mode 100644
+index 0000000..a28c8ef
+--- /dev/null
++++ b/conformance/mutation-survival-v0/fixtures/glued-prefix/mod.py
+@@ -0,0 +1,2 @@
++def is_even(n):
++    return n % 2 == 0
+diff --git a/conformance/mutation-survival-v0/fixtures/glued-prefix/mutations.json b/conformance/mutation-survival-v0/fixtures/glued-prefix/mutations.json
+new file mode 100644
+index 0000000..3b8722c
+--- /dev/null
++++ b/conformance/mutation-survival-v0/fixtures/glued-prefix/mutations.json
+@@ -0,0 +1,10 @@
++[
++  {
++    "file": "mod.py",
++    "find": "n % 2 == 0",
++    "replace": "n % 2 >= 0",
++    "class": "guard",
++    "label": "is_even always-true",
++    "kill_witness": "odd-rejected"
++  }
++]
+diff --git a/conformance/mutation-survival-v0/fixtures/glued-prefix/test.py b/conformance/mutation-survival-v0/fixtures/glued-prefix/test.py
+new file mode 100644
+index 0000000..894c738
+--- /dev/null
++++ b/conformance/mutation-survival-v0/fixtures/glued-prefix/test.py
+@@ -0,0 +1,7 @@
++import os
++from mod import is_even
++# A DIFFERENT assertion fires first. Its message ends with this run's token glued to a longer word,
++# so the line ends with the token but no frame separator precedes it: not this witness's token.
++nonce = os.environ.get("RECOMPUTE_KILL_NONCE", "")
++assert not is_even(3), "NOT-RECOMPUTE-KILL:" + nonce + ":odd-rejected"
++print("ok")
+diff --git a/conformance/mutation-survival-v0/fixtures/load-bearing/mutations.json b/conformance/mutation-survival-v0/fixtures/load-bearing/mutations.json
+index 68d312e..3b8722c 100644
+--- a/conformance/mutation-survival-v0/fixtures/load-bearing/mutations.json
++++ b/conformance/mutation-survival-v0/fixtures/load-bearing/mutations.json
+@@ -5,6 +5,6 @@
+     "replace": "n % 2 >= 0",
+     "class": "guard",
+     "label": "is_even always-true",
+-    "kill_witness": "AssertionError"
++    "kill_witness": "odd-rejected"
+   }
+ ]
+diff --git a/conformance/mutation-survival-v0/fixtures/load-bearing/test.py b/conformance/mutation-survival-v0/fixtures/load-bearing/test.py
+index 01841a7..09a59f8 100644
+--- a/conformance/mutation-survival-v0/fixtures/load-bearing/test.py
++++ b/conformance/mutation-survival-v0/fixtures/load-bearing/test.py
+@@ -1,4 +1,5 @@
++import os
+ from mod import is_even
+ assert is_even(4)
+-assert not is_even(3)   # load-bearing: catches "always true" mutation
++assert not is_even(3), "RECOMPUTE-KILL:" + os.environ.get("RECOMPUTE_KILL_NONCE", "") + ":odd-rejected"   # load-bearing: catches "always true" mutation
+ print("ok")
+diff --git a/conformance/mutation-survival-v0/fixtures/metadata-only/mod.py b/conformance/mutation-survival-v0/fixtures/metadata-only/mod.py
+new file mode 100644
+index 0000000..a28c8ef
+--- /dev/null
++++ b/conformance/mutation-survival-v0/fixtures/metadata-only/mod.py
+@@ -0,0 +1,2 @@
++def is_even(n):
++    return n % 2 == 0
+diff --git a/conformance/mutation-survival-v0/fixtures/metadata-only/mutations.json b/conformance/mutation-survival-v0/fixtures/metadata-only/mutations.json
+new file mode 100644
+index 0000000..3b8722c
+--- /dev/null
++++ b/conformance/mutation-survival-v0/fixtures/metadata-only/mutations.json
+@@ -0,0 +1,10 @@
++[
++  {
++    "file": "mod.py",
++    "find": "n % 2 == 0",
++    "replace": "n % 2 >= 0",
++    "class": "guard",
++    "label": "is_even always-true",
++    "kill_witness": "odd-rejected"
++  }
++]
+diff --git a/conformance/mutation-survival-v0/fixtures/metadata-only/test.py b/conformance/mutation-survival-v0/fixtures/metadata-only/test.py
+new file mode 100644
+index 0000000..a815720
+--- /dev/null
++++ b/conformance/mutation-survival-v0/fixtures/metadata-only/test.py
+@@ -0,0 +1,9 @@
++import os, sys
++# A metadata preflight: it stats mod.py but never executes it.
++if os.path.getsize("mod.py") != 38:
++    raise RuntimeError("workspace size preflight failed")
++sys.path.insert(0, "vendor")   # the code under test is the vendored COPY
++from mod import is_even
++assert is_even(4)
++assert not is_even(3), "RECOMPUTE-KILL:" + os.environ.get("RECOMPUTE_KILL_NONCE", "") + ":odd-rejected"
++print("ok")
+diff --git a/conformance/mutation-survival-v0/fixtures/metadata-only/vendor/mod.py b/conformance/mutation-survival-v0/fixtures/metadata-only/vendor/mod.py
+new file mode 100644
+index 0000000..a28c8ef
+--- /dev/null
++++ b/conformance/mutation-survival-v0/fixtures/metadata-only/vendor/mod.py
+@@ -0,0 +1,2 @@
++def is_even(n):
++    return n % 2 == 0
+diff --git a/conformance/mutation-survival-v0/fixtures/not-applied/mutations.json b/conformance/mutation-survival-v0/fixtures/not-applied/mutations.json
+index 6fa9eef..4f0a449 100644
+--- a/conformance/mutation-survival-v0/fixtures/not-applied/mutations.json
++++ b/conformance/mutation-survival-v0/fixtures/not-applied/mutations.json
+@@ -5,7 +5,7 @@
+     "replace": "n % 3 >= 0",
+     "class": "guard",
+     "label": "anchor that is not in the file",
+-    "kill_witness": "AssertionError",
++    "kill_witness": "odd-rejected",
+     "must": "a mutation that did not apply MUST NOT be graded — not_applied is UNVERIFIABLE, never a kill and never a survival"
+   }
+ ]
+diff --git a/conformance/mutation-survival-v0/fixtures/not-applied/test.py b/conformance/mutation-survival-v0/fixtures/not-applied/test.py
+index 4063466..f4ffea0 100644
+--- a/conformance/mutation-survival-v0/fixtures/not-applied/test.py
++++ b/conformance/mutation-survival-v0/fixtures/not-applied/test.py
+@@ -1,4 +1,5 @@
++import os
+ from mod import is_even
+ assert is_even(4)
+-assert not is_even(3)
++assert not is_even(3), "RECOMPUTE-KILL:" + os.environ.get("RECOMPUTE_KILL_NONCE", "") + ":odd-rejected"
+ print("ok")
+diff --git a/conformance/mutation-survival-v0/fixtures/red-baseline/mutations.json b/conformance/mutation-survival-v0/fixtures/red-baseline/mutations.json
+index 34712d8..b7e2a1f 100644
+--- a/conformance/mutation-survival-v0/fixtures/red-baseline/mutations.json
++++ b/conformance/mutation-survival-v0/fixtures/red-baseline/mutations.json
+@@ -5,7 +5,7 @@
+     "replace": "n % 2 >= 0",
+     "class": "guard",
+     "label": "is_even always-true",
+-    "kill_witness": "AssertionError",
++    "kill_witness": "odd-rejected",
+     "must": "with a red baseline a failure cannot be attributed to the mutation, so the run is UNVERIFIABLE before any mutant is applied"
+   }
+ ]
+diff --git a/conformance/mutation-survival-v0/fixtures/refutation-outranks/mutations.json b/conformance/mutation-survival-v0/fixtures/refutation-outranks/mutations.json
+index 3ca7539..53af41c 100644
+--- a/conformance/mutation-survival-v0/fixtures/refutation-outranks/mutations.json
++++ b/conformance/mutation-survival-v0/fixtures/refutation-outranks/mutations.json
+@@ -5,7 +5,7 @@
+     "replace": "n % 2 >= 0",
+     "class": "guard",
+     "label": "is_even always-true",
+-    "kill_witness": "AssertionError",
++    "kill_witness": "odd-rejected",
+     "must": "SURVIVED here is a PROVEN coverage gap and must set the verdict"
+   },
+   {
+@@ -14,7 +14,7 @@
+     "replace": "x",
+     "class": "guard",
+     "label": "stale anchor",
+-    "kill_witness": "AssertionError",
++    "kill_witness": "odd-rejected",
+     "must": "UNVERIFIABLE is the ABSENCE of a result and MUST NOT outrank the refutation above it"
+   }
+ ]
+diff --git a/conformance/mutation-survival-v0/fixtures/split-stream/mod.py b/conformance/mutation-survival-v0/fixtures/split-stream/mod.py
+new file mode 100644
+index 0000000..a28c8ef
+--- /dev/null
++++ b/conformance/mutation-survival-v0/fixtures/split-stream/mod.py
+@@ -0,0 +1,2 @@
++def is_even(n):
++    return n % 2 == 0
+diff --git a/conformance/mutation-survival-v0/fixtures/split-stream/mutations.json b/conformance/mutation-survival-v0/fixtures/split-stream/mutations.json
+new file mode 100644
+index 0000000..3b8722c
+--- /dev/null
++++ b/conformance/mutation-survival-v0/fixtures/split-stream/mutations.json
+@@ -0,0 +1,10 @@
++[
++  {
++    "file": "mod.py",
++    "find": "n % 2 == 0",
++    "replace": "n % 2 >= 0",
++    "class": "guard",
++    "label": "is_even always-true",
++    "kill_witness": "odd-rejected"
++  }
++]
+diff --git a/conformance/mutation-survival-v0/fixtures/split-stream/test.py b/conformance/mutation-survival-v0/fixtures/split-stream/test.py
+new file mode 100644
+index 0000000..ffd5fb6
+--- /dev/null
++++ b/conformance/mutation-survival-v0/fixtures/split-stream/test.py
+@@ -0,0 +1,9 @@
++import os, sys
++from mod import is_even
++# The token is split across the two streams: stdout ends mid-token, stderr carries the last
++# character. Neither stream has a line that is the token; only gluing them together makes one.
++if is_even(3):
++    t = "RECOMPUTE-KILL:" + os.environ.get("RECOMPUTE_KILL_NONCE", "") + ":odd-rejected"
++    sys.stdout.write(t[:-1]); sys.stdout.flush()
++    sys.stderr.write(t[-1]); sys.exit(1)
++print("ok")
+diff --git a/conformance/mutation-survival-v0/fixtures/stale-bytecode/mutations.json b/conformance/mutation-survival-v0/fixtures/stale-bytecode/mutations.json
+index e95e0e7..1adaeec 100644
+--- a/conformance/mutation-survival-v0/fixtures/stale-bytecode/mutations.json
++++ b/conformance/mutation-survival-v0/fixtures/stale-bytecode/mutations.json
+@@ -5,7 +5,7 @@
+     "replace": "n % 2 >= 0",
+     "class": "guard",
+     "label": "is_even always-true",
+-    "kill_witness": "AssertionError",
++    "kill_witness": "odd-rejected",
+     "must": "runs FIRST and is genuinely KILLED — it is what poisons the bytecode cache for the next one"
+   },
+   {
+@@ -14,7 +14,7 @@
+     "replace": "n + 2",
+     "class": "guard",
+     "label": "unreached arithmetic",
+-    "kill_witness": "AssertionError",
++    "kill_witness": "odd-rejected",
+     "must": "nothing observes unreached(), so this MUST be SURVIVED. Same byte length as the mutant above, so without per-run isolation it reuses that mutant's .pyc, fails with the same witness and is scored KILLED — a coverage gap laundered into a pass. Regression control for execution freshness."
+   }
+ ]
+diff --git a/conformance/mutation-survival-v0/fixtures/stale-bytecode/test.py b/conformance/mutation-survival-v0/fixtures/stale-bytecode/test.py
+index 6664abc..34b3da3 100644
+--- a/conformance/mutation-survival-v0/fixtures/stale-bytecode/test.py
++++ b/conformance/mutation-survival-v0/fixtures/stale-bytecode/test.py
+@@ -1,4 +1,5 @@
++import os
+ from mod import is_even
+ assert is_even(4)
+-assert not is_even(3)   # load-bearing for is_even, and blind to unreached() by design
++assert not is_even(3), "RECOMPUTE-KILL:" + os.environ.get("RECOMPUTE_KILL_NONCE", "") + ":odd-rejected"   # load-bearing for is_even, and blind to unreached() by design
+ print("ok")
+diff --git a/conformance/mutation-survival-v0/fixtures/stale-copy/mutations.json b/conformance/mutation-survival-v0/fixtures/stale-copy/mutations.json
+index 2b476c4..30cf138 100644
+--- a/conformance/mutation-survival-v0/fixtures/stale-copy/mutations.json
++++ b/conformance/mutation-survival-v0/fixtures/stale-copy/mutations.json
+@@ -5,7 +5,7 @@
+     "replace": "n % 2 >= 0",
+     "class": "guard",
+     "label": "is_even always-true",
+-    "kill_witness": "AssertionError",
++    "kill_witness": "odd-rejected",
+     "must": "the suite never loads this file, so SURVIVED would be a claim about its assertions that the evidence does not support — UNVERIFIABLE/not_observed is the honest answer"
+   }
+ ]
+diff --git a/conformance/mutation-survival-v0/fixtures/stale-copy/test.py b/conformance/mutation-survival-v0/fixtures/stale-copy/test.py
+index 4dfd197..92b88eb 100644
+--- a/conformance/mutation-survival-v0/fixtures/stale-copy/test.py
++++ b/conformance/mutation-survival-v0/fixtures/stale-copy/test.py
+@@ -1,6 +1,7 @@
++import os
+ import sys
+ sys.path.insert(0, "vendor")   # the suite reads the COPY, never mod.py
+ from mod import is_even
+ assert is_even(4)
+-assert not is_even(3)   # would kill the mutant, if it ever saw the mutated file
++assert not is_even(3), "RECOMPUTE-KILL:" + os.environ.get("RECOMPUTE_KILL_NONCE", "") + ":odd-rejected"   # would kill the mutant, if it ever saw the mutated file
+ print("ok")
+diff --git a/conformance/mutation-survival-v0/fixtures/unittest-message/mod.py b/conformance/mutation-survival-v0/fixtures/unittest-message/mod.py
+new file mode 100644
+index 0000000..a28c8ef
+--- /dev/null
++++ b/conformance/mutation-survival-v0/fixtures/unittest-message/mod.py
+@@ -0,0 +1,2 @@
++def is_even(n):
++    return n % 2 == 0
+diff --git a/conformance/mutation-survival-v0/fixtures/unittest-message/mutations.json b/conformance/mutation-survival-v0/fixtures/unittest-message/mutations.json
+new file mode 100644
+index 0000000..3b8722c
+--- /dev/null
++++ b/conformance/mutation-survival-v0/fixtures/unittest-message/mutations.json
+@@ -0,0 +1,10 @@
++[
++  {
++    "file": "mod.py",
++    "find": "n % 2 == 0",
++    "replace": "n % 2 >= 0",
++    "class": "guard",
++    "label": "is_even always-true",
++    "kill_witness": "odd-rejected"
++  }
++]
+diff --git a/conformance/mutation-survival-v0/fixtures/unittest-message/test.py b/conformance/mutation-survival-v0/fixtures/unittest-message/test.py
+new file mode 100644
+index 0000000..1fd9178
+--- /dev/null
++++ b/conformance/mutation-survival-v0/fixtures/unittest-message/test.py
+@@ -0,0 +1,10 @@
++import os, unittest
++from mod import is_even
++# The intended assertion fires and carries this run's token as its msg. unittest prints
++# "AssertionError: True is not false : <token>": the token is the whole tail of the line, after the
++# runner's own frame. pytest frames `assert cond, token` the same way ("E       AssertionError: <token>").
++class T(unittest.TestCase):
++    def test_odd_rejected(self):
++        self.assertTrue(is_even(4))
++        self.assertFalse(is_even(3), "RECOMPUTE-KILL:" + os.environ.get("RECOMPUTE_KILL_NONCE", "") + ":odd-rejected")
++unittest.main()
+diff --git a/conformance/mutation-survival-v0/fixtures/unrelated-exception/mod.py b/conformance/mutation-survival-v0/fixtures/unrelated-exception/mod.py
+new file mode 100644
+index 0000000..a28c8ef
+--- /dev/null
++++ b/conformance/mutation-survival-v0/fixtures/unrelated-exception/mod.py
+@@ -0,0 +1,2 @@
++def is_even(n):
++    return n % 2 == 0
+diff --git a/conformance/mutation-survival-v0/fixtures/unrelated-exception/mutations.json b/conformance/mutation-survival-v0/fixtures/unrelated-exception/mutations.json
+new file mode 100644
+index 0000000..3b8722c
+--- /dev/null
++++ b/conformance/mutation-survival-v0/fixtures/unrelated-exception/mutations.json
+@@ -0,0 +1,10 @@
++[
++  {
++    "file": "mod.py",
++    "find": "n % 2 == 0",
++    "replace": "n % 2 >= 0",
++    "class": "guard",
++    "label": "is_even always-true",
++    "kill_witness": "odd-rejected"
++  }
++]
+diff --git a/conformance/mutation-survival-v0/fixtures/unrelated-exception/test.py b/conformance/mutation-survival-v0/fixtures/unrelated-exception/test.py
+new file mode 100644
+index 0000000..5660fca
+--- /dev/null
++++ b/conformance/mutation-survival-v0/fixtures/unrelated-exception/test.py
+@@ -0,0 +1,7 @@
++import os
++from mod import is_even
++# An UNRELATED failure fires first and its message happens to contain the witness text.
++if is_even(3):
++    raise RuntimeError("fixture setup failed; last log line: odd-rejected")
++assert not is_even(3), "RECOMPUTE-KILL:" + os.environ.get("RECOMPUTE_KILL_NONCE", "") + ":odd-rejected"
++print("ok")
+diff --git a/conformance/mutation-survival-v0/fixtures/witness-prefix/mod.py b/conformance/mutation-survival-v0/fixtures/witness-prefix/mod.py
+new file mode 100644
+index 0000000..a28c8ef
+--- /dev/null
++++ b/conformance/mutation-survival-v0/fixtures/witness-prefix/mod.py
+@@ -0,0 +1,2 @@
++def is_even(n):
++    return n % 2 == 0
+diff --git a/conformance/mutation-survival-v0/fixtures/witness-prefix/mutations.json b/conformance/mutation-survival-v0/fixtures/witness-prefix/mutations.json
+new file mode 100644
+index 0000000..3b8722c
+--- /dev/null
++++ b/conformance/mutation-survival-v0/fixtures/witness-prefix/mutations.json
+@@ -0,0 +1,10 @@
++[
++  {
++    "file": "mod.py",
++    "find": "n % 2 == 0",
++    "replace": "n % 2 >= 0",
++    "class": "guard",
++    "label": "is_even always-true",
++    "kill_witness": "odd-rejected"
++  }
++]
+diff --git a/conformance/mutation-survival-v0/fixtures/witness-prefix/test.py b/conformance/mutation-survival-v0/fixtures/witness-prefix/test.py
+new file mode 100644
+index 0000000..4048a96
+--- /dev/null
++++ b/conformance/mutation-survival-v0/fixtures/witness-prefix/test.py
+@@ -0,0 +1,7 @@
++import os
++from mod import is_even
++# A DIFFERENT assertion fires first. Its token names a longer witness that merely starts with the
++# declared one, so the declared token is a prefix of the output line, never the whole line.
++nonce = os.environ.get("RECOMPUTE_KILL_NONCE", "")
++assert not is_even(3), "RECOMPUTE-KILL:" + nonce + ":odd-rejected-by-another-assertion"
++print("ok")
+diff --git a/conformance/mutation-survival-v0/fixtures/zero-mutants/test.py b/conformance/mutation-survival-v0/fixtures/zero-mutants/test.py
+index 4063466..f4ffea0 100644
+--- a/conformance/mutation-survival-v0/fixtures/zero-mutants/test.py
++++ b/conformance/mutation-survival-v0/fixtures/zero-mutants/test.py
+@@ -1,4 +1,5 @@
++import os
+ from mod import is_even
+ assert is_even(4)
+-assert not is_even(3)
++assert not is_even(3), "RECOMPUTE-KILL:" + os.environ.get("RECOMPUTE_KILL_NONCE", "") + ":odd-rejected"
+ print("ok")
+diff --git a/conformance/mutation-survival-v0/mutation-survival-v0.spec.md b/conformance/mutation-survival-v0/mutation-survival-v0.spec.md
+index 0853933..18b69f0 100644
+--- a/conformance/mutation-survival-v0/mutation-survival-v0.spec.md
++++ b/conformance/mutation-survival-v0/mutation-survival-v0.spec.md
+@@ -54,7 +54,9 @@ A `guard` mutation is **KILLED** only when both hold:
+    `not_applied`, more than one is `ambiguous_application`; both are UNVERIFIABLE, because
+    `replace(..., 1)` would otherwise mutate the first site, which need not be the site `must`
+    refers to;
+-2. the suite failed **and** the mutation's declared `kill_witness` appears in the output.
++2. the suite failed **and** some output line **is** the **attributed kill token**
++   `RECOMPUTE-KILL:<nonce>:<kill_witness>`, where `<nonce>` is the value of `RECOMPUTE_KILL_NONCE`
++   that the tool generated for **that one mutant run**. See "Whole-line match" below.
+ 
+ A non-zero exit on its own is only evidence that the harness stopped. A crash, an import error,
+ a syntax error or a usage error all satisfy it without any assertion having observed anything,
+@@ -66,6 +68,76 @@ inference from the exit code or the output shape — the same discipline `run_co
+ to `adapter.contract`. A witness already present in the green baseline is also UNVERIFIABLE,
+ since a string that is there before the mutation proves nothing by being there after it.
+ 
++**Attribution (normative).** The witness *text* appearing in the output does not establish a kill.
++An unrelated exception whose message happens to contain it, raised before the intended assertion
++runs, returned **KILLED / verified-good, exit 0**: a false certification. (chugarchugarr, #17
++review, 2026-12-03; reproduced independently.) So the tool gives every mutant run (and the baseline
++and each observation control) a fresh random nonce in `RECOMPUTE_KILL_NONCE` and never passes a
++caller's nonce through, and the intended assertion emits the token in its failure message, e.g.
++`assert not is_even(3), "RECOMPUTE-KILL:" + os.environ.get("RECOMPUTE_KILL_NONCE", "") + ":odd-rejected"`.
++Output that carries the witness text but not this run's token is **CRASHED**, with a reason saying
++the witness appeared but no output line is this run's token.
++
++**Whole-line match (normative).** The token counts only as a whole output record, not as a
++substring. stdout and stderr are kept as separate streams (the tool joins them with a line break),
++each is split on LF with one trailing CR removed, and a kill needs a line that either
++
++- is exactly `RECOMPUTE-KILL:<nonce>:<kill_witness>`, or
++- ends with it, immediately preceded by a space or a tab (the runner's frame around the assertion
++  message): `AssertionError: <token>` (plain Python), `E       AssertionError: <token>` and
++  `FAILED t.py::f - AssertionError: <token>` (pytest), `AssertionError: True is not false : <token>`
++  (unittest `assert*` with a msg).
++
++The token is always the whole tail of a record. An exact list of frames matched only the plain
++Python line, so the same `assert cond, token` run under pytest, or a unittest `assert*` carrying the
++token as its msg, scored CRASHED although this run's assertion fired (babyblueviper1, #99 review at
++`3866514`; vector `unittest-message`).
++
++With substring matching, the token of a longer witness (`...:odd-rejected-by-another-assertion`
++for `odd-rejected`), a log line quoting the token mid-line, a token with trailing text, a token
++glued to a preceding word, and a token split across the two streams all counted as this witness's
++kill. (chugarchugarr, #99 follow-up,
++2026-12-04; the same whole-token rule #100 applies to documented identifiers.) A `kill_witness`
++that contains CR or LF is UNVERIFIABLE, because no single line can carry its token. A suite whose
++adapter wraps output in another format has to emit such a line itself. A line that ends with
++this run's token is emitted by this run's suite, so the tail form keeps run attribution; tying it to
++the intended assertion remains the suite author's declaration, as above.
++
++**`mutation_sha256` (normative, byte-exact).** Each result row records `mutation_sha256`, binding the
++verdict to the exact mutation. It is the lowercase hexadecimal SHA-256 of the UTF-8 bytes of
++`json.dumps({k: mutation.get(k) for k in ("file", "find", "replace")}, sort_keys=True,
++separators=(", ", ": "), ensure_ascii=True)`:
++
++- no BOM, no trailing newline, no indentation; keys in the order `file`, `find`, `replace`; other
++  members of the mutation and their order do not contribute;
++- the inputs are decoded JSON values, not their source lexemes; an absent member projects to
++  `null` for hashing, which does not make a malformed mutation executable;
++- in strings, `"` and `\` are escaped; backspace, tab, LF, form feed and CR use the short escapes
++  `\b \t \n \f \r`; every other control character, U+007F and every non-ASCII character uses a
++  lowercase four-hex `\uXXXX` escape, with characters beyond U+FFFF as UTF-16 surrogate pairs;
++- nothing is normalized: not Unicode, path text, slashes or line endings inside values.
++
++The preimage is therefore ASCII, so its UTF-8 bytes are its ASCII bytes. Example: the
++`load-bearing` mutation has preimage `{"file": "mod.py", "find": "n % 2 == 0", "replace": "n % 2 >= 0"}`
++and digest `88c2e140ff68b93fcc569cb5a3266b5b98c803107a7e5a5978c318d6e43ccc41`, which that vector
++pins as a literal.
++
++This is the encoding runs at `658c6b1` already emitted, so it is the v0 rule, and this text pins
++those bytes without migrating anything. (Byte-exact wording: pipavlo82, #99 review; serialization
++finding: babyblueviper1.) The compact encoding (`separators=(",", ":")`, `ensure_ascii=False`)
++that the unmerged review heads `77e14ee` and `a237a83` emitted is a **different identity rule**:
++rows produced there are not v0 digests and must not be relabelled as such. Any change of encoding
++needs a new schema id and a stated rule for verifying v0 rows. This projection is not a general
++JCS implementation.
++
++**What the token establishes.** It is **run attribution**: the failing output came from code that
++read this mutant run's nonce. It is not, by itself, assertion-level semantic attribution: that the
++token comes only from the intended assertion is the suite author's declaration, the same way the
++`kill_witness` names that assertion (pipavlo82, #99 review). Scope, stated rather than hidden: the
++nonce defeats *accidental* matches (static text, logs, earlier runs); a suite written to print the
++token from an unrelated path is the suite author misdeclaring their own assertion, which no
++output-based relation can detect.
++
+ `probe` mutations are informational: survivors are reported as the coverage backlog, not a verdict.
+ 
+ ## The vectors (they gate the gate)
+@@ -77,8 +149,16 @@ the test differs:
+ If the primitive returned the same verdict for both, it could not distinguish real coverage from
+ decorative coverage and would be useless; `check.py` fails in that case.
+ 
+-Five more vectors each exist to red if a specific guard is removed:
++More vectors each exist to red if a specific guard is removed:
+ - `fixtures/crashing` — a mutant that dies without its witness is **CRASHED**, never a kill.
++- `fixtures/unrelated-exception` — an unrelated exception prints the witness text first; without
++  the attributed token it is **CRASHED** / UNVERIFIABLE, not KILLED.
++- `fixtures/witness-prefix` — another assertion fires first with the token of a longer witness
++  that starts with the declared one; substring matching called it a kill. **CRASHED** / UNVERIFIABLE.
++- `fixtures/split-stream` — stdout ends mid-token and stderr carries the last character; glued
++  together they made a token line no stream printed. **CRASHED** / UNVERIFIABLE.
++- `fixtures/metadata-only` — a size preflight on `mod.py` plus a vendored copy; the metadata-
++  preserving control reports `not_observed`, not a false SURVIVED.
+ - `fixtures/stale-bytecode` — execution freshness, below. Both of its mutants are pinned, not one:
+   pinning only the survivor would let a run that got the first mutant wrong still pass.
+ - `fixtures/zero-mutants` — an empty inventory is `ZERO_MUTANTS` / exit 2, not verified-good.
+@@ -166,8 +246,18 @@ distinguishes causes by a reason travelling beside the marker and splitting it e
+ month.
+ 
+ The payload is NUL bytes — invalid in Python source, JSON and Solidity alike — so the control does
+-not quietly assume the target is Python. A red for an unrelated reason reads as *observed* and
+-grading proceeds, which is the conservative direction: it risks doing the work, not skipping it.
++not quietly assume the target is Python.
++
++**Metadata-preserving.** The payload has the file's **exact byte length** and the file keeps its
++**original mtime**, so only a suite that reads the file's *content* can go red. With a fixed-length
++payload, a test that only `stat()`ed the file (a size preflight) went red, the file counted as
++observed, and a same-length mutant on code that never ran was graded **SURVIVED / verified-bad**: a
++false coverage-gap claim. (chugarchugarr, #70 review, 2026-12-03.) Keeping the mtime is safe against
++stale bytecode only because every control runs in a fresh workspace with caches excluded.
++
++Residual, stated rather than hidden: a red for an unrelated content read (e.g. a suite that hashes
++the file without executing it) still reads as *observed*. Binding observation to execution of the
++exact mutated subject needs an adapter (coverage or tracing), which this stdlib tool does not have.
+ 
+ ## Precedence (normative)
+ 
+diff --git a/conformance/mutation-survival-v0/mutation-survival-v0.vectors.json b/conformance/mutation-survival-v0/mutation-survival-v0.vectors.json
+index 5bb2280..e0a5a67 100644
+--- a/conformance/mutation-survival-v0/mutation-survival-v0.vectors.json
++++ b/conformance/mutation-survival-v0/mutation-survival-v0.vectors.json
+@@ -12,7 +12,11 @@
+       "expected_verdict": "verified-good",
+       "expected_mutations": {
+         "is_even always-true": "KILLED"
+-      }
++      },
++      "expected_mutation_sha256": {
++        "is_even always-true": "88c2e140ff68b93fcc569cb5a3266b5b98c803107a7e5a5978c318d6e43ccc41"
++      },
++      "note_digest": "DIGEST CONTROL. The v0 mutation_sha256 rule, pinned as a literal computed from a preimage written by hand from the spec text (no json.dumps): {\"file\": \"mod.py\", \"find\": \"n % 2 == 0\", \"replace\": \"n % 2 >= 0\"}. A serializer change reds here instead of silently re-identifying emitted rows. (pipavlo82, babyblueviper1, #99 review.)"
+     },
+     {
+       "name": "decorative",
+@@ -113,6 +117,87 @@
+       "expected_exit": 1,
+       "expected_verdict": "verified-bad",
+       "note": "A SURVIVED guard is a PROVEN coverage gap; an UNVERIFIABLE row is the absence of a result. Absence must not outrank evidence — this previously reported UNVERIFIABLE / exit 2 while printing the survivor below it, so the machine-readable answer hid a refutation the run had established. Both rows pinned, because pinning only one lets the other regress unseen. (zexoverz, 2026-10-13.)"
++    },
++    {
++      "name": "unrelated-exception",
++      "fixture": "fixtures/unrelated-exception",
++      "class": "guard",
++      "expected_exit": 2,
++      "expected_verdict": "UNVERIFIABLE",
++      "expected_mutations": {
++        "is_even always-true": "CRASHED"
++      },
++      "expected_reasons": {
++        "is_even always-true": "exit 1: kill_witness 'odd-rejected' appeared, but no output line is this run's attributed kill token, so no assertion is shown to have refuted the mutant"
++      },
++      "note": "KILL ATTRIBUTION control. An unrelated exception fires first and its message contains the witness text. Matching that text returned KILLED / verified-good, exit 0. A kill must carry this run's RECOMPUTE_KILL_NONCE. (chugarchugarr, #17 review, 2026-12-03.)"
++    },
++    {
++      "name": "metadata-only",
++      "fixture": "fixtures/metadata-only",
++      "class": "guard",
++      "expected_exit": 2,
++      "expected_verdict": "UNVERIFIABLE",
++      "expected_mutations": {
++        "is_even always-true": "UNVERIFIABLE"
++      },
++      "expected_reasons": {
++        "is_even always-true": "not_observed"
++      },
++      "note": "OBSERVATION control, metadata-preserving. The suite only stats mod.py and runs a vendored copy. A fixed-length destroy payload changed the size, the preflight went red, the file counted as observed, and the same-length mutant was graded SURVIVED / verified-bad: a coverage-gap claim about code that never ran. (chugarchugarr, #70 review, 2026-12-03.)"
++    },
++    {
++      "name": "witness-prefix",
++      "fixture": "fixtures/witness-prefix",
++      "class": "guard",
++      "expected_exit": 2,
++      "expected_verdict": "UNVERIFIABLE",
++      "expected_mutations": {
++        "is_even always-true": "CRASHED"
++      },
++      "expected_reasons": {
++        "is_even always-true": "exit 1: kill_witness 'odd-rejected' appeared, but no output line is this run's attributed kill token, so no assertion is shown to have refuted the mutant"
++      },
++      "note": "WHOLE-TOKEN control. Another assertion fires first with the token of a longer witness that starts with the declared one. Substring matching returned KILLED / verified-good. The token must be a whole output line. (chugarchugarr, #99 follow-up, 2026-12-04.)"
++    },
++    {
++      "name": "split-stream",
++      "fixture": "fixtures/split-stream",
++      "class": "guard",
++      "expected_exit": 2,
++      "expected_verdict": "UNVERIFIABLE",
++      "expected_mutations": {
++        "is_even always-true": "CRASHED"
++      },
++      "expected_reasons": {
++        "is_even always-true": "exit 1 without the declared kill_witness 'odd-rejected' — the mutant died unobserved, which is not a kill"
++      },
++      "note": "STREAM SEPARATOR control. stdout ends mid-token and stderr carries the last character. Joining the streams without a separator made an exact token line that no stream printed. (chugarchugarr, #99 follow-up, 2026-12-04.)"
++    },
++    {
++      "name": "unittest-message",
++      "fixture": "fixtures/unittest-message",
++      "class": "guard",
++      "expected_exit": 0,
++      "expected_verdict": "verified-good",
++      "expected_mutations": {
++        "is_even always-true": "KILLED"
++      },
++      "note": "RUNNER-FRAME control. The intended unittest assertion fires with this run's token as its msg; unittest prints 'AssertionError: True is not false : <token>' (pytest: 'E       AssertionError: <token>'). An exact frame list scored this CRASHED / UNVERIFIABLE. The token as the whole tail of the line, after a space, is this run's kill. (babyblueviper1, #99 review at 3866514.)"
++    },
++    {
++      "name": "glued-prefix",
++      "fixture": "fixtures/glued-prefix",
++      "class": "guard",
++      "expected_exit": 2,
++      "expected_verdict": "UNVERIFIABLE",
++      "expected_mutations": {
++        "is_even always-true": "CRASHED"
++      },
++      "expected_reasons": {
++        "is_even always-true": "exit 1: kill_witness 'odd-rejected' appeared, but no output line is this run's attributed kill token, so no assertion is shown to have refuted the mutant"
++      },
++      "note": "TAIL-BOUNDARY control. Another assertion's message ends with this run's token glued to a longer word ('NOT-RECOMPUTE-KILL:...'). A bare endswith would return KILLED; the tail form needs a space or tab before the token. (babyblueviper1, #99 review at 3866514.)"
+     }
+   ]
+ }
+diff --git a/conformance/mutation-survival-v0/self/mutations.json b/conformance/mutation-survival-v0/self/mutations.json
+index 6ed2325..c36962b 100644
+--- a/conformance/mutation-survival-v0/self/mutations.json
++++ b/conformance/mutation-survival-v0/self/mutations.json
+@@ -1,12 +1,12 @@
+ [
+   {
+     "file": "bin/recompute-mutation-survival",
+-    "find": "        with Workspace(a.dir) as w:\n            open(os.path.join(w, m[\"file\"]), \"w\", encoding=\"utf-8\").write(\n                src.replace(m[\"find\"], m[\"replace\"], 1))\n            rc, out = run(a.test_cmd, w)   # the real tree is never written to, so no restore",
+-    "replace": "        open(full, \"w\", encoding=\"utf-8\").write(src.replace(m[\"find\"], m[\"replace\"], 1))\n        try:\n            rc, out = run(a.test_cmd, a.dir)\n        finally:\n            open(full, \"w\", encoding=\"utf-8\").write(src)",
++    "find": "        with Workspace(a.dir) as w:\n            open(os.path.join(w, m[\"file\"]), \"w\", encoding=\"utf-8\").write(\n                src.replace(m[\"find\"], m[\"replace\"], 1))\n            rc, out = run(a.test_cmd, w, nonce)   # the real tree is never written to, so no restore",
++    "replace": "        open(full, \"w\", encoding=\"utf-8\").write(src.replace(m[\"find\"], m[\"replace\"], 1))\n        try:\n            rc, out = run(a.test_cmd, a.dir, nonce)\n        finally:\n            open(full, \"w\", encoding=\"utf-8\").write(src)",
+     "class": "guard",
+     "label": "per-run isolation removed (mutate in place, restore)",
+     "kill_witness": "FAIL stale-bytecode",
+-    "must": "execution freshness \u2014 the bytes written MUST be the bytes executed"
++    "must": "execution freshness — the bytes written MUST be the bytes executed"
+   },
+   {
+     "file": "bin/recompute-mutation-survival",
+@@ -19,7 +19,7 @@
+   },
+   {
+     "file": "bin/recompute-mutation-survival",
+-    "find": "        elif witness and witness in out:",
++    "find": "        elif token and attributed_kill(out, token):",
+     "replace": "        elif rc != 0:",
+     "class": "guard",
+     "label": "kill relation degraded to any non-zero exit",
+@@ -55,8 +55,8 @@
+   },
+   {
+     "file": "bin/recompute-mutation-survival",
+-    "find": "    with Workspace(a.dir) as w:\n        base_rc, base_out = run(a.test_cmd, w)",
+-    "replace": "    base_rc, base_out = run(a.test_cmd, a.dir)",
++    "find": "    with Workspace(a.dir) as w:\n        base_rc, base_out = run(a.test_cmd, w, secrets.token_hex(16))",
++    "replace": "    base_rc, base_out = run(a.test_cmd, a.dir, secrets.token_hex(16))",
+     "class": "probe",
+     "label": "baseline isolation removed",
+     "kill_witness": "FAIL",
+@@ -88,5 +88,85 @@
+     "label": "verdict precedence reverted (absence outranks evidence)",
+     "kill_witness": "FAIL refutation-outranks",
+     "must": "a proven refutation outranks an UNVERIFIABLE elsewhere"
++  },
++  {
++    "file": "bin/recompute-mutation-survival",
++    "find": "        elif token and attributed_kill(out, token):",
++    "replace": "        elif witness and witness in out:",
++    "class": "guard",
++    "label": "kill attribution removed (witness text alone kills)",
++    "kill_witness": "FAIL unrelated-exception",
++    "must": "a KILL MUST be attributed to the intended assertion in this mutant run, not to matching text"
++  },
++  {
++    "file": "bin/recompute-mutation-survival",
++    "find": "            open(wp, \"wb\").write(b\"\\x00\" * st.st_size)",
++    "replace": "            open(wp, \"wb\").write(b\"\\x00\" * (st.st_size + 1))",
++    "class": "guard",
++    "label": "observation payload changes the file size",
++    "kill_witness": "FAIL metadata-only",
++    "must": "the observation control MUST NOT be satisfiable by a metadata-only read"
++  },
++  {
++    "file": "bin/recompute-mutation-survival",
++    "find": "            os.utime(wp, ns=(st.st_atime_ns, st.st_mtime_ns))",
++    "replace": "            pass",
++    "class": "probe",
++    "label": "observation control keeps mtime",
++    "kill_witness": "FAIL metadata-only",
++    "must": "no vector stats mtime; declared probe so the gap is a named survivor, not counted as covered"
++  },
++  {
++    "file": "bin/recompute-mutation-survival",
++    "find": "        elif token and attributed_kill(out, token):",
++    "replace": "        elif token and token in out:",
++    "class": "guard",
++    "label": "whole-line token match replaced by substring",
++    "kill_witness": "FAIL witness-prefix",
++    "must": "the kill token MUST be a whole output line; the token of a longer witness is not this witness's token"
++  },
++  {
++    "file": "bin/recompute-mutation-survival",
++    "find": "    return r.returncode, (r.stdout or \"\") + \"\\n\" + (r.stderr or \"\")",
++    "replace": "    return r.returncode, (r.stdout or \"\") + (r.stderr or \"\")",
++    "class": "guard",
++    "label": "stream separator removed",
++    "kill_witness": "FAIL split-stream",
++    "must": "stdout and stderr MUST NOT join into a token line neither stream printed"
++  },
++  {
++    "file": "bin/recompute-mutation-survival",
++    "find": "        if line == token or (line.endswith(token) and line[:-len(token)][-1:] in KILL_FRAME_SEPS):",
++    "replace": "        if line == token:",
++    "class": "guard",
++    "label": "runner-frame tail dropped (exact line only)",
++    "kill_witness": "FAIL unittest-message",
++    "must": "a token carried as the assertion message (the documented form) MUST count as a kill"
++  },
++  {
++    "file": "bin/recompute-mutation-survival",
++    "find": "                     sort_keys=True, separators=(\", \", \": \"), ensure_ascii=True)",
++    "replace": "                     sort_keys=True, separators=(\",\", \":\"), ensure_ascii=False)",
++    "class": "guard",
++    "label": "mutation_sha256 encoding changed",
++    "kill_witness": "FAIL load-bearing",
++    "must": "v0 mutation_sha256 MUST keep the encoding emitted rows already carry"
++  },
++  {
++    "file": "bin/recompute-mutation-survival",
++    "find": "        if witness and (\"\\n\" in witness or \"\\r\" in witness):",
++    "replace": "        if False:",
++    "class": "probe",
++    "label": "multi-line witness precondition removed",
++    "kill_witness": "FAIL",
++    "must": "no vector: whole-line matching already makes such a witness unmatchable (CRASHED); the precondition only names the cause"
++  },
++  {
++    "file": "bin/recompute-mutation-survival",
++    "find": "KILL_FRAME_SEPS = (\" \", \"\\t\")",
++    "replace": "KILL_FRAME_SEPS = (\" \", \"\\t\", \"-\")",
++    "class": "guard",
++    "label": "tail boundary loosened (glued token accepted)",
++    "kill_witness": "FAIL glued-prefix"
+   }
+-]
+\ No newline at end of file
++]
+diff --git a/conformance/mutation-survival-v0/suite.json b/conformance/mutation-survival-v0/suite.json
+index 487e428..a757818 100644
+--- a/conformance/mutation-survival-v0/suite.json
++++ b/conformance/mutation-survival-v0/suite.json
+@@ -2,20 +2,20 @@
+   "profile": "mutation_survival.v0",
+   "vectors": {
+     "path": "mutation-survival-v0.vectors.json",
+-    "sha256": "6379abddae69dcfd72ef8e8c308a114ca6ec6cb7ec23e3f0ee48d124f3fa7f2a"
++    "sha256": "0c22cdbf5cf4a250ed4323a4c08dbbbc849d84b8a361eaa865a72179343a7ec0"
+   },
+   "spec": {
+     "path": "mutation-survival-v0.spec.md",
+-    "sha256": "13a9ee8597e0d34e0e5bee01656e9299c52dbaa8927551b83d1fb7b895861e8c"
++    "sha256": "51cc817a83850ed4a30735222b2d6d43fa8f18479f281963b445e64526048154"
+   },
+   "checker": {
+     "path": "check.py",
+-    "sha256": "3de3769d2389deb9536080ec33bad781dc720ef17aa3209733d96bec82dbd60d"
++    "sha256": "8c913e1217c0c597309536b7a2bc0a2d67aebbe9df1ca048d42427916170c98e"
+   },
+   "dependencies": [
+     {
+       "path": "../../bin/recompute-mutation-survival",
+-      "sha256": "75f7f3a501a317286d9aeb855a8bf0c5c56ffa7d91df1c17089657d348a02429"
++      "sha256": "1b7f1a693c6cfd5d77e9832ac15c09485ec894b48c88ff8758fb53708919a1fa"
+     }
+   ],
+   "adapter": {

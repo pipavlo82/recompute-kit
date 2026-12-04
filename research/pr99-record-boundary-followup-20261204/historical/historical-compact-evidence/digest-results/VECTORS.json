@@ -1,0 +1,575 @@
+[
+  {
+    "id": "ascii",
+    "mutation": {
+      "replace": "x = 2",
+      "irrelevant": "ignored",
+      "find": "x = 1",
+      "file": "target.py"
+    }
+  },
+  {
+    "id": "unicode",
+    "mutation": {
+      "replace": "cafe\u0301",
+      "irrelevant": "ignored",
+      "find": "caf\u00e9",
+      "file": "\u0448\u043b\u044f\u0445/\ud83d\ude00.py"
+    }
+  },
+  {
+    "id": "quotes",
+    "mutation": {
+      "replace": "/path/",
+      "irrelevant": "ignored",
+      "find": "a\\b",
+      "file": "a\"b.py"
+    }
+  },
+  {
+    "id": "controls",
+    "mutation": {
+      "replace": "\u007f",
+      "irrelevant": "ignored",
+      "find": "\b\f\n\r\t\u0000\u001f",
+      "file": "tab\t.py"
+    }
+  },
+  {
+    "id": "separators",
+    "mutation": {
+      "replace": "\u2029",
+      "irrelevant": "ignored",
+      "find": "\u2028",
+      "file": "x.py"
+    }
+  },
+  {
+    "id": "bom",
+    "mutation": {
+      "replace": "after\n",
+      "irrelevant": "ignored",
+      "find": "before",
+      "file": "\ufeffname.py"
+    }
+  },
+  {
+    "id": "normalization",
+    "mutation": {
+      "replace": "e\u0301",
+      "irrelevant": "ignored",
+      "find": "\u00e9",
+      "file": "a.py"
+    }
+  },
+  {
+    "id": "literal-escape",
+    "mutation": {
+      "replace": "\u00e9",
+      "irrelevant": "ignored",
+      "find": "\\u00e9",
+      "file": "a.py"
+    }
+  },
+  {
+    "id": "surrogate-high",
+    "mutation": {
+      "replace": "x",
+      "irrelevant": "ignored",
+      "find": "\ud800",
+      "file": "a.py"
+    }
+  },
+  {
+    "id": "surrogate-low",
+    "mutation": {
+      "replace": "x",
+      "irrelevant": "ignored",
+      "find": "\udfff",
+      "file": "a.py"
+    }
+  },
+  {
+    "id": "nonbmp",
+    "mutation": {
+      "replace": "\ud83e\uddea",
+      "irrelevant": "ignored",
+      "find": "\ud83d\ude00",
+      "file": "\ud800\udc00.py"
+    }
+  },
+  {
+    "id": "empty",
+    "mutation": {
+      "file": "",
+      "find": "",
+      "replace": ""
+    }
+  },
+  {
+    "id": "absent-fields-not-admitted-mutation",
+    "mutation": {}
+  },
+  {
+    "id": "history/99-normal-correct-semantic-token",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "correct-semantic-token",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-normal-crash-no-witness",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "crash-no-witness",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-normal-decorative",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "decorative",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-normal-different-assertion-plain",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "different-assertion-plain",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-normal-different-version-executed",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "different-version-executed",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-normal-missing-nonce-token",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "missing-nonce-token",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-normal-plain-intended",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "plain-intended",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-normal-plain-unrelated",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "plain-unrelated",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-normal-read-without-execution",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "read-without-execution",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-normal-stdout-current-token-crash",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "stdout-current-token-crash",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-normal-stdout-witness-unrelated",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "stdout-witness-unrelated",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-normal-unrelated-current-token",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "unrelated-current-token",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-normal-wrong-assertion-current-token",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "wrong-assertion-current-token",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-normal-wrong-nonce-token",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "wrong-nonce-token",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-optimized-correct-semantic-token",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "correct-semantic-token",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-optimized-crash-no-witness",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "crash-no-witness",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-optimized-decorative",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "decorative",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-optimized-different-assertion-plain",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "different-assertion-plain",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-optimized-different-version-executed",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "different-version-executed",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-optimized-missing-nonce-token",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "missing-nonce-token",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-optimized-plain-intended",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "plain-intended",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-optimized-plain-unrelated",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "plain-unrelated",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-optimized-read-without-execution",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "read-without-execution",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-optimized-stdout-current-token-crash",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "stdout-current-token-crash",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-optimized-stdout-witness-unrelated",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "stdout-witness-unrelated",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-optimized-unrelated-current-token",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "unrelated-current-token",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-optimized-wrong-assertion-current-token",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "wrong-assertion-current-token",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-optimized-wrong-nonce-token",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "wrong-nonce-token",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-repeat-correct-semantic-token",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "correct-semantic-token",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-repeat-crash-no-witness",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "crash-no-witness",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-repeat-decorative",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "decorative",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-repeat-different-assertion-plain",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "different-assertion-plain",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-repeat-different-version-executed",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "different-version-executed",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-repeat-missing-nonce-token",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "missing-nonce-token",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-repeat-plain-intended",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "plain-intended",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-repeat-plain-unrelated",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "plain-unrelated",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-repeat-read-without-execution",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "read-without-execution",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-repeat-stdout-current-token-crash",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "stdout-current-token-crash",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-repeat-stdout-witness-unrelated",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "stdout-witness-unrelated",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-repeat-unrelated-current-token",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "unrelated-current-token",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-repeat-wrong-assertion-current-token",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "wrong-assertion-current-token",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  },
+  {
+    "id": "history/99-repeat-wrong-nonce-token",
+    "mutation": {
+      "file": "target.py",
+      "find": "x = 1",
+      "replace": "x = 2",
+      "class": "guard",
+      "label": "wrong-nonce-token",
+      "kill_witness": "SEMANTIC_RULE_A"
+    }
+  }
+]

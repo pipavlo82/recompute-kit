@@ -1,0 +1,32 @@
+[
+  {
+    "name": "normalize-newlines",
+    "status": "DETECTED",
+    "cli_observation": {
+      "version": "current",
+      "case": "bare-CR-midline",
+      "mode": "normal",
+      "actual": "KILLED",
+      "expected": "CRASHED",
+      "exit": 0,
+      "match": false
+    },
+    "direct_double_CR_accept": false,
+    "harness_error": false
+  },
+  {
+    "name": "strip-all-CR",
+    "status": "DETECTED",
+    "cli_observation": {
+      "version": "current",
+      "case": "multiple-CR",
+      "mode": "normal",
+      "actual": "KILLED",
+      "expected": "CRASHED",
+      "exit": 0,
+      "match": false
+    },
+    "direct_double_CR_accept": true,
+    "harness_error": false
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "exit": 2,
+  "verdicts": [
+    "KILLED",
+    "CRASHED"
+  ],
+  "match": true
+}

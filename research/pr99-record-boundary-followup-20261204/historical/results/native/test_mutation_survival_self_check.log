@@ -1,0 +1,3 @@
+OK   positive control — self-check passes as shipped, exit 0
+OK   negative control — without 'stale-bytecode', 'per-run isolation removed' SURVIVED, exit 1
+mutation-survival self-check controls: OK

@@ -1,0 +1,18 @@
+{
+  "dir": "/tmp/pr99-dec4-review/controls/current-optimized-witness-CR/fixture",
+  "dirty": null,
+  "mutations_sha256": "dc71598eb851056c0fe275f562faa6f229e88b7a0d4f4b276b87ca46121cd6bf",
+  "ref": null,
+  "results": [
+    {
+      "class": "guard",
+      "label": "witness-CR",
+      "must": "",
+      "reason": "kill_witness spans more than one line, so no single output line can carry its token",
+      "verdict": "UNVERIFIABLE"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "/tmp/pr99-dec4-venv/bin/python -B check.py",
+  "verdict": "UNVERIFIABLE"
+}

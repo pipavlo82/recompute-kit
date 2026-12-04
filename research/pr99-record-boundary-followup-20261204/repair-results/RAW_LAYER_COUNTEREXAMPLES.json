@@ -1,0 +1,92 @@
+[
+  {
+    "raw_stdout_hex": "5245434f4d505554452d4b494c4c3a6e6f6e63653a72756c652d410a",
+    "raw_stderr_hex": "",
+    "suffix": "\n",
+    "expected": "KILLED",
+    "original": {
+      "captured_text": "RECOMPUTE-KILL:nonce:rule-A\n\n",
+      "captured_hex": "5245434f4d505554452d4b494c4c3a6e6f6e63653a72756c652d410a0a",
+      "observed": "KILLED",
+      "exit": 1
+    },
+    "candidate": {
+      "captured_text": "RECOMPUTE-KILL:nonce:rule-A\n\n",
+      "captured_hex": "5245434f4d505554452d4b494c4c3a6e6f6e63653a72756c652d410a0a",
+      "observed": "KILLED",
+      "exit": 1
+    }
+  },
+  {
+    "raw_stdout_hex": "5245434f4d505554452d4b494c4c3a6e6f6e63653a72756c652d410d0a",
+    "raw_stderr_hex": "",
+    "suffix": "\r\n",
+    "expected": "KILLED",
+    "original": {
+      "captured_text": "RECOMPUTE-KILL:nonce:rule-A\n\n",
+      "captured_hex": "5245434f4d505554452d4b494c4c3a6e6f6e63653a72756c652d410a0a",
+      "observed": "KILLED",
+      "exit": 1
+    },
+    "candidate": {
+      "captured_text": "RECOMPUTE-KILL:nonce:rule-A\r\n\n",
+      "captured_hex": "5245434f4d505554452d4b494c4c3a6e6f6e63653a72756c652d410d0a0a",
+      "observed": "KILLED",
+      "exit": 1
+    }
+  },
+  {
+    "raw_stdout_hex": "5245434f4d505554452d4b494c4c3a6e6f6e63653a72756c652d410d747261696c696e67",
+    "raw_stderr_hex": "",
+    "suffix": "\rtrailing",
+    "expected": "CRASHED",
+    "original": {
+      "captured_text": "RECOMPUTE-KILL:nonce:rule-A\ntrailing\n",
+      "captured_hex": "5245434f4d505554452d4b494c4c3a6e6f6e63653a72756c652d410a747261696c696e670a",
+      "observed": "KILLED",
+      "exit": 1
+    },
+    "candidate": {
+      "captured_text": "RECOMPUTE-KILL:nonce:rule-A\rtrailing\n",
+      "captured_hex": "5245434f4d505554452d4b494c4c3a6e6f6e63653a72756c652d410d747261696c696e670a",
+      "observed": "CRASHED",
+      "exit": 1
+    }
+  },
+  {
+    "raw_stdout_hex": "5245434f4d505554452d4b494c4c3a6e6f6e63653a72756c652d410d0d0a",
+    "raw_stderr_hex": "",
+    "suffix": "\r\r\n",
+    "expected": "CRASHED",
+    "original": {
+      "captured_text": "RECOMPUTE-KILL:nonce:rule-A\n\n\n",
+      "captured_hex": "5245434f4d505554452d4b494c4c3a6e6f6e63653a72756c652d410a0a0a",
+      "observed": "KILLED",
+      "exit": 1
+    },
+    "candidate": {
+      "captured_text": "RECOMPUTE-KILL:nonce:rule-A\r\r\n\n",
+      "captured_hex": "5245434f4d505554452d4b494c4c3a6e6f6e63653a72756c652d410d0d0a0a",
+      "observed": "CRASHED",
+      "exit": 1
+    }
+  },
+  {
+    "raw_stdout_hex": "5245434f4d505554452d4b494c4c3a6e6f6e63653a72756c652d41200a",
+    "raw_stderr_hex": "",
+    "suffix": " \n",
+    "expected": "CRASHED",
+    "original": {
+      "captured_text": "RECOMPUTE-KILL:nonce:rule-A \n\n",
+      "captured_hex": "5245434f4d505554452d4b494c4c3a6e6f6e63653a72756c652d41200a0a",
+      "observed": "CRASHED",
+      "exit": 1
+    },
+    "candidate": {
+      "captured_text": "RECOMPUTE-KILL:nonce:rule-A \n\n",
+      "captured_hex": "5245434f4d505554452d4b494c4c3a6e6f6e63653a72756c652d41200a0a",
+      "observed": "CRASHED",
+      "exit": 1
+    }
+  }
+]

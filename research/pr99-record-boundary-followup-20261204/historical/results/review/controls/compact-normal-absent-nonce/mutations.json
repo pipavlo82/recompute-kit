@@ -1,0 +1,1 @@
+[{"file": "target.py", "find": "x = 1", "replace": "x = 2", "class": "guard", "label": "absent-nonce", "kill_witness": "rule-A"}]

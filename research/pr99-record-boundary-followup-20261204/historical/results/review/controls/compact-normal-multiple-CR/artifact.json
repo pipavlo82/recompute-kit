@@ -1,0 +1,18 @@
+{
+  "dir": "/tmp/pr99-dec4-review/controls/compact-normal-multiple-CR/fixture",
+  "dirty": null,
+  "mutations_sha256": "8f3f2301fa2c94badd225c4db8e839dc527fc9e9bee9befeb5c431456e56beea",
+  "ref": null,
+  "results": [
+    {
+      "class": "guard",
+      "label": "multiple-CR",
+      "must": "",
+      "mutation_sha256": "9d4a6776a6a164c1335ba62eab8bb00972799e0fff72714e1463cf14bdc44c36",
+      "verdict": "KILLED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "/tmp/pr99-dec4-venv/bin/python -B check.py",
+  "verdict": "verified-good"
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "input": "RECOMPUTE-KILL:n:rule-A",
+    "normative_LF_one_CR": true,
+    "current": true
+  },
+  {
+    "input": "RECOMPUTE-KILL:n:rule-A\r",
+    "normative_LF_one_CR": true,
+    "current": true
+  },
+  {
+    "input": "RECOMPUTE-KILL:n:rule-A\r\r",
+    "normative_LF_one_CR": false,
+    "current": true
+  },
+  {
+    "input": "RECOMPUTE-KILL:n:rule-A\rtrailing",
+    "normative_LF_one_CR": false,
+    "current": false
+  },
+  {
+    "input": "log: RECOMPUTE-KILL:n:rule-A",
+    "normative_LF_one_CR": true,
+    "current": true
+  },
+  {
+    "input": "RECOMPUTE-KILL:n:rule-A ",
+    "normative_LF_one_CR": false,
+    "current": false
+  },
+  {
+    "input": "RECOMPUTE-KILL:n:rule-A\n",
+    "normative_LF_one_CR": true,
+    "current": true
+  },
+  {
+    "input": "RECOMPUTE-KILL:n:rule-A\u000b",
+    "normative_LF_one_CR": false,
+    "current": false
+  }
+]

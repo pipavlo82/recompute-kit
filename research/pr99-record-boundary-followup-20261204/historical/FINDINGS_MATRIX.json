@@ -1,0 +1,64 @@
+[
+  {
+    "id": "D01",
+    "classification": "VERIFIED",
+    "subject": "legacy v0 digest",
+    "result": "55/55 Python-TypeScript/current matches;42/42 historical rows; literal88c2e140 verified independently",
+    "evidence": [
+      "results/review/DIGEST_RESULTS.json",
+      "results/review/LITERAL.json",
+      "NORMATIVE_DIGEST_MATRIX.json"
+    ]
+  },
+  {
+    "id": "T01",
+    "classification": "VERIFIED",
+    "subject": "runner compatibility repair",
+    "result": "Actual pytest9.0.3 and unittest KILLED at current, CRASHED at3866514; plain Python stays KILLED",
+    "evidence": [
+      "results/review/TOKEN_RESULTS.json"
+    ]
+  },
+  {
+    "id": "T02",
+    "classification": "VERIFIED_SCOPED",
+    "subject": "tail/log attribution",
+    "result": "Space/tab-delimited tail accepted, midline/glued/suffix/streamsplit rejected. Run attribution only, not assertion attribution. Normative subsection is explicit; CLI help has stale wording."
+  },
+  {
+    "id": "F01",
+    "classification": "CONFIRMED_DISCREPANCY",
+    "subject": "LF/one-terminal-CR normative record grammar",
+    "verdict": "ITERATE",
+    "result": "Universal newline normalization accepts raw token+CR+trailing. rstrip(CR) removes more than one terminal CR. Two minimal raw byte controls disagree with literal spec; fullCLI reportsKILLED where strict grammar wouldCRASH. Already present3866514; not introducedbyFederico repair.",
+    "evidence": [
+      "results/records/RESULTS.json",
+      "results/review/RECORD_BOUNDARIES.json",
+      "results/review/TOKEN_RESULTS.json"
+    ]
+  },
+  {
+    "id": "R01",
+    "classification": "VERIFIED_SCOPED",
+    "subject": "native regressions",
+    "result": "16vectors normal/repeat/O,16guardkills/3probe survivors,47of55suitespass/6notrun/2skipped;all named regression scripts pass"
+  },
+  {
+    "id": "R02",
+    "classification": "VERIFIED_SCOPED",
+    "subject": "historical controls",
+    "result": "153observations,16concurrentruns48uniquenonces,firstmutanttokenreuseCRASHED,6physical historical regressions detected"
+  },
+  {
+    "id": "M01",
+    "classification": "VERIFIED_SCOPED",
+    "subject": "physical mutation campaign",
+    "result": "7ownstructuredregressionsdetected;native3survivorspreserved. Multiline andmtime probes detected by independentcontrols;baselineisolation gapnotclosed. No harness error treated as kill."
+  },
+  {
+    "id": "I01",
+    "classification": "VERIFIED_SCOPED",
+    "subject": "stack and MCP",
+    "result": "#70ancestor;MCP/server,runner,recompute-repo,allowlistbytesunchanged;actualSDK11/11networknonewithmockedexecution. Notproductionexecutioncertification."
+  }
+]

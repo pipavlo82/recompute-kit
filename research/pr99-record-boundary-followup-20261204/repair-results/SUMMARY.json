@@ -1,0 +1,56 @@
+{
+  "candidate_matches": 54,
+  "candidate_cases": 54,
+  "original_normative_mismatches": [
+    {
+      "case": "bare-CR-midline",
+      "mode": "normal"
+    },
+    {
+      "case": "multiple-CR",
+      "mode": "normal"
+    },
+    {
+      "case": "bare-CR-midline",
+      "mode": "optimized"
+    },
+    {
+      "case": "multiple-CR",
+      "mode": "optimized"
+    }
+  ],
+  "candidate_digest_matches": 55,
+  "repair_mutations": [
+    {
+      "name": "normalize-newlines",
+      "status": "DETECTED",
+      "cli_observation": {
+        "version": "current",
+        "case": "bare-CR-midline",
+        "mode": "normal",
+        "actual": "KILLED",
+        "expected": "CRASHED",
+        "exit": 0,
+        "match": false
+      },
+      "direct_double_CR_accept": false,
+      "harness_error": false
+    },
+    {
+      "name": "strip-all-CR",
+      "status": "DETECTED",
+      "cli_observation": {
+        "version": "current",
+        "case": "multiple-CR",
+        "mode": "normal",
+        "actual": "KILLED",
+        "expected": "CRASHED",
+        "exit": 0,
+        "match": false
+      },
+      "direct_double_CR_accept": true,
+      "harness_error": false
+    }
+  ],
+  "scope": "Output-only framing/run attribution; no assertion attribution proof"
+}

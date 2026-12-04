@@ -1,0 +1,18 @@
+{
+  "dir": "/tmp/pr99-dec4-review/controls/current-repeat-witness-LF/fixture",
+  "dirty": null,
+  "mutations_sha256": "e5a925d2d388fd0dbf443fa8a3b1986b1bbc0f25f0247e119a191d86359f9e80",
+  "ref": null,
+  "results": [
+    {
+      "class": "guard",
+      "label": "witness-LF",
+      "must": "",
+      "reason": "kill_witness spans more than one line, so no single output line can carry its token",
+      "verdict": "UNVERIFIABLE"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "/tmp/pr99-dec4-venv/bin/python -B check.py",
+  "verdict": "UNVERIFIABLE"
+}

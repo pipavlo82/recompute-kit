@@ -1,0 +1,57 @@
+[
+  {
+    "requirement": "file/find/replace projection; absent projects null, not admission",
+    "current_spec": "MATCH",
+    "evidence": "mutation_sha256 normative subsection; independent DIGEST_RESULTS.json and literal preimage"
+  },
+  {
+    "requirement": "sorted key order file/find/replace",
+    "current_spec": "MATCH",
+    "evidence": "mutation_sha256 normative subsection; independent DIGEST_RESULTS.json and literal preimage"
+  },
+  {
+    "requirement": "comma-space and colon-space separators",
+    "current_spec": "MATCH",
+    "evidence": "mutation_sha256 normative subsection; independent DIGEST_RESULTS.json and literal preimage"
+  },
+  {
+    "requirement": "ensure_ascii=True",
+    "current_spec": "MATCH",
+    "evidence": "mutation_sha256 normative subsection; independent DIGEST_RESULTS.json and literal preimage"
+  },
+  {
+    "requirement": "no indentation/BOM/trailing LF",
+    "current_spec": "MATCH",
+    "evidence": "mutation_sha256 normative subsection; independent DIGEST_RESULTS.json and literal preimage"
+  },
+  {
+    "requirement": "quote/backslash plus short JSON control escapes",
+    "current_spec": "MATCH",
+    "evidence": "mutation_sha256 normative subsection; independent DIGEST_RESULTS.json and literal preimage"
+  },
+  {
+    "requirement": "U+007F and nonASCII lower hex escapes",
+    "current_spec": "MATCH",
+    "evidence": "mutation_sha256 normative subsection; independent DIGEST_RESULTS.json and literal preimage"
+  },
+  {
+    "requirement": "nonBMP UTF16 surrogate pairs",
+    "current_spec": "MATCH",
+    "evidence": "mutation_sha256 normative subsection; independent DIGEST_RESULTS.json and literal preimage"
+  },
+  {
+    "requirement": "decoded values, ignores extra fields and input key order",
+    "current_spec": "MATCH",
+    "evidence": "mutation_sha256 normative subsection; independent DIGEST_RESULTS.json and literal preimage"
+  },
+  {
+    "requirement": "no Unicode/path/slash/line ending normalization",
+    "current_spec": "MATCH",
+    "evidence": "mutation_sha256 normative subsection; independent DIGEST_RESULTS.json and literal preimage"
+  },
+  {
+    "requirement": "compact artifacts not migrated; new identity rule requires distinct version",
+    "current_spec": "MATCH",
+    "evidence": "mutation_sha256 normative subsection; independent DIGEST_RESULTS.json and literal preimage"
+  }
+]

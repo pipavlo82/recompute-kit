@@ -1,0 +1,17 @@
+{
+  "dir": "/tmp/pr99-dec4-history/controls/70-normal-correct-semantic-token/fixture",
+  "dirty": null,
+  "mutations_sha256": "1bec272223be1bfd368b0724d72246849031230981926efcfe3c0857cfa40845",
+  "ref": null,
+  "results": [
+    {
+      "class": "guard",
+      "label": "correct-semantic-token",
+      "must": "",
+      "verdict": "KILLED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "/tmp/pr99-dec4-venv/bin/python -B check.py",
+  "verdict": "verified-good"
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "case": "vectors-normal",
+    "exit": 0
+  },
+  {
+    "case": "vectors-repeat",
+    "exit": 0
+  },
+  {
+    "case": "vectors-O",
+    "exit": 0
+  },
+  {
+    "case": "self-check",
+    "exit": 0
+  },
+  {
+    "case": "test_mutation_survival_self_check",
+    "exit": 0
+  },
+  {
+    "case": "test_mutation_survival_cache_precondition",
+    "exit": 0
+  },
+  {
+    "case": "test_mutation_inventory_nonempty",
+    "exit": 0
+  },
+  {
+    "case": "test_self_grading_nonempty",
+    "exit": 0
+  },
+  {
+    "case": "test_wired_tests",
+    "exit": 0
+  },
+  {
+    "case": "test_recompute_repo_allowlist",
+    "exit": 0
+  },
+  {
+    "case": "full-conformance",
+    "exit": 0
+  }
+]

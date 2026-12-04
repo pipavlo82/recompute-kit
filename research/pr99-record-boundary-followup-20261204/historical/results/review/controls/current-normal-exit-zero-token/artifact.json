@@ -1,0 +1,18 @@
+{
+  "dir": "/tmp/pr99-dec4-review/controls/current-normal-exit-zero-token/fixture",
+  "dirty": null,
+  "mutations_sha256": "c39523019f68e1a356f2dad15ab1f43ccdd02d9f91ba14332b3ef8c1982f5766",
+  "ref": null,
+  "results": [
+    {
+      "class": "guard",
+      "label": "exit-zero-token",
+      "must": "",
+      "mutation_sha256": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+      "verdict": "SURVIVED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "/tmp/pr99-dec4-venv/bin/python -B check.py",
+  "verdict": "verified-bad"
+}

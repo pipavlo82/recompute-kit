@@ -1,0 +1,37 @@
+--- a/bin/recompute-mutation-survival
++++ b/bin/recompute-mutation-survival
+@@ -57,7 +57,7 @@
+           obligations are demonstrably load-bearing in the implementation, not merely declared: the
+           gate becomes a conformance property of the specification itself, not just of the code.
+ """
+-import sys, os, json, argparse, subprocess, hashlib, shutil, tempfile, secrets
++import sys, os, json, argparse, subprocess, hashlib, shutil, tempfile, secrets, io
+ 
+ # EXECUTION FRESHNESS. A mutant is only evidence if the bytes written are the bytes that ran. They
+ # are not, by default: CPython validates timestamp .pyc files on (source mtime seconds, source
+@@ -102,11 +102,14 @@
+         env["RECOMPUTE_KILL_NONCE"] = nonce
+     else:
+         env.pop("RECOMPUTE_KILL_NONCE", None)   # never inherit a caller's nonce
+-    r = subprocess.run(cmd, cwd=cwd, shell=True, capture_output=True, text=True, env=env)
++    r = subprocess.run(cmd, cwd=cwd, shell=True, capture_output=True, env=env)
+     # STREAM SEPARATOR. The kill token is matched per output LINE, so the two streams must not run
+     # together: stdout ending mid-token plus stderr carrying the rest joined into one exact token
+     # line nobody printed. (chugarchugarr, #99 follow-up, 2026-12-04.)
+-    return r.returncode, (r.stdout or "") + "\n" + (r.stderr or "")
++    # Decode with the existing default encoding/strict error behavior, preserving CR/LF.
++    def decode_record_bytes(data):
++        return io.TextIOWrapper(io.BytesIO(data or b""), newline="").read()
++    return r.returncode, decode_record_bytes(r.stdout) + "\n" + decode_record_bytes(r.stderr)
+ 
+ KILL_FRAME_SEPS = (" ", "\t")
+ 
+@@ -121,7 +124,7 @@
+     An exact-frame list only matched the first, so a real attributed kill under pytest or a unittest
+     assert* scored CRASHED and the run UNVERIFIABLE. (babyblueviper1, #99 review at 3866514.)"""
+     for line in out.split("\n"):
+-        line = line.rstrip("\r")
++        line = line[:-1] if line.endswith("\r") else line
+         if line == token or (line.endswith(token) and line[:-len(token)][-1:] in KILL_FRAME_SEPS):
+             return True
+     return False

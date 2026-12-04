@@ -1,0 +1,18 @@
+{
+  "dir": "/tmp/pr99-dec4-review/controls/compact-repeat-actual-unittest/fixture",
+  "dirty": null,
+  "mutations_sha256": "789029030686769c3bcc0131d7f0fc09ec536befd0d685709e26636cd4445e48",
+  "ref": null,
+  "results": [
+    {
+      "class": "guard",
+      "label": "actual-unittest",
+      "must": "",
+      "mutation_sha256": "9d4a6776a6a164c1335ba62eab8bb00972799e0fff72714e1463cf14bdc44c36",
+      "verdict": "KILLED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "/tmp/pr99-dec4-venv/bin/python -B check.py",
+  "verdict": "verified-good"
+}

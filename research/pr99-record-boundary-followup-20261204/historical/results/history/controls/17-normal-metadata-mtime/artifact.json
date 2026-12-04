@@ -1,0 +1,16 @@
+{
+  "dir": "/tmp/pr99-dec4-history/controls/17-normal-metadata-mtime/fixture",
+  "mutations_sha256": "1ff351268a3fe2a3dcd521f0141dfb2f670185066911effccfde1c890c4e1325",
+  "results": [
+    {
+      "class": "guard",
+      "label": "metadata-mtime",
+      "must": "",
+      "reason": "exit 1 without the declared kill_witness 'SEMANTIC_RULE_A' \u2014 the mutant died unobserved, which is not a kill",
+      "verdict": "CRASHED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "/tmp/pr99-dec4-venv/bin/python -B check.py",
+  "verdict": "UNVERIFIABLE"
+}

@@ -1,0 +1,18 @@
+{
+  "dir": "/tmp/pr99-dec4-review/controls/compact-optimized-witness-LF/fixture",
+  "dirty": null,
+  "mutations_sha256": "e5a925d2d388fd0dbf443fa8a3b1986b1bbc0f25f0247e119a191d86359f9e80",
+  "ref": null,
+  "results": [
+    {
+      "class": "guard",
+      "label": "witness-LF",
+      "must": "",
+      "mutation_sha256": "9d4a6776a6a164c1335ba62eab8bb00972799e0fff72714e1463cf14bdc44c36",
+      "verdict": "KILLED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "/tmp/pr99-dec4-venv/bin/python -B check.py",
+  "verdict": "verified-good"
+}

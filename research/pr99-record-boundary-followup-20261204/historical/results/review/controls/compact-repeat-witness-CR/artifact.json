@@ -1,0 +1,19 @@
+{
+  "dir": "/tmp/pr99-dec4-review/controls/compact-repeat-witness-CR/fixture",
+  "dirty": null,
+  "mutations_sha256": "dc71598eb851056c0fe275f562faa6f229e88b7a0d4f4b276b87ca46121cd6bf",
+  "ref": null,
+  "results": [
+    {
+      "class": "guard",
+      "label": "witness-CR",
+      "must": "",
+      "mutation_sha256": "9d4a6776a6a164c1335ba62eab8bb00972799e0fff72714e1463cf14bdc44c36",
+      "reason": "exit 1 without the declared kill_witness 'rule-A\\rB' \u2014 the mutant died unobserved, which is not a kill",
+      "verdict": "CRASHED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "/tmp/pr99-dec4-venv/bin/python -B check.py",
+  "verdict": "UNVERIFIABLE"
+}

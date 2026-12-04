@@ -1,0 +1,6 @@
+{
+  "producing_commit": "a237a83dacf88c1fb3934673884e39c50c9cb6bf",
+  "cross_language_compact_matches": 55,
+  "legacy_historical_rows_matching_compact": 0,
+  "note": "Compact artifacts remain historically labelled v0; semantics require producing source identity. No artifact label or digest rewritten."
+}

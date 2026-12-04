@@ -1,0 +1,5 @@
+3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]
+    def _translate_newlines(self, data, encoding, errors):
+        data = data.decode(encoding, errors)
+        return data.replace("\r\n", "\n").replace("\r", "\n")
+

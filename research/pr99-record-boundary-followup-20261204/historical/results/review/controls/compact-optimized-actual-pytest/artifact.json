@@ -1,0 +1,18 @@
+{
+  "dir": "/tmp/pr99-dec4-review/controls/compact-optimized-actual-pytest/fixture",
+  "dirty": null,
+  "mutations_sha256": "69d0b9526ba59cd0c6c4017856f2a6aa11ee051036b8287c11a1cb220d48cbd9",
+  "ref": null,
+  "results": [
+    {
+      "class": "guard",
+      "label": "actual-pytest",
+      "must": "",
+      "mutation_sha256": "9d4a6776a6a164c1335ba62eab8bb00972799e0fff72714e1463cf14bdc44c36",
+      "verdict": "KILLED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "/tmp/pr99-dec4-venv/bin/python -m pytest -q check.py",
+  "verdict": "verified-good"
+}

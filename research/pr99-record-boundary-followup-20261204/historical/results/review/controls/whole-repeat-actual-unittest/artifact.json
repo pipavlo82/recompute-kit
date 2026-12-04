@@ -1,0 +1,19 @@
+{
+  "dir": "/tmp/pr99-dec4-review/controls/whole-repeat-actual-unittest/fixture",
+  "dirty": null,
+  "mutations_sha256": "789029030686769c3bcc0131d7f0fc09ec536befd0d685709e26636cd4445e48",
+  "ref": null,
+  "results": [
+    {
+      "class": "guard",
+      "label": "actual-unittest",
+      "must": "",
+      "mutation_sha256": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+      "reason": "exit 1: kill_witness 'rule-A' appeared, but no output line is this run's attributed kill token, so no assertion is shown to have refuted the mutant",
+      "verdict": "CRASHED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "/tmp/pr99-dec4-venv/bin/python -B check.py",
+  "verdict": "UNVERIFIABLE"
+}

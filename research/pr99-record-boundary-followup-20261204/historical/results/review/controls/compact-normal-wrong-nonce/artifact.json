@@ -1,0 +1,19 @@
+{
+  "dir": "/tmp/pr99-dec4-review/controls/compact-normal-wrong-nonce/fixture",
+  "dirty": null,
+  "mutations_sha256": "6ac0cbb8877a1a65a91047e785f435402eea4058038eb03dc079704010cd8787",
+  "ref": null,
+  "results": [
+    {
+      "class": "guard",
+      "label": "wrong-nonce",
+      "must": "",
+      "mutation_sha256": "9d4a6776a6a164c1335ba62eab8bb00972799e0fff72714e1463cf14bdc44c36",
+      "reason": "exit 1: kill_witness 'rule-A' appeared without this run's attributed kill token, so no assertion is shown to have refuted the mutant",
+      "verdict": "CRASHED"
+    }
+  ],
+  "schema": "recompute-kit.mutation-survival.v0",
+  "test_cmd": "/tmp/pr99-dec4-venv/bin/python -B check.py",
+  "verdict": "UNVERIFIABLE"
+}

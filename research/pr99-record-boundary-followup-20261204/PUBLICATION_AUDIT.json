@@ -1,0 +1,43 @@
+{
+  "scanned": 10474,
+  "hits": [],
+  "licenses": [
+    {
+      "archive": "historical\\sources\\base70.tar",
+      "CC0": true
+    },
+    {
+      "archive": "historical\\sources\\chugar.tar",
+      "CC0": true
+    },
+    {
+      "archive": "historical\\sources\\compact.tar",
+      "CC0": true
+    },
+    {
+      "archive": "historical\\sources\\current.tar",
+      "CC0": true
+    },
+    {
+      "archive": "historical\\sources\\legacy.tar",
+      "CC0": true
+    },
+    {
+      "archive": "historical\\sources\\pr17.tar",
+      "CC0": true
+    },
+    {
+      "archive": "historical\\sources\\pr70.tar",
+      "CC0": true
+    },
+    {
+      "archive": "historical\\sources\\pr99.tar",
+      "CC0": true
+    },
+    {
+      "archive": "historical\\sources\\whole.tar",
+      "CC0": true
+    }
+  ],
+  "private_materials": "Only public Git snapshots/comments and our local research; no private correspondence. Local provenance paths retained. Pattern scan is not exhaustive secret detection."
+}
