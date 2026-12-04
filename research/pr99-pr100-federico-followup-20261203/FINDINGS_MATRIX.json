@@ -1,0 +1,24 @@
+{
+  "pr99": {
+    "reviewed_head": "a237a83dacf88c1fb3934673884e39c50c9cb6bf",
+    "acquisition_head": "77e14eed36038021661d7cd76a1fe021e0cdc529",
+    "verdict": "ITERATE",
+    "serialization_ambiguity": "CONFIRMED at old head; new rule explicit",
+    "historical_compatibility": "0/42 compact,42/42 legacy; historical rows repeat one tuple",
+    "python_typescript": "55/55 MATCH for both generations",
+    "broader_rebased_paths": "NOT_REVIEWED",
+    "minimal_change": "Pin legacy separators and ensure_ascii=True; otherwise distinguish new generation and retain legacy verification"
+  },
+  "pr100": {
+    "reviewed_head": "4c5ee3e2d99a3744d5b308a9644be4480d523a75",
+    "verdict": "APPROVE_SCOPED",
+    "substring_counterexample": "CONFIRMED old, blocked current",
+    "boundary_properties": "12/12 cases;65536 surrounding pairs match",
+    "end_to_end": "24/24 normal and optimized",
+    "field_enforcement": "NOT_ESTABLISHED, now explicitly disclaimed",
+    "physical_mutations": {
+      "substring_substitution": "KILLED",
+      "substring_selection": "SURVIVED at final-pin boundary; component trace detects changed selection"
+    }
+  }
+}

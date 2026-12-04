@@ -1,0 +1,137 @@
+[
+  {
+    "case": "full",
+    "input": "0x3434343434343434343434343434343434343434343434343434343434343434",
+    "independent_positions": [
+      2
+    ],
+    "proposed_positions": [
+      2
+    ],
+    "current_positions": [
+      2
+    ],
+    "match": true
+  },
+  {
+    "case": "bare",
+    "input": "3434343434343434343434343434343434343434343434343434343434343434",
+    "independent_positions": [
+      0
+    ],
+    "proposed_positions": [
+      0
+    ],
+    "current_positions": [
+      0
+    ],
+    "match": true
+  },
+  {
+    "case": "uppercase",
+    "input": "0X3434343434343434343434343434343434343434343434343434343434343434",
+    "independent_positions": [
+      2
+    ],
+    "proposed_positions": [
+      2
+    ],
+    "current_positions": [
+      2
+    ],
+    "match": true
+  },
+  {
+    "case": "prefix-long",
+    "input": "0x3434343434343434343434343434343434343434343434343434343434343434abababababababababababababababababababababababababababababababab",
+    "independent_positions": [],
+    "proposed_positions": [],
+    "current_positions": [],
+    "match": true
+  },
+  {
+    "case": "suffix-long",
+    "input": "0xabababababababababababababababababababababababababababababababab3434343434343434343434343434343434343434343434343434343434343434",
+    "independent_positions": [],
+    "proposed_positions": [],
+    "current_positions": [],
+    "match": true
+  },
+  {
+    "case": "middle-long",
+    "input": "0xab3434343434343434343434343434343434343434343434343434343434343434cd",
+    "independent_positions": [],
+    "proposed_positions": [],
+    "current_positions": [],
+    "match": true
+  },
+  {
+    "case": "hex-left",
+    "input": "a3434343434343434343434343434343434343434343434343434343434343434",
+    "independent_positions": [],
+    "proposed_positions": [],
+    "current_positions": [],
+    "match": true
+  },
+  {
+    "case": "hex-right",
+    "input": "3434343434343434343434343434343434343434343434343434343434343434f",
+    "independent_positions": [],
+    "proposed_positions": [],
+    "current_positions": [],
+    "match": true
+  },
+  {
+    "case": "nonhex-delimited",
+    "input": "tag_3434343434343434343434343434343434343434343434343434343434343434_end",
+    "independent_positions": [
+      4
+    ],
+    "proposed_positions": [
+      4
+    ],
+    "current_positions": [
+      4
+    ],
+    "match": true
+  },
+  {
+    "case": "multiple",
+    "input": "0x3434343434343434343434343434343434343434343434343434343434343434 0x3434343434343434343434343434343434343434343434343434343434343434",
+    "independent_positions": [
+      2,
+      69
+    ],
+    "proposed_positions": [
+      2,
+      69
+    ],
+    "current_positions": [
+      2,
+      69
+    ],
+    "match": true
+  },
+  {
+    "case": "long-plus-note",
+    "input": "0x3434343434343434343434343434343434343434343434343434343434343434abababababababababababababababababababababababababababababababab 0x3434343434343434343434343434343434343434343434343434343434343434",
+    "independent_positions": [
+      133
+    ],
+    "proposed_positions": [
+      133
+    ],
+    "current_positions": [
+      133
+    ],
+    "match": true
+  },
+  {
+    "case": "address-short",
+    "input": "0x3434343434343434343434343434343434343434",
+    "independent_positions": [],
+    "proposed_positions": [],
+    "current_positions": [],
+    "match": true
+  }
+]

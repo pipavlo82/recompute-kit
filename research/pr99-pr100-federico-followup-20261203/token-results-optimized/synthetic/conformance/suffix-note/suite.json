@@ -1,0 +1,17 @@
+{
+  "profile": "suffix_note",
+  "vectors": {
+    "path": "vectors.json",
+    "sha256": "919f3c1cdd327bba4dcc475e3f32334dc421c796c5265e4ea7c2e9b6d16c5c77"
+  },
+  "adapter": {
+    "kind": "stdio",
+    "cmd": "python3 check.py",
+    "contract": "self_grading"
+  },
+  "runtime": {
+    "commands": [
+      "python3"
+    ]
+  }
+}

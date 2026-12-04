@@ -1,0 +1,17 @@
+{
+  "profile": "prefix_note_Federico",
+  "vectors": {
+    "path": "vectors.json",
+    "sha256": "af3a81ef3ecd09b58b3c40e800fa4fac2146a4628c2b106e9ea2ae75e04bee43"
+  },
+  "adapter": {
+    "kind": "stdio",
+    "cmd": "python3 check.py",
+    "contract": "self_grading"
+  },
+  "runtime": {
+    "commands": [
+      "python3"
+    ]
+  }
+}

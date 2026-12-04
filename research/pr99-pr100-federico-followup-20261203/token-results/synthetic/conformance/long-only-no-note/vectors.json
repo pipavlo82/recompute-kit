@@ -1,0 +1,8 @@
+{
+  "vectors": [
+    {
+      "expected_sig": "0x3434343434343434343434343434343434343434343434343434343434343434abababababababababababababababababababababababababababababababab",
+      "other": "0x5656565656565656565656565656565656565656565656565656565656565656"
+    }
+  ]
+}

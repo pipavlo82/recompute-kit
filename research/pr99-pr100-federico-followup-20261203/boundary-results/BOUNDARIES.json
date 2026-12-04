@@ -1,0 +1,17 @@
+{
+  "ASCII_Latin1_surrounding_pairs": 65536,
+  "mismatches": [],
+  "component_selection_trace": [
+    {
+      "variant": "healthy",
+      "downstream_calls": 0,
+      "final_pin": false
+    },
+    {
+      "variant": "selection-reverted",
+      "downstream_calls": 1,
+      "final_pin": false
+    }
+  ],
+  "scope": "regex boundary property and isolated selection trace, not65536 checker executions"
+}

@@ -1,0 +1,17 @@
+{
+  "profile": "long_only_no_note",
+  "vectors": {
+    "path": "vectors.json",
+    "sha256": "ac8cd545495c7235ca3083ef5b92d60036387e10feb7529b661a95a57e6bc361"
+  },
+  "adapter": {
+    "kind": "stdio",
+    "cmd": "python3 check.py",
+    "contract": "self_grading"
+  },
+  "runtime": {
+    "commands": [
+      "python3"
+    ]
+  }
+}

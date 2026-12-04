@@ -1,0 +1,12 @@
+{
+  "zip_sha256": "cc2bcb80a6a5ca558cd73fa6d7f0f64d698b5fb8cd1e831491a5dda5c482b1f3",
+  "payloads": 223,
+  "scanned_members": 2668,
+  "hits": [],
+  "source_licenses": {
+    "sources/pr100-current.tar": "CC0 1.0 Universal\n\nTo the extent possible under law, the authors have dedicated all copyright and\nrelated and neighboring rights to this software to the public domain worldwide.\nThis software is distributed without any warranty.\n\nYou should have received a copy of the CC0 Public Domain Dedication along with this\nsoftware. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.\n\nSPDX-License-Identifier: CC0-1.0\n",
+    "sources/pr100-old.tar": "CC0 1.0 Universal\n\nTo the extent possible under law, the authors have dedicated all copyright and\nrelated and neighboring rights to this software to the public domain worldwide.\nThis software is distributed without any warranty.\n\nYou should have received a copy of the CC0 Public Domain Dedication along with this\nsoftware. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.\n\nSPDX-License-Identifier: CC0-1.0\n",
+    "sources/pr99-current.tar": "CC0 1.0 Universal\n\nTo the extent possible under law, the authors have dedicated all copyright and\nrelated and neighboring rights to this software to the public domain worldwide.\nThis software is distributed without any warranty.\n\nYou should have received a copy of the CC0 Public Domain Dedication along with this\nsoftware. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.\n\nSPDX-License-Identifier: CC0-1.0\n",
+    "sources/pr99-old.tar": "CC0 1.0 Universal\n\nTo the extent possible under law, the authors have dedicated all copyright and\nrelated and neighboring rights to this software to the public domain worldwide.\nThis software is distributed without any warranty.\n\nYou should have received a copy of the CC0 Public Domain Dedication along with this\nsoftware. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.\n\nSPDX-License-Identifier: CC0-1.0\n"
+  }
+}

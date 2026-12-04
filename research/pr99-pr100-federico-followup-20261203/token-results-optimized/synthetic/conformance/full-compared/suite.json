@@ -1,0 +1,17 @@
+{
+  "profile": "full_compared",
+  "vectors": {
+    "path": "vectors.json",
+    "sha256": "25d967c9e8a471f1b0a1211587e11f27d63843ce1eb7c9653519623c67e4754c"
+  },
+  "adapter": {
+    "kind": "stdio",
+    "cmd": "python3 check.py",
+    "contract": "self_grading"
+  },
+  "runtime": {
+    "commands": [
+      "python3"
+    ]
+  }
+}

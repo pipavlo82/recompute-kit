@@ -1,0 +1,254 @@
+[
+  {
+    "id": "history/99-normal-correct-semantic-token",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-normal-crash-no-witness",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-normal-decorative",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-normal-different-assertion-plain",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-normal-different-version-executed",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-normal-missing-nonce-token",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-normal-plain-intended",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-normal-plain-unrelated",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-normal-read-without-execution",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-normal-stdout-current-token-crash",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-normal-stdout-witness-unrelated",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-normal-unrelated-current-token",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-normal-wrong-assertion-current-token",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-normal-wrong-nonce-token",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-optimized-correct-semantic-token",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-optimized-crash-no-witness",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-optimized-decorative",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-optimized-different-assertion-plain",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-optimized-different-version-executed",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-optimized-missing-nonce-token",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-optimized-plain-intended",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-optimized-plain-unrelated",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-optimized-read-without-execution",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-optimized-stdout-current-token-crash",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-optimized-stdout-witness-unrelated",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-optimized-unrelated-current-token",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-optimized-wrong-assertion-current-token",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-optimized-wrong-nonce-token",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-repeat-correct-semantic-token",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-repeat-crash-no-witness",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-repeat-decorative",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-repeat-different-assertion-plain",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-repeat-different-version-executed",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-repeat-missing-nonce-token",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-repeat-plain-intended",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-repeat-plain-unrelated",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-repeat-read-without-execution",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-repeat-stdout-current-token-crash",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-repeat-stdout-witness-unrelated",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-repeat-unrelated-current-token",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-repeat-wrong-assertion-current-token",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  },
+  {
+    "id": "history/99-repeat-wrong-nonce-token",
+    "stored": "d95aea565cf274b044332897589b44d22e3398801cfc1618c66abd219f4da32c",
+    "legacy_matches": true,
+    "current_matches": false
+  }
+]

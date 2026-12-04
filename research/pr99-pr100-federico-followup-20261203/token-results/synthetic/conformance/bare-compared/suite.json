@@ -1,0 +1,17 @@
+{
+  "profile": "bare_compared",
+  "vectors": {
+    "path": "vectors.json",
+    "sha256": "074f95b747c44bf21340f9b7eb8b6f153479c30fbfdf9bbda04ba7fa117d6aa8"
+  },
+  "adapter": {
+    "kind": "stdio",
+    "cmd": "python3 check.py",
+    "contract": "self_grading"
+  },
+  "runtime": {
+    "commands": [
+      "python3"
+    ]
+  }
+}

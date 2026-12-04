@@ -1,0 +1,8 @@
+{
+  "vectors": 55,
+  "cross_language_matches": 55,
+  "historical_rows": 42,
+  "historical_old_match": 42,
+  "historical_current_match": 0,
+  "surrogate_inputs": "legacy hashes escaped units; current Python strict UTF8 rejects; not admitted filesystem mutation guarantees"
+}
