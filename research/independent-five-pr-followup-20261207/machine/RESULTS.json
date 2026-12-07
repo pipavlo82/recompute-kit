@@ -1,0 +1,48 @@
+{
+  "pr100": {
+    "verdict": "APPROVE_SCOPED",
+    "head": "ebf2628044d2bdeb433865edf4bd65484a459445",
+    "previous_head": "131bdbad6c943099236e86cbacdf6636008fe6ff",
+    "source_sha256": {
+      "old": "2257c1861ea60e1f2d19ec48df70947abbeeb34e55b40bde68ed549c42f81a6e",
+      "new": "8ddfa1719f7a214b3db8576d9330297622757e38072af511137cc7c835ce96c2"
+    },
+    "write_text_calls": 10,
+    "explicit_newline_lf_calls": 10,
+    "windows_old": {"exit": 1, "reason": "pinned-control-v0: DRIFT", "bytes": 226, "crlf": 8, "sha256": "08fe6e1dd4350998adee7b2398a91d78b3ad2ca282749c877912c48a7a00add7"},
+    "windows_new": {"exit": 0, "reason": "OK", "python3_shim": "disposable"},
+    "wsl_old": {"exit": 0, "reason": "OK"},
+    "wsl_new": {"exit": 0, "reason": "OK"},
+    "committed_hashing_semantics": "UNCHANGED"
+  },
+  "pr89": {
+    "verdict": "APPROVE_SCOPED",
+    "head": "d30de86ee5ce5c5d0eeb70921ae6640231d7e9bb",
+    "previous_head": "f4fe149ddbb03054afe3b8ae81cc0dcffb8f1743",
+    "dockerfile_sha256": "38ef87cfa2d4a1a476bd39716cb73564893bdf8a056cffe1c61746ea98556805",
+    "docker_image": "sha256:38106c1e0eb52fdb1637474e763ce7bb8384d1ce1da63070cf7985243f47d14b",
+    "runtime": {"forge": "1.5.1-v1.5.1", "uid": 10001, "user": "app", "foundry_path_writable": false},
+    "guard_controls": {
+      "matching_clean": 0,
+      "mismatched_clean": 1,
+      "unrelated_before_matching": 0,
+      "unrelated_before_mismatched": 1,
+      "unrelated_after_matching": 0,
+      "unrelated_after_mismatched": 1,
+      "previous_false_rejection_eliminated": true,
+      "previous_false_acceptance_eliminated": true
+    }
+  },
+  "pr99": {
+    "verdict": "APPROVE_SCOPED",
+    "head": "d91bb75371c0a95af5346b3970a5a81efc414e61",
+    "first_parent": "e359eff87c2c2cfe4f8cb0456389574716d75992",
+    "second_parent_and_base": "62f5d953a625446d1dc2e6198d50811e833a23d4",
+    "vectors": {"passed": 19, "total": 19, "verdict": "CONFORMANT"},
+    "tools_docker": {"passed": 25, "total": 25, "bun": "1.4.4", "forge": "1.5.1"},
+    "tools_raw_wsl": {"passed": 21, "total": 25, "blocked": 4, "blocker": "missing bun and forge in bare WSL"},
+    "pr_specific_blob_identity": "UNCHANGED_FROM_E359EFF",
+    "issues_17_70": "OPEN"
+  },
+  "nonclaims": ["production_readiness", "full_security", "complete_hosted_ci", "authenticated_historical_completeness", "ERC8373_group_freeze"]
+}

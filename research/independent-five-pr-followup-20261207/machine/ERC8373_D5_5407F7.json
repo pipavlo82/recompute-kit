@@ -1,0 +1,25 @@
+{
+  "status": "UPSTREAM_REPORTED_D5_PREPARATION_ONLY",
+  "repository": "https://github.com/CryptoGeekPT/independent-runs",
+  "commit": "5407f7cdf93efc478ce521ede679e31f18c79853",
+  "path": "runs/2026-12-07-erc-8373-genesis-boundary-derivation",
+  "reported": {"cases": 14, "profiles": 2, "decision": "28/28", "total_fields": "116/116"},
+  "field_classification": {
+    "decision": "normative-derived",
+    "rule": "implementation_diagnostic_label",
+    "resolved": "derived_binding_projection",
+    "evidence": "inferred_under_stipulated_completed_checks",
+    "resolution_reason": "implementation_diagnostic_label"
+  },
+  "field_counts": {"decision": "28/28", "rule": "28/28", "resolved": "20/20", "evidence": "20/20", "resolution_reason": "20/20"},
+  "boundary_controls": {
+    "case_8": "A=C=t with valid companion: current A>C admits; A>=C counterfactual rejects; no normative choice made",
+    "case_12": "healthy positive control, A=C-1, valid companion, ADMIT",
+    "case_14": "healthy positive control, A=C-1, valid companion, ADMIT",
+    "planned_missing_companion": "control prepared, not a formal campaign",
+    "planned_invalid_or_mismatched_companion": "control prepared, not a formal campaign",
+    "planned_unavailable_verification_evidence": "control prepared, not a formal campaign"
+  },
+  "next_gate": "WAIT_FOR_EVIDENCE_WORDING_CLARIFICATION_AND_GROUP_FREEZE",
+  "formal_adversarial_campaign": "NOT_STARTED"
+}

@@ -1,0 +1,56 @@
+{
+  "repository": {
+    "url": "https://github.com/trustless-ai/recompute-kit",
+    "current_main": "62f5d953a625446d1dc2e6198d50811e833a23d4"
+  },
+  "pull_requests": {
+    "81": {
+      "requested_head": "9c8fe03",
+      "reviewed_head": "9c8fe03027e6bb26531ada7ba4ea102d85dd842e",
+      "base": "26d95c722880e86f91473afdff6ad489ec8d5576",
+      "status": "OPEN_NON_DRAFT_UNMERGED",
+      "relationship": "base_for_100"
+    },
+    "100": {
+      "requested_head": "ebf2628",
+      "reviewed_head": "ebf2628044d2bdeb433865edf4bd65484a459445",
+      "base": "9c8fe03027e6bb26531ada7ba4ea102d85dd842e",
+      "previous_reviewed_head": "131bdbad6c943099236e86cbacdf6636008fe6ff",
+      "status": "OPEN_NON_DRAFT_UNMERGED"
+    },
+    "89": {
+      "requested_head": "d30de86",
+      "reviewed_head": "d30de86ee5ce5c5d0eeb70921ae6640231d7e9bb",
+      "base": "26d95c722880e86f91473afdff6ad489ec8d5576",
+      "previous_reviewed_head": "f4fe149ddbb03054afe3b8ae81cc0dcffb8f1743",
+      "status": "OPEN_NON_DRAFT_UNMERGED"
+    },
+    "99": {
+      "requested_head": "d91bb75",
+      "reviewed_head": "d91bb75371c0a95af5346b3970a5a81efc414e61",
+      "base": "62f5d953a625446d1dc2e6198d50811e833a23d4",
+      "previous_reviewed_head": "e359eff87c2c2cfe4f8cb0456389574716d75992",
+      "first_parent": "e359eff87c2c2cfe4f8cb0456389574716d75992",
+      "second_parent": "62f5d953a625446d1dc2e6198d50811e833a23d4",
+      "status": "OPEN_NON_DRAFT_UNMERGED"
+    },
+    "104": {
+      "requested_head": "e9bae43",
+      "reviewed_head": "e9bae4371e0d6a6c70123212c6c97b628df284c1",
+      "base": "26d95c722880e86f91473afdff6ad489ec8d5576",
+      "status": "OPEN_NON_DRAFT_UNMERGED",
+      "relationship": "independent_documentation_pr"
+    }
+  },
+  "erc8373_d5_preparation": {
+    "repository": "https://github.com/CryptoGeekPT/independent-runs",
+    "commit": "5407f7cdf93efc478ce521ede679e31f18c79853",
+    "path": "runs/2026-12-07-erc-8373-genesis-boundary-derivation",
+    "manifest": {
+      "README.md": "f7c293cd8439bd5cb0344ead342cdeb85951c7e307513046b015d5da95826ad1",
+      "output.txt": "1e9a97ee7d6fbbd943609df4d68812b2fb0faed0ee5be5c7c26146ed4914f8f8",
+      "reproduce.py": "5f580d6aeb00a6d1614e614b6ed051303ba48392a875af59369cf94c0f072aaf"
+    },
+    "classification": "UPSTREAM_REPORTED_D5_PREPARATION_ONLY"
+  }
+}

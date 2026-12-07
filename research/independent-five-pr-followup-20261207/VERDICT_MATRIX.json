@@ -1,0 +1,75 @@
+{
+  "repository": "https://github.com/trustless-ai/recompute-kit",
+  "review_type": "independent_scoped_textual_review",
+  "current_main_at_review": "62f5d953a625446d1dc2e6198d50811e833a23d4",
+  "production_status": "HOLD",
+  "formal_github_approval": false,
+  "prs": [
+    {
+      "number": 81,
+      "requested_head": "9c8fe03",
+      "reviewed_head": "9c8fe03027e6bb26531ada7ba4ea102d85dd842e",
+      "base": "26d95c722880e86f91473afdff6ad489ec8d5576",
+      "status": "OPEN_NON_DRAFT_UNMERGED",
+      "relationship": "base_for_100",
+      "verdict": "ITERATE",
+      "scope_note": "Bare-digest coverage limitation is addressed by stacked PR #100; #81 remains separately scoped."
+    },
+    {
+      "number": 100,
+      "requested_head": "ebf2628",
+      "reviewed_head": "ebf2628044d2bdeb433865edf4bd65484a459445",
+      "base": "9c8fe03027e6bb26531ada7ba4ea102d85dd842e",
+      "previous_reviewed_head": "131bdbad6c943099236e86cbacdf6636008fe6ff",
+      "status": "OPEN_NON_DRAFT_UNMERGED",
+      "relationship": "stacked_on_81",
+      "verdict": "APPROVE_SCOPED",
+      "scope_note": "Ten synthetic writes use explicit LF; committed-file hashing semantics are unchanged; Windows and Linux controls pass."
+    },
+    {
+      "number": 89,
+      "requested_head": "d30de86",
+      "reviewed_head": "d30de86ee5ce5c5d0eeb70921ae6640231d7e9bb",
+      "base": "26d95c722880e86f91473afdff6ad489ec8d5576",
+      "previous_reviewed_head": "f4fe149ddbb03054afe3b8ae81cc0dcffb8f1743",
+      "status": "OPEN_NON_DRAFT_UNMERGED",
+      "relationship": "independent",
+      "verdict": "APPROVE_SCOPED",
+      "scope_note": "Dockerfile unchanged; clean image replay gives Forge 1.5.1 and UID 10001; both CI guard false-acceptance and false-rejection controls are eliminated."
+    },
+    {
+      "number": 99,
+      "requested_head": "d91bb75",
+      "reviewed_head": "d91bb75371c0a95af5346b3970a5a81efc414e61",
+      "base": "62f5d953a625446d1dc2e6198d50811e833a23d4",
+      "previous_reviewed_head": "e359eff87c2c2cfe4f8cb0456389574716d75992",
+      "first_parent": "e359eff87c2c2cfe4f8cb0456389574716d75992",
+      "second_parent": "62f5d953a625446d1dc2e6198d50811e833a23d4",
+      "status": "OPEN_NON_DRAFT_UNMERGED",
+      "relationship": "retargeted_to_main",
+      "verdict": "APPROVE_SCOPED",
+      "scope_note": "19/19 conformance vectors and 25/25 tools tests pass in the pinned Docker replay; PR-specific tool and suite bytes match the prior review. Issues #17 and #70 remain open."
+    },
+    {
+      "number": 104,
+      "requested_head": "e9bae43",
+      "reviewed_head": "e9bae4371e0d6a6c70123212c6c97b628df284c1",
+      "base": "26d95c722880e86f91473afdff6ad489ec8d5576",
+      "status": "OPEN_NON_DRAFT_UNMERGED",
+      "relationship": "independent_documentation_pr",
+      "verdict": "APPROVE_SCOPED",
+      "scope_note": "Attribution, review boundaries and open-PR wording are accurate; no existing contributor record is rewritten."
+    }
+  ],
+  "erc8373": {
+    "d5_record": "5407f7cdf93efc478ce521ede679e31f18c79853",
+    "status": "PREPARATION_ONLY_PENDING_GROUP_FREEZE",
+    "formal_adversarial_campaign": "NOT_STARTED"
+  },
+  "nonclaims": [
+    "No production readiness or complete security claim.",
+    "No authenticated historical-state completeness claim.",
+    "No verdict for unreviewed future commits.",
+    "No formal GitHub approvals, merges or issue closures."
+  ]
+}
